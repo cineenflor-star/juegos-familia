@@ -31,6 +31,22 @@ button.gold{background:var(--gold);color:#1b1407;box-shadow:0 6px 0 #a5822c}
 .ringwrap{position:relative;width:min(44vw,82vh);aspect-ratio:1;margin:auto}
 @media(max-aspect-ratio:1/1){.ringwrap{width:min(88vw,50vh)}}
 .ring{position:absolute;inset:0}
+.chip .pw{display:inline-block;margin-left:.3em;font-size:.8em;background:#ffd400;color:#1b1407;border-radius:999px;padding:0 .35em}
+.ice{position:absolute;inset:0;z-index:5;border-radius:16px;background:linear-gradient(135deg,rgba(190,235,255,.92),rgba(120,190,240,.88));display:grid;place-items:center;text-align:center;color:#06324d;font-weight:900;font-size:19px;padding:10px;user-select:none;box-shadow:inset 0 0 30px #fff}
+.ice.c1{filter:contrast(1.2)}.ice .cr{font-size:54px}
+.slime{position:absolute;inset:0;z-index:5;border-radius:16px;touch-action:none}
+.fxwrap{position:relative;min-height:190px;overflow:hidden;border-radius:16px}
+[hidden]{display:none!important}
+.cam{position:relative;width:min(78vw,320px);aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden;border:5px solid var(--gold);background:#0c241d}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam video{transform:scaleX(-1)}
+.cam .guide{position:absolute;left:27%;top:16%;width:46%;height:60%;border:4px dashed rgba(255,255,255,.75);border-radius:50%;pointer-events:none}
+.cam .cd{position:absolute;inset:0;display:grid;place-items:center;font:900 120px Cinzel,serif;color:#fff;text-shadow:0 0 20px #000}
+.cam .fl{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .5s}
+@keyframes tf{0%{transform:scale(1) rotate(0)}40%{transform:scale(.2) rotate(540deg);filter:brightness(3)}100%{transform:scale(1) rotate(720deg)}}
+.cam.tf canvas{animation:tf 1.4s ease-in-out}
+.pwc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pwc button{min-width:130px}
 .chip{position:absolute;transform:translate(-50%,-50%);padding:.35em .8em;border-radius:999px;background:var(--bg2);border:2px solid var(--line);font-weight:800;white-space:nowrap;transition:transform .12s,background .12s,box-shadow .2s;font-size:clamp(13px,1.15vw,24px)}
 .chip.hot{background:var(--gold);color:#1b1407;transform:translate(-50%,-50%) scale(1.25);box-shadow:0 0 30px var(--gold)}
 .chip.sel{background:var(--red);border-color:var(--gold);transform:translate(-50%,-50%) scale(1.35);box-shadow:0 0 40px rgba(195,38,63,.9)}
@@ -165,7 +181,7 @@ async function pump(){
   NET.busy=false;
 }
 const guestCount=()=>Object.keys(NET.guests).filter(k=>NET.guests[k].name).length;
-function ringState(){return{n:S.names,h:S.hold,p:S.pile,dir:S.dir,mk:MK}}
+function ringState(){return{n:S.names,h:S.hold,p:S.pile,dir:S.dir,mk:MK,pw:S.power||{}}}
 let MK={sel:null,hot:[],tgt:[]};
 
 /* ---------- audio (todo generado, sin archivos) ---------- */
@@ -314,33 +330,33 @@ const OV={
  bocadillo:(c,s)=>{c.fillStyle='#fff';c.strokeStyle='#111';c.lineWidth=s*.015;c.beginPath();c.ellipse(s*.78,s*.14,s*.18,s*.1,0,0,7);c.fill();c.stroke();c.fillStyle='#111';c.font='900 '+(s*.08)+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('¡OH!',s*.78,s*.145)}
 };
 const FILTERS={
- 'Cabezón':{w:[['b',.5,.48,.44,1.6]],o:OV.bocadillo},
- 'Ojos saltones':{w:[['b',.38,.43,.15,2],['b',.62,.43,.15,2]]},
- 'Morritos':{w:[['b',.5,.67,.17,2.1]]},
- 'Hámster':{w:[['b',.31,.6,.18,1.9],['b',.69,.6,.18,1.9]]},
- 'Cara de pera':{w:[['pear',1.35,.7]]},
- 'Cara de caballo':{w:[['s',.82,1.45]]},
- 'Cara chafada':{w:[['s',1.45,.7]]},
- 'Remolino':{w:[['t',2.2]]},
- 'Cara chupada':{w:[['b',.5,.5,.45,.6]]},
- 'Bebé gigante':{w:[['b',.38,.43,.13,1.8],['b',.62,.43,.13,1.8],['b',.5,.72,.15,.6]],o:OV.chupete},
- 'Alien':{w:[['b',.5,.3,.3,1.5],['b',.38,.44,.13,2],['b',.62,.44,.13,2],['b',.5,.7,.16,.6]],fx:'alien',o:OV.antenas},
- 'Zombi':{w:[['b',.5,.6,.3,.7]],fx:'zombi',o:OV.zombi},
- 'Diablillo':{w:[['b',.5,.66,.2,1.5]],fx:'rojo',o:OV.cuernos},
- 'Perrito':{w:[['b',.5,.62,.22,1.7]],o:OV.perro},
- 'Gatito':{w:[['b',.38,.43,.13,1.7],['b',.62,.43,.13,1.7]],o:OV.gato},
- 'Cerdito':{w:[['b',.5,.6,.2,1.6]],fx:'rosa',o:OV.cerdo},
- 'Pollo':{w:[['s',1.2,.85]],fx:'amarillo',o:OV.pollo},
- 'Perrito caliente':{w:[['s',.75,1.25]],o:OV.hotdog},
- 'Astronauta':{w:[['b',.5,.5,.4,1.4]],o:OV.casco},
- 'Reno':{w:[['b',.5,.6,.2,1.6]],o:OV.reno},
- 'Papá Noel':{w:[['b',.5,.45,.35,1.4]],o:OV.noel},
- 'Pirata':{w:[['b',.62,.43,.14,2]],o:OV.pirata},
- 'Rey o reina':{w:[['s',.85,1.2]],o:OV.corona},
- 'Vikingo':{w:[['s',1.3,.85]],o:OV.vikingo},
- 'Payaso':{w:[['b',.5,.66,.2,.6],['b',.5,.45,.35,1.3]],o:OV.payaso},
- 'Abuelete':{w:[['pear',.8,1.2]],fx:'sepia',o:OV.abuelo},
- 'Bigotón':{w:[['b',.62,.43,.13,1.9],['s',1.15,.9]],o:OV.bigote},
+ 'Cabezón':{w:[['b',.5,.5,.36,2.3]],o:OV.bocadillo},
+ 'Ojos saltones':{w:[['b',.38,.43,.13,3],['b',.62,.43,.13,3]]},
+ 'Morritos':{w:[['b',.5,.66,.15,3]]},
+ 'Hámster':{w:[['b',.32,.62,.16,2.6],['b',.68,.62,.16,2.6]]},
+ 'Cara de pera':{w:[['pear',1.7,.55]]},
+ 'Cara de caballo':{w:[['s',.7,1.75]]},
+ 'Cara chafada':{w:[['s',1.75,.6]]},
+ 'Remolino':{w:[['t',3]]},
+ 'Cara chupada':{w:[['b',.5,.56,.34,.45]]},
+ 'Bebé gigante':{w:[['b',.5,.4,.34,2],['b',.38,.43,.12,2.6],['b',.62,.43,.12,2.6],['b',.5,.7,.16,.5]],o:OV.chupete},
+ 'Alien':{w:[['b',.5,.3,.3,2],['b',.38,.44,.13,3],['b',.62,.44,.13,3],['b',.5,.7,.18,.45]],fx:'alien',o:OV.antenas},
+ 'Zombi':{w:[['b',.5,.6,.3,.5],['t',.8]],fx:'zombi',o:OV.zombi},
+ 'Diablillo':{w:[['b',.5,.66,.2,2.4],['s',.85,1.2]],fx:'rojo',o:OV.cuernos},
+ 'Perrito':{w:[['b',.5,.62,.2,2.4]],o:OV.perro},
+ 'Gatito':{w:[['b',.38,.43,.13,2.5],['b',.62,.43,.13,2.5]],o:OV.gato},
+ 'Cerdito':{w:[['b',.5,.5,.36,1.8],['b',.5,.6,.16,2.4]],fx:'rosa',o:OV.cerdo},
+ 'Pollo':{w:[['b',.5,.62,.2,.5],['s',1.2,.85]],fx:'amarillo',o:OV.pollo},
+ 'Perrito caliente':{w:[['s',.65,1.5]],o:OV.hotdog},
+ 'Astronauta':{w:[['b',.5,.5,.34,2]],o:OV.casco},
+ 'Reno':{w:[['b',.5,.58,.16,2.6]],o:OV.reno},
+ 'Papá Noel':{w:[['b',.5,.5,.34,2],['b',.5,.66,.14,2.2]],o:OV.noel},
+ 'Pirata':{w:[['b',.62,.43,.14,3],['s',1.2,.9]],o:OV.pirata},
+ 'Rey o reina':{w:[['s',.75,1.35],['b',.5,.66,.15,.5]],o:OV.corona},
+ 'Vikingo':{w:[['s',1.5,.75]],o:OV.vikingo},
+ 'Payaso':{w:[['b',.5,.66,.18,2.6],['b',.5,.5,.34,1.8]],o:OV.payaso},
+ 'Abuelete':{w:[['pear',.65,1.4],['b',.5,.66,.15,.5]],fx:'sepia',o:OV.abuelo},
+ 'Bigotón':{w:[['b',.62,.43,.13,3],['s',1.3,.85]],o:OV.bigote},
  'Sin filtro':{w:[]}
 };
 const FKEYS=Object.keys(FILTERS);
@@ -367,34 +383,58 @@ function toon(d,s,fx){const n=s*s,L=new Float32Array(n);
     let e=g>70?.15:g>40?.55:1;
     out[p]=Math.min(255,q(r*1.08))*e;out[p+1]=Math.min(255,q(gg*1.08))*e;out[p+2]=Math.min(255,q(b*1.08))*e}
   d.set(out)}
-function renderAvatar(c,s,img,f,cartoon){
+let FL=null,FLp=null;
+function faceLM(){if(FL)return Promise.resolve(FL);if(FLp)return FLp;
+  FLp=(async()=>{const base=new URL('mp/',location.href).href;const v=await import(base+'vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(base+'wasm');
+    FL=await v.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:base+'face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:1});return FL})().catch(e=>{console.warn('face',e);FLp=null;return null});return FLp}
+async function findFace(src){try{const fl=await faceLM();if(!fl)return null;const r=fl.detect(src);const L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(!L)return null;
+  const W=src.width||src.videoWidth,H=src.height||src.videoHeight,P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
+  return{ex:(e1[0]+e2[0])/2,ey:(e1[1]+e2[1])/2,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a:Math.atan2(e2[1]-e1[1],e2[0]-e1[0])}}catch(e){console.warn(e);return null}}
+function blur3(d,s){const t=new Uint8ClampedArray(d.length);for(let pass=0;pass<2;pass++){const a=pass?t:d,b=pass?d:t;for(let y=0;y<s;y++)for(let x=0;x<s;x++){const p=(y*s+x)*4;for(let ch=0;ch<3;ch++){let sum=0,n=0;for(let k=-1;k<=1;k++){const xx=x+k;if(xx<0||xx>=s)continue;sum+=a[(y*s+xx)*4+ch];n++}b[p+ch]=sum/n}b[p+3]=255}
+  for(let y=0;y<s;y++)for(let x=0;x<s;x++){const p=(y*s+x)*4;for(let ch=0;ch<3;ch++){let sum=0,n=0;for(let k=-1;k<=1;k++){const yy=y+k;if(yy<0||yy>=s)continue;sum+=b[(yy*s+x)*4+ch];n++}a[p+ch]=sum/n}}}}
+function renderAvatar(c,s,img,f,cartoon,face){
   const F=FILTERS[f]||FILTERS['Sin filtro'];
-  const o=document.createElement('canvas');o.width=o.height=s;const oc=o.getContext('2d');
-  const m=Math.min(img.width,img.height);oc.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);
+  const o=document.createElement('canvas');o.width=o.height=s;const oc=o.getContext('2d');oc.fillStyle='#173f33';oc.fillRect(0,0,s,s);
+  const W=img.width||img.videoWidth,H=img.height||img.videoHeight;
+  if(face){oc.save();oc.translate(s/2,s*.43);oc.rotate(-face.a);const k=.24*s/face.d;oc.scale(k,k);oc.translate(-face.ex,-face.ey);oc.drawImage(img,0,0);oc.restore()}
+  else{const m=Math.min(W,H);oc.drawImage(img,(W-m)/2,(H-m)/2,m,m,0,0,s,s)}
   const src=oc.getImageData(0,0,s,s),dst=oc.createImageData(s,s),a=src.data,b=dst.data;
   for(let y=0;y<s;y++)for(let x=0;x<s;x++){let[u,v]=F.w.length?warpPt((x+.5)/s,(y+.5)/s,F.w):[(x+.5)/s,(y+.5)/s];
     const sx=Math.min(s-1,Math.max(0,u*s|0)),sy=Math.min(s-1,Math.max(0,v*s|0)),p=(y*s+x)*4,q=(sy*s+sx)*4;b[p]=a[q];b[p+1]=a[q+1];b[p+2]=a[q+2];b[p+3]=255}
-  if(cartoon||F.fx)toon(b,s,cartoon?F.fx:F.fx);
+  if(cartoon){blur3(b,s);toon(b,s,F.fx)}else if(F.fx)toon(b,s,F.fx);
   oc.putImageData(dst,0,0);c.drawImage(o,0,0);if(F.o)F.o(c,s)}
-window.__av={FKEYS,renderAvatar};
+window.__av={FKEYS,renderAvatar,findFace};
 function avatarEditor(name,onDone){
-  let img=null,f='Cabezón',cartoon=true;
+  let img=null,face=null,f='Cabezón',cartoon=true,stream=null;
   app.className='setup';app.dataset.mode='pick';
-  app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Tu caricatura</h1><p class="note">Pon la cara en el centro y prueba los filtros.</p><canvas id="avc" width="320" height="320" style="width:min(70vw,300px);border-radius:50%;background:#173f33;border:4px solid var(--gold)"></canvas><div class="row" style="margin:.8em 0"><label class="gold" style="display:inline-grid;place-items:center;min-height:44px;padding:.5em 1.2em;border-radius:14px;background:var(--gold);color:#1b1407;font-weight:800;cursor:pointer">Hacer foto<input id="avf" type="file" accept="image/*" capture="user" hidden></label><button id="avrnd">🎲 Sorpréndeme</button><button id="avtoon">✏️ Dibujo: sí</button></div><div id="flt" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 auto">'+FKEYS.map(k=>'<button data-f="'+k+'" style="min-height:38px;padding:.3em .7em;font-size:15px">'+k+'</button>').join('')+'</div><div class="row" style="margin-top:1em"><button class="primary" id="avok">Usar esta foto</button><button id="avskip">Ahora no</button></div></div>';
-  const cv=$('#avc'),c=cv.getContext('2d'),s=320;
-  const draw=()=>{c.clearRect(0,0,s,s);c.save();c.beginPath();c.arc(s/2,s/2,s/2,0,7);c.clip();c.fillStyle='#173f33';c.fillRect(0,0,s,s);
-    if(img)renderAvatar(c,s,img,f,cartoon);else{c.fillStyle='#e8c35f';c.font='800 120px Cinzel,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',s/2,s/2);const F=FILTERS[f];if(F.o)F.o(c,s)}
-    c.restore();
+  app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Tu personaje</h1><p class="note" id="avmsg">Mete la cara en el óvalo y pulsa el botón.</p><div class="cam" id="cam"><video id="avv" playsinline muted autoplay></video><canvas id="avc" width="320" height="320" hidden></canvas><div class="guide" id="avg"></div><div class="cd" id="avcd"></div><div class="fl" id="avfl"></div></div>'+
+    '<div class="row" style="margin:.8em 0" id="shotrow"><button class="primary" id="avshot">📸 ¡Foto!</button><label style="display:inline-grid;place-items:center;min-height:44px;padding:.5em 1.2em;border-radius:14px;border:2px solid var(--line);cursor:pointer">Subir foto<input id="avf" type="file" accept="image/*" hidden></label></div>'+
+    '<div id="post" hidden><div class="row" style="margin:.6em 0"><button id="avrnd" class="gold">🎲 Sorpréndeme</button><button id="avtoon">✏️ Dibujo: sí</button><button id="avagain">Repetir foto</button></div><div id="flt" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:0 auto">'+FKEYS.map(k=>'<button data-f="'+k+'" style="min-height:38px;padding:.3em .7em;font-size:15px">'+k+'</button>').join('')+'</div></div>'+
+    '<div class="row" style="margin-top:1em"><button class="primary" id="avok" hidden>Usar este personaje</button><button id="avskip">Ahora no</button></div></div>';
+  const cv=$('#avc'),c=cv.getContext('2d'),s=320,vid=$('#avv');
+  faceLM();
+  const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+  const startCam=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:720},height:{ideal:720}},audio:false});vid.srcObject=stream;await vid.play()}catch(e){stream=null;$('#avshot').hidden=true;$('#avmsg').textContent='No puedo abrir la cámara aquí: usa «Subir foto».'}};
+  const draw=()=>{c.clearRect(0,0,s,s);c.save();c.beginPath();c.arc(s/2,s/2,s/2,0,7);c.clip();if(img)renderAvatar(c,s,img,f,cartoon,face);c.restore();
     document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('gold',b.dataset.f===f));$('#avtoon').textContent='✏️ Dibujo: '+(cartoon?'sí':'no')};
-  draw();
-  $('#avf').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>{img=im;draw()};im.src=u};
+  const got=async src=>{img=src;stop();vid.hidden=true;$('#avg').hidden=true;cv.hidden=false;$('#shotrow').hidden=true;$('#avmsg').textContent='Transformando…';
+    c.fillStyle='#173f33';c.fillRect(0,0,s,s);face=await findFace(src);f=rnd(FKEYS.slice(0,-1));
+    $('#cam').classList.remove('tf');void cv.offsetWidth;$('#cam').classList.add('tf');sfx.reveal&&sfx.reveal();draw();
+    $('#avmsg').textContent=face?'¡Ya eres un personaje! Prueba más filtros.':'No encuentro bien tu cara: céntrala en el círculo o repite la foto.';$('#post').hidden=false;$('#avok').hidden=false};
+  $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;sfx.tick&&sfx.tick();await sleep(800)}$('#avcd').textContent='';
+    const fl=$('#avfl');fl.style.transition='none';fl.style.opacity=1;void fl.offsetWidth;fl.style.transition='opacity .6s';fl.style.opacity=0;
+    const k=document.createElement('canvas');k.width=vid.videoWidth;k.height=vid.videoHeight;const kc=k.getContext('2d');kc.translate(k.width,0);kc.scale(-1,1);kc.drawImage(vid,0,0);$('#avshot').disabled=false;got(k)};
+  $('#avf').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>got(im);im.src=u};
   document.querySelectorAll('#flt button').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});
-  $('#avrnd').onclick=()=>{let k;do{k=rnd(FKEYS)}while(k===f||k==='Sin filtro');f=k;draw()};
+  $('#avrnd').onclick=()=>{let k;do{k=rnd(FKEYS)}while(k===f||k==='Sin filtro');f=k;$('#cam').classList.remove('tf');void cv.offsetWidth;$('#cam').classList.add('tf');draw()};
   $('#avtoon').onclick=()=>{cartoon=!cartoon;draw()};
-  $('#avok').onclick=()=>{if(!img)return;const o=document.createElement('canvas');o.width=o.height=72;const oc=o.getContext('2d');oc.drawImage(cv,0,0,72,72);
-    let q=.7,d=o.toDataURL('image/jpeg',q);while(d.length>3500&&q>.2){q-=.1;d=o.toDataURL('image/jpeg',q)}
+  $('#avagain').onclick=()=>{img=null;face=null;cv.hidden=true;vid.hidden=false;$('#avg').hidden=false;$('#shotrow').hidden=false;$('#post').hidden=true;$('#avok').hidden=true;$('#avmsg').textContent='Mete la cara en el óvalo y pulsa el botón.';startCam()};
+  $('#avok').onclick=()=>{if(!img)return;stop();const o=document.createElement('canvas');o.width=o.height=80;const oc=o.getContext('2d');oc.drawImage(cv,0,0,80,80);
+    let q=.75,d=o.toDataURL('image/jpeg',q);while(d.length>3900&&q>.2){q-=.08;d=o.toDataURL('image/jpeg',q)}
     onDone(AVOK(d)?d:null)};
-  $('#avskip').onclick=()=>onDone(null);
+  $('#avskip').onclick=()=>{stop();onDone(null)};
+  startCam();
 }
 
 /* ---------- vista ---------- */
@@ -409,7 +449,7 @@ function drawRing(){
   const r=$('#ring');if(!r)return;
   const h=S.hold||[];
   r.innerHTML=S.names.map((nm,i)=>{const a=-Math.PI/2+i*2*Math.PI/n(),x=50+42*Math.cos(a),y=50+42*Math.sin(a);
-    return '<div class="chip'+(h[i]===1?' h1':h[i]===2?' h2':'')+'" id="c'+i+'" style="left:'+x+'%;top:'+y+'%">'+avImg(nm)+esc(nm)+'</div>'}).join('');
+    return '<div class="chip'+(h[i]===1?' h1':h[i]===2?' h2':'')+'" id="c'+i+'" style="left:'+x+'%;top:'+y+'%">'+avImg(nm)+esc(nm)+(S.power&&S.power[nm]&&S.power[nm].length?'<span class="pw">⚡'+S.power[nm].length+'</span>':'')+'</div>'}).join('');
   const pc=$('#pcount');if(pc)pc.textContent=S.pile>0?'Montón: '+S.pile:'Montón vacío';
   $('#dirlbl').innerHTML='Pases hacia '+dirName()+' · <span class="lg1"></span> regalo cerrado · <span class="lg2"></span> abierto';
 }
@@ -453,7 +493,7 @@ function pickNames(title,sub,cands,count,skipLbl){
 /* ---------- turnos ---------- */
 function rulesIntro(){
   layoutGame();mark(null);sfx.gong();shake();
-  panel('<div class="kicker">Cómo se juega</div><h2 class="huge">Que empiece el misterio</h2><div class="card"><p>Todos los regalos están en el montón. La ruleta elige turno y el dado decide: <b>coger del montón, robar, pasar, abrir</b>… desde el primer momento.</p><p>Nadie puede tener más de un regalo. La pantalla lleva la cuenta: <span class="lg1"></span> regalo cerrado, <span class="lg2"></span> regalo abierto.</p></div><button class="primary" id="go">¡Adelante!</button>');
+  panel('<div class="kicker">Cómo se juega</div><h2 class="huge">Que empiece el misterio</h2><div class="card"><p>Todos los regalos están en el montón. La ruleta elige turno y el dado decide: <b>coger del montón, robar, pasar, abrir</b>… desde el primer momento.</p><p>⚡ Cada uno empieza con una <b>jugada de poder</b> (Congelar, Pringue, Niebla, Lío o Voto doble) para usar desde el móvil antes de las votaciones. Se ganan más cumpliendo retos y ganando minijuegos.</p><p>Nadie puede tener más de un regalo. La pantalla lleva la cuenta: <span class="lg1"></span> regalo cerrado, <span class="lg2"></span> regalo abierto.</p></div><button class="primary" id="go">¡Adelante!</button>');
   on('go',nextTurn);
 }
 async function nextTurn(){
@@ -554,17 +594,47 @@ function reto(i){
   panel('<div class="kicker">Reto para '+esc(S.names[i])+'</div><h2 class="big">Elige tu reto</h2><div class="opts4">'+opts.map((t,k)=>'<button class="gold" id="r'+k+'">'+t+'</button>').join('')+'</div>');
   opts.forEach((t,k)=>on('r'+k,()=>{
     const win=retoPrize(i),lose=retoPenalty(i);CUR=ACTS.reto;
-    panel('<div class="kicker">Reto de '+esc(S.names[i])+'</div><div class="card"><div class="sym">★</div><p style="font-size:1.45em">'+t+'</p><p class="note">Si lo cumple, '+win.txt+'<br>Si no, '+lose.txt+'</p></div><div class="row"><button class="primary" id="ok">Lo ha cumplido</button><button id="ko">No lo ha cumplido</button></div>','flip');
-    on('ok',()=>{confetti(60);win.go()});on('ko',()=>{sfx.buzz();lose.go()});
+    panel('<div class="kicker">Reto de '+esc(S.names[i])+'</div><div class="card"><div class="sym">★</div><p style="font-size:1.45em">'+t+'</p><p class="note">Si lo cumple, gana una ⚡ jugada de poder y '+win.txt+'<br>Si no, '+lose.txt+'</p></div><div class="row"><button class="primary" id="ok">Lo ha cumplido</button><button id="ko">No lo ha cumplido</button></div>','flip');
+    on('ok',()=>{confetti(60);addPower(i);save();win.go()});on('ko',()=>{sfx.buzz();lose.go()});
   }));
 }
-function phoneVote(q){
+
+/* ---------- jugadas de poder ---------- */
+const POWERS={hielo:{n:'Congelar',i:'🧊',d:'le congela el móvil: tendrá que romper el hielo a toques antes de votar'},pringue:{n:'Pringue',i:'🟢',d:'le llena la pantalla de pringue y tendrá que limpiarla con el dedo'},niebla:{n:'Niebla',i:'🌫️',d:'le pone los nombres borrosos'},lio:{n:'Lío',i:'🌀',d:'le pone los botones a bailar'},doble:{n:'Voto doble',i:'✌️',d:'hace que su voto cuente doble',self:1}};
+const PKEYS=Object.keys(POWERS);
+function addPower(i){S.power=S.power||{};const nm=S.names[i],k=rnd(PKEYS);(S.power[nm]=S.power[nm]||[]).push(k);if(S.power[nm].length>3)S.power[nm].shift();return k}
+function powerTxt(k){return POWERS[k].i+' <b>'+POWERS[k].n+'</b>'}
+function guestByName(){const m={};Object.keys(NET.guests).forEach(id=>{const n=NET.guests[id].name;if(n)m[n]=id});return m}
+async function powerPhase(){
+  S.power=S.power||{};const gb=guestByName();
+  const users=S.names.filter(nm=>gb[nm]&&S.power[nm]&&S.power[nm].length);
+  if(!users.length)return{fx:{},dbl:{}};
+  const used={},fx={},dbl={},log=[];
+  send({t:'pp',o:S.names,sec:12,p:S.power});
+  sfx.gong();shake();
+  panel('<div class="kicker">Antes de votar</div><h2 class="huge pulse" style="color:#ffd400">⚡ ¡Jugadas de poder!</h2><div class="card"><p>Quien tenga una jugada de poder puede usarla ahora desde su móvil para fastidiar la votación de otro.</p><p class="big" id="ppc">12</p></div><button id="go">Seguir sin esperar</button>');
+  await new Promise(res=>{let t=12,fin=false;const end=()=>{if(fin)return;fin=true;clearInterval(iv);NET.onPow=null;res()};
+    const iv=setInterval(()=>{t--;const e=$('#ppc');if(e)e.textContent=t;sfx.tick();if(t<=0)end()},1000);
+    NET.onPow=m=>{const g=NET.guests[m.id];if(!g||!g.name||used[g.name])return;const nm=g.name,arr=S.power[nm]||[],ix=arr.indexOf(m.k);if(ix<0)return;
+      const P=POWERS[m.k];let to=P.self?nm:String(m.to||'');if(!P.self&&(S.names.indexOf(to)<0||to===nm))return;
+      arr.splice(ix,1);used[nm]=1;if(P.self)dbl[nm]=1;else(fx[to]=fx[to]||[]).push(m.k);log.push([nm,m.k,to]);sfx.ding();
+      if(Object.keys(used).length>=users.length)setTimeout(end,500)};
+    on('go',end)});
+  save();drawRing();
+  if(!log.length){panel('<h2 class="big">Nadie ha usado su jugada de poder.</h2>');await sleep(1400);return{fx,dbl}}
+  for(const [a,k,b] of log){sfx.reveal();flash();const P=POWERS[k];
+    panel('<div class="kicker">Jugada de poder</div><div style="font-size:90px">'+P.i+'</div><h2 class="big">'+esc(a)+(P.self?' usa '+P.n:' usa '+P.n+' contra '+esc(b))+'</h2><p class="lead">'+(P.self?'Su voto contará doble.':'A '+esc(b)+' se le '+P.d.replace(/^le /,'')+'.')+'</p>','flip');
+    await sleep(2300)}
+  return{fx,dbl};
+}
+async function phoneVote(q){
+  const pp=await powerPhase();
   return new Promise(res=>{
-    NET.votes={};send({t:'vote',q:q,o:S.names});
+    NET.votes={};send({t:'vote',q:q,o:S.names,fx:pp.fx});
     panel('<div class="kicker">Votación</div><div class="card"><h2 class="big">¿Quién es más probable que '+q+'?</h2><p>¡Votad en vuestros móviles! Quien no tenga móvil, que diga su voto en voz alta.</p><p class="big" id="vc">0 de '+guestCount()+' votos</p></div><button class="primary" id="go">Cerrar la votación</button>');
     let fin=false;
     const close=()=>{if(fin)return;fin=true;NET.onVote=null;send({t:'voteEnd'});
-      const tally=S.names.map(()=>0);Object.keys(NET.votes).forEach(k=>{const v=NET.votes[k];if(tally[v]!=null)tally[v]++});
+      const tally=S.names.map(()=>0);Object.keys(NET.votes).forEach(k=>{const v=NET.votes[k],g=NET.guests[k];if(tally[v]!=null)tally[v]+=(g&&pp.dbl[g.name])?2:1});
       const max=Math.max.apply(null,tally);if(!max)return res(null);
       const top=tally.map((v,k)=>v===max?k:-1).filter(k=>k>=0);
       res({w:rnd(top),bars:S.names.map((nm,k)=>tally[k]?'<div class="vbar"><span>'+esc(nm)+'</span><span><i style="width:'+Math.round(tally[k]/max*100)+'%"></i></span><b>'+tally[k]+'</b></div>':'').join('')});
@@ -722,7 +792,7 @@ async function secretGame(){
   if(k==null){twistCard('✦',g.t,'Nadie se lleva nada esta vez.');return}
   mark(k);
   if(g.res==='win'){
-    confetti(100);
+    confetti(100);{const pk=addPower(k);save();drawRing();panel('<div class="kicker">Premio extra</div><div style="font-size:90px">'+POWERS[pk].i+'</div><h2 class="big">'+NM(k)+' gana una jugada de poder: '+POWERS[pk].n+'</h2>');sfx.reveal();await sleep(2000)}
     if(S.hold[k]===0&&S.pile>0){S.hold[k]=1;S.pile--;return twistCard('✦',g.t,'Premio: '+NM(k)+' coge un regalo del montón.')}
     const t=holders([k]);
     if(!t.length)return twistCard('✦',g.t,'¡Aplausos para '+NM(k)+'!');
@@ -821,6 +891,7 @@ function hostRoom(){
   netStart(room,m=>{
     if(m.t==='hi'){const g=NET.guests[m.id]||(NET.guests[m.id]={});if(m.name)g.name=String(m.name).slice(0,20);updInv();if(NET.last)send(NET.last);else if(S)send({t:'v',h:'<h2 class="big">La partida va a empezar…</h2>',r:ringState(),s:[]})}
     if(m.t==='ballot'&&NET.votes&&NET.onVote){NET.votes[m.id]=+m.v;NET.onVote()}
+    if(m.t==='pu'&&NET.onPow)NET.onPow(m);
     if(m.t==='ava')setAvatar(m.name,m.img);
     if(m.t==='hi'&&m.name&&!NET.guests[m.id].avSent&&S){NET.guests[m.id].avSent=1;S.names.forEach(nm=>{if(AV[nm]&&nm!==m.name)send({t:'ava',name:nm,img:AV[nm]})})}
   });
@@ -838,12 +909,13 @@ function lobby(){
 }
 function startGame(names,rounds,twists,minis){
   audioInit();hostRoom();
-  S={names:names,rounds:rounds,twists:twists,minis:minis,phase:'play',hold:names.map(()=>0),pile:names.length,queue:shuffle(names.map((x,i)=>i)),turnsDone:0,emptyAt:null,lastTwist:0,dir:1,spinPos:0,openQ:[],medals:{},hist:[]};
+  S={names:names,rounds:rounds,twists:twists,minis:minis,phase:'play',hold:names.map(()=>0),pile:names.length,queue:shuffle(names.map((x,i)=>i)),turnsDone:0,emptyAt:null,lastTwist:0,dir:1,spinPos:0,openQ:[],medals:{},hist:[],power:{}};names.forEach((x,i)=>addPower(i));
   app.dataset.mode='';save();send({t:'v',h:'<h2 class="big">¡Bienvenidos! La partida va a empezar…</h2>',r:ringState(),s:[]});lobby();
 }
 function resume(){
   audioInit();hostRoom();layoutGame();
   if(!S.hold){setup();return}
+  if(!S.power){S.power={};S.names.forEach((x,i)=>addPower(i))}
   if(S.phase==='final'){if(S.openQ&&S.openQ.length)return openNext();return lastRobbery()}
   if(S.phase==='end')return theEnd();
   if(S.cur!=null&&S.queue.indexOf(S.cur)<0){S.queue.unshift(S.cur)}
@@ -881,6 +953,23 @@ document.addEventListener('keydown',e=>{
   else if((e.key===' '||e.key==='Enter')&&i<0){e.preventDefault();(bs.find(b=>b.classList.contains('primary'))||bs[0]).click()}
 });
 /* ---------- modo invitado (móvil) ---------- */
+
+function applyFx(e,list,soundOn){
+  const w=e.querySelector('.fxwrap'),v=e.querySelector('.vote');if(!w||!list.length)return;
+  if(soundOn)sfx.buzz();if(navigator.vibrate)navigator.vibrate([300,100,300]);
+  w.insertAdjacentHTML('beforebegin','<p class="note" style="text-align:center">'+list.map(k=>POWERS[k].i+' Te han hecho '+POWERS[k].n).join(' · ')+'</p>');
+  if(list.indexOf('niebla')>=0){const bs=v.querySelectorAll('button');bs.forEach(b=>{b.style.filter='blur(9px)';b.style.transition='filter 9s linear'});setTimeout(()=>bs.forEach(b=>b.style.filter='blur(0)'),300)}
+  if(list.indexOf('lio')>=0){v.style.display='flex';v.style.flexWrap='wrap';const iv=setInterval(()=>{if(!document.contains(v))return clearInterval(iv);v.querySelectorAll('button').forEach(b=>{b.style.order=Math.random()*20|0;b.style.transform='rotate('+(Math.random()*30-15)+'deg)'})},800);setTimeout(()=>clearInterval(iv),15000)}
+  if(list.indexOf('pringue')>=0){const c=document.createElement('canvas');c.className='slime';w.append(c);const r=w.getBoundingClientRect();c.width=r.width;c.height=Math.max(r.height,120);const x=c.getContext('2d');
+    x.fillStyle='#3fae2a';x.fillRect(0,0,c.width,c.height);for(let k=0;k<40;k++){x.fillStyle=['#62d33f','#2c8a1c','#8be04f'][k%3];x.beginPath();x.arc(Math.random()*c.width,Math.random()*c.height,10+Math.random()*30,0,7);x.fill()}
+    x.fillStyle='#103d08';x.font='900 20px sans-serif';x.textAlign='center';x.fillText('¡PRINGUE! Frota para limpiar',c.width/2,c.height/2);
+    x.globalCompositeOperation='destination-out';let n=0;
+    const rub=ev=>{ev.preventDefault();const b=c.getBoundingClientRect(),t=ev.touches?ev.touches[0]:ev;x.beginPath();x.arc(t.clientX-b.left,t.clientY-b.top,28,0,7);x.fill();
+      if(++n%10===0){const d=x.getImageData(0,0,c.width,c.height).data;let o=0,tt=0;for(let i=3;i<d.length;i+=64){tt++;if(d[i]>0)o++}if(o/tt<.3)c.remove()}};
+    c.addEventListener('touchmove',rub,{passive:false});c.addEventListener('mousemove',ev=>{if(ev.buttons)rub(ev)})}
+  if(list.indexOf('hielo')>=0){const d=document.createElement('div');d.className='ice';let left=12;d.innerHTML='<div><div class="cr">🧊</div>¡CONGELADO!<br><span>Toca '+left+' veces para romper el hielo</span></div>';w.append(d);
+    d.onclick=()=>{left--;if(soundOn)sfx.tick();d.style.transform='translate('+(Math.random()*8-4)+'px,'+(Math.random()*8-4)+'px)';d.style.opacity=.4+left/20;if(left<=0)d.remove();else d.querySelector('span').textContent='Toca '+left+' veces para romper el hielo'}}
+}
 function guestMode(){
   document.body.classList.add('guest');
   $('#bMenu').hidden=true;$('#bFull').hidden=true;
@@ -897,9 +986,9 @@ function guestMode(){
   const hello=()=>send({t:'hi',id:myId,name:me});
   const photo=()=>avatarEditor(me,d=>{if(d){setAvatar(me,d);send({t:'ava',id:myId,name:me,img:d})}hello();app.dataset.mode='';enter()});
   const enter=()=>{if(lastV)ring(lastV.r);if(!S)return;app.dataset.mode='';layoutGame();const x=document.createElement('div');x.id='me';app.prepend(x);paintMe();if(lastV)showV(lastV)};
-  const paintMe=(extra)=>{const e=$('#me');if(e&&!e.dataset.busy)e.innerHTML='<div class="me-tag">Juegas como <b>'+esc(me)+'</b> · <a href="#" id="chg" style="color:inherit">cambiar</a> · <a href="#" id="chf" style="color:inherit">mi foto</a></div>';const c=$('#chg');if(c)c.onclick=ev=>{ev.preventDefault();pick()};const cf=$('#chf');if(cf)cf.onclick=ev=>{ev.preventDefault();photo()}};
+  const paintMe=(extra)=>{const e=$('#me');if(e&&!e.dataset.busy)e.innerHTML='<div class="me-tag">Juegas como <b>'+esc(me)+'</b> · <a href="#" id="chg" style="color:inherit">cambiar</a> · <a href="#" id="chf" style="color:inherit">mi foto</a>'+(S&&S.power&&S.power[me]&&S.power[me].length?'<br>⚡ Tus jugadas de poder: '+S.power[me].map(k=>POWERS[k].i+' '+POWERS[k].n).join(', '):'')+'</div>';const c=$('#chg');if(c)c.onclick=ev=>{ev.preventDefault();pick()};const cf=$('#chf');if(cf)cf.onclick=ev=>{ev.preventDefault();photo()}};
   const ring=r=>{
-    const sp=S?S.spinPos:0;S={names:r.n,hold:r.h||[],pile:r.p||0,dir:r.dir||1,spinPos:sp||0};
+    const sp=S?S.spinPos:0;S={names:r.n,hold:r.h||[],pile:r.p||0,dir:r.dir||1,spinPos:sp||0,power:r.pw||{}};
   };
   const applyMarks=mk=>{if(!mk)return;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('hot','sel','tgt'));if(mk.sel!=null&&$('#c'+mk.sel))$('#c'+mk.sel).classList.add('sel');(mk.hot||[]).forEach(i=>{const c=$('#c'+i);if(c)c.classList.add('hot')});(mk.tgt||[]).forEach(i=>{const c=$('#c'+i);if(c)c.classList.add('tgt')})};
   const clean=h=>window.DOMPurify?DOMPurify.sanitize(h,{FORBID_TAGS:['button','form','input','style','img','a'],FORBID_ATTR:['id','onclick'],KEEP_CONTENT:false}):'<p>'+esc(h.replace(/<[^>]*>/g,' '))+'</p>';
@@ -917,8 +1006,19 @@ function guestMode(){
   netStart(ROOM,async m=>{
     if(m.t==='v'){names=m.r.n;if(!me||names.indexOf(me)<0){if(app.dataset.mode!=='pick'){me=null;lastV=m;pick()}else lastV=m;return}if(!joined){joined=true;hello();enter()}showV(m)}
     if(m.t==='spin'&&me&&$('#ring')){ring(m.r);S.spinPos=m.from||0;drawRing();if(!soundOn){const t=sfx.tick,d=sfx.ding;sfx.tick=()=>{};sfx.ding=()=>{};spinning=spinTo(m.to);await spinning;sfx.tick=t;sfx.ding=d}else{spinning=spinTo(m.to);await spinning}spinning=null}
-    if(m.t==='vote'&&me){const e=$('#me');if(!e)return;e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);if(navigator.vibrate)navigator.vibrate(150);e.innerHTML='<div class="card"><h3>Tu voto</h3><p>¿Quién es más probable que '+esc(m.q)+'?</p></div><div class="vote">'+m.o.map((x,k)=>'<button class="gold" data-v="'+k+'">'+esc(x)+'</button>').join('')+'</div>';
+    if(m.t==='vote'&&me){const e=$('#me');if(!e)return;e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);if(navigator.vibrate)navigator.vibrate(150);e.innerHTML='<div class="card"><h3>Tu voto</h3><p>¿Quién es más probable que '+esc(m.q)+'?</p></div><div class="fxwrap"><div class="vote">'+m.o.map((x,k)=>'<button class="gold" data-v="'+k+'">'+esc(x)+'</button>').join('')+'</div></div>';
+      applyFx(e,(m.fx&&m.fx[me])||[],soundOn);
       e.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{send({t:'ballot',id:myId,v:+b.dataset.v});e.innerHTML='<div class="card"><h3>Voto enviado</h3><p>Has votado a '+B(m.o[+b.dataset.v])+'. Mira la pantalla principal.</p></div>'})}
+
+    if(m.t==='pp'&&me){const e=$('#me');if(!e)return;if(m.p&&S)S.power=m.p;const mine=(S&&S.power&&S.power[me])||[];e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);
+      if(!mine.length){e.innerHTML='<div class="card"><h3>⚡ Jugadas de poder</h3><p>No te queda ninguna. Cruza los dedos…</p></div>';return}
+      if(navigator.vibrate)navigator.vibrate([100,50,100]);if(soundOn)sfx.gong();
+      const uniq=[...new Set(mine)];
+      e.innerHTML='<div class="card"><h3>⚡ ¡Usa tu jugada de poder!</h3><p>Tienes unos segundos.</p></div><div class="pwc">'+uniq.map(k=>'<button class="gold" data-p="'+k+'">'+POWERS[k].i+' '+POWERS[k].n+'</button>').join('')+'<button data-p="">Ahora no</button></div>';
+      e.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(!k){e.innerHTML='<div class="card"><p>Te la guardas para otra vez.</p></div>';return}
+        if(POWERS[k].self){send({t:'pu',id:myId,k});e.innerHTML='<div class="card"><h3>'+POWERS[k].i+' '+POWERS[k].n+'</h3><p>Hecho. Tu voto contará doble.</p></div>';return}
+        e.innerHTML='<div class="card"><h3>'+POWERS[k].i+' '+POWERS[k].n+'</h3><p>¿A quién se lo haces?</p></div><div class="vote">'+m.o.filter(x=>x!==me).map(x=>'<button class="gold" data-t="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
+        e.querySelectorAll('[data-t]').forEach(t=>t.onclick=()=>{send({t:'pu',id:myId,k,to:t.dataset.t});e.innerHTML='<div class="card"><h3>'+POWERS[k].i+' ¡Lanzado!</h3><p>'+esc(t.dataset.t)+' lo va a pasar mal. Mira la pantalla.</p></div>'})})}
     if(m.t==='ava')setAvatar(m.name,m.img);
     if(m.t==='voteEnd'){const e=$('#me');if(e){delete e.dataset.busy;paintMe()}}
     if(m.t==='mis'&&m.to===myId){const e=$('#me');if(!e)return;e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);if(soundOn)sfx.gong();if(navigator.vibrate)navigator.vibrate([200,100,200]);
