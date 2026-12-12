@@ -840,7 +840,7 @@ function guestMode(){
   const iv=setInterval(()=>{if(names)clearInterval(iv);else hello()},3000);
   setTimeout(()=>{if(!names)app.innerHTML='<div style="text-align:center;padding-top:20vh"><h1>Regalos bajo sospecha</h1><p class="lead" style="margin:1em auto">Esperando a que la partida empiece en el móvil de quien la dirige…</p></div>'},4000);
 }
-if(QS.get('relay'))window.__t={sec:()=>secretGame(),voto:i=>voto(i),mis:()=>missionTwist(),S:()=>S};
+if(QS.get('relay'))window.__t={sec:()=>secretGame(),voto:i=>voto(i),mis:()=>missionTwist(),S:()=>S,G:()=>SECRETS};
 if(GUEST)guestMode();else setup();
 }
 </script>
