@@ -117,6 +117,8 @@ body.guest #bar{position:absolute}
 .opts4{display:grid;gap:.6em;width:min(40em,100%)}
 .opts4 button{text-align:left;font-weight:700}
 #app{padding-top:64px}
+.chip .av{width:1.9em;height:1.9em;border-radius:50%;object-fit:cover;vertical-align:middle;margin:-.35em .4em -.3em -.55em;border:2px solid var(--gold)}
+.bigav{display:block;margin:0 auto .3em;width:clamp(90px,13vw,170px);height:clamp(90px,13vw,170px);border-radius:50%;border:4px solid var(--gold);box-shadow:0 0 40px rgba(232,195,95,.45);object-fit:cover}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
 </head>
@@ -236,7 +238,7 @@ function flash(){document.body.classList.remove('flash');void document.body.offs
 
 /* ---------- contenido del juego ---------- */
 const RETOS=['Imita a alguien de esta mesa hasta que lo adivinen.','Canta 10 segundos de un villancico con voz de ópera.','Cuenta en 30 segundos tu recuerdo navideño más vergonzoso.','Haz un brindis de 20 segundos por la persona de tu izquierda.','Di tres cosas buenas de quien tienes enfrente.','Habla con acento extranjero hasta tu próximo turno.','Haz el baile más ridículo que sepas durante 10 segundos.','Imita a tu animal favorito hasta que lo adivinen.','Di el nombre de todos los de la mesa sin equivocarte, de un tirón.','Haz una reverencia real y saluda como un rey o una reina.','Cuenta un chiste. Si nadie se ríe, cuenta otro.','Recita la lista de la compra como si fuera un poema épico.','Aguanta 20 segundos con cara de póker mientras los demás intentan hacerte reír.','Tararea una canción y que la mesa la adivine en 30 segundos.','Haz de presentador del tiempo y da el pronóstico de esta cena.','Habla como un robot hasta tu próximo turno.','Haz la mímica de una película hasta que la adivinen.','Di un trabalenguas tres veces seguidas sin fallar: «tres tristes tigres tragaban trigo en un trigal».','Cuenta qué regalo te gustaría que hubiera en el montón, sin decir la palabra «regalo».','Pon voz de abuelito y cuenta cómo eran las Navidades «de antes».'];
-const VOTOS=['se quede dormido en el sofá después de cenar','se coma el último turrón sin preguntar','llegue tarde a su propia boda','gane un concurso de la tele','abra los regalos antes de tiempo','se pierda con el GPS puesto','llore viendo una película de dibujos','haga trampas en este juego','se haga famoso en internet','olvide dónde ha aparcado','tenga el móvil sin batería ahora mismo','se ría en el momento menos oportuno','regale algo que le regalaron a él o a ella','sobreviva a un apocalipsis zombi','acabe la cena con la camisa manchada'];
+const VOTOS=['se quede dormido en el sofá después de cenar','se coma el último turrón sin preguntar','llegue tarde a su propia boda','gane un concurso de la tele','abra los regalos antes de tiempo','se pierda con el GPS puesto','llore viendo una película de dibujos','haga trampas en este juego','se haga famoso en internet','olvide dónde ha aparcado','tenga el móvil sin batería ahora mismo','se ría en el momento menos oportuno','regale algo que le regalaron a él o a ella','sobreviva a un apocalipsis zombi','acabe la cena con la camisa manchada','tenga más fotos de comida que de personas en el móvil','se haga un selfie con Papá Noel este año','monte un drama por una partida de cartas','se apunte al gimnasio en enero y lo deje en febrero','sea el primero en dormirse esta noche','se aprenda una coreografía de TikTok','envíe un audio de más de 5 minutos','sobreviva una semana sin móvil','gane un reality show','se pierda en un centro comercial','se coma el roscón entero sin compartir','llore con un anuncio de la lotería','sea pillado cantando en la ducha','se haga viral sin querer','se olvide de su propio cumpleaños','haya regalado lo más raro esta noche','le compre un regalo a su mascota','se haga vegano solo durante un día','acabe siendo alcalde del pueblo','cuente el mismo chiste dos veces en la misma cena','se quede con el mejor regalo al final','esconda los polvorones de la abuela','haga un directo en redes durante la cena','se presente a Eurovisión','se case en Las Vegas'];
 const MISIONES=[n=>'Consigue que '+n+' te sirva algo de beber sin pedírselo directamente.',n=>'Haz reír a carcajadas a '+n+' antes de que acabe el juego.',()=>'Consigue que tres personas distintas digan la palabra «turrón».',n=>'Choca los cinco con '+n+' sin explicar por qué.',()=>'Consigue que alguien te dé las gracias por algo.',n=>'Logra que '+n+' cante, aunque sea una frase de una canción.',()=>'Di la palabra «misterio» cinco veces sin que nadie note nada raro.',n=>'Consigue que '+n+' te pase la sal (o lo que sea) sin pedírselo.'];
 const FLAVOR=[i=>NM(i)+' coge el regalo que quiera del montón.',i=>NM(i)+' coge el regalo que quiera del montón.',i=>NM(i)+' coge un regalo del montón con los ojos cerrados.',i=>NM(ix(i,1))+' elige qué regalo del montón se lleva '+NM(i)+'.',i=>NM(i)+' tiene que coger el regalo más pequeño del montón.',i=>NM(i)+' tiene que coger el regalo más grande del montón.'];
 
@@ -261,6 +263,52 @@ function snap(){const c=JSON.parse(JSON.stringify(S));delete c.hist;S.hist=(S.hi
 function undo(){if(!S.hist||!S.hist.length)return false;const h=S.hist,prev=h.pop();S=Object.assign(prev,{hist:h});save();return true}
 const btn=id=>new Promise(r=>on(id,r));
 
+
+/* ---------- fotos de perfil con filtro ---------- */
+const AV=store.get('rbs-av')||{};
+const AVOK=s=>typeof s==='string'&&s.length<4200&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+function avImg(name,cls){return AV[name]?'<img class="'+(cls||'av')+'" alt="" src="'+AV[name]+'">':''}
+function fillAvatars(root){(root||document).querySelectorAll('[data-av]').forEach(e=>{const nm=e.getAttribute('data-av');if(AV[nm])e.innerHTML='<img class="bigav" alt="" src="'+AV[nm]+'">'})}
+function setAvatar(name,img){if(!AVOK(img)||!name)return;AV[name]=img;store.set('rbs-av',AV);if(S&&S.names&&$('#ring'))drawRing();fillAvatars()}
+const FILTERS={
+ 'Perrito':(c,s)=>{c.fillStyle='#7a4a24';[[.12,.3],[.88,.3]].forEach(p=>{c.save();c.translate(p[0]*s,p[1]*s);c.rotate(p[0]<.5?.35:-.35);c.beginPath();c.ellipse(0,0,s*.11,s*.24,0,0,7);c.fill();c.restore()});
+   c.fillStyle='#1b1b1b';c.beginPath();c.ellipse(s*.5,s*.6,s*.07,s*.05,0,0,7);c.fill();c.fillStyle='#ff7aa8';c.beginPath();c.ellipse(s*.5,s*.76,s*.05,s*.08,0,0,7);c.fill()},
+ 'Gatito':(c,s)=>{c.fillStyle='#f0a24b';[[.22,.04,.1,.32,.36,.3],[.78,.04,.9,.32,.64,.3]].forEach(t=>{c.beginPath();c.moveTo(t[0]*s,t[1]*s);c.lineTo(t[2]*s,t[3]*s);c.lineTo(t[4]*s,t[5]*s);c.fill()});
+   c.fillStyle='#ff8fb0';c.beginPath();c.moveTo(s*.46,s*.58);c.lineTo(s*.54,s*.58);c.lineTo(s*.5,s*.63);c.fill();c.strokeStyle='#fff';c.lineWidth=s*.012;
+   [[-1,-.03],[-1,.02],[1,-.03],[1,.02]].forEach(w=>{c.beginPath();c.moveTo(s*(.5+w[0]*.08),s*.62);c.lineTo(s*(.5+w[0]*.3),s*(.6+w[1]*3));c.stroke()})},
+ 'Perrito caliente':(c,s)=>{c.fillStyle='#e0a458';c.beginPath();c.ellipse(s*.06,s*.5,s*.16,s*.52,0,0,7);c.fill();c.beginPath();c.ellipse(s*.94,s*.5,s*.16,s*.52,0,0,7);c.fill();
+   c.strokeStyle='#ffd400';c.lineWidth=s*.035;c.lineJoin='round';c.beginPath();for(let k=0;k<=8;k++){const x=s*(.18+k*.08),y=s*(k%2?.1:.18);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
+   c.strokeStyle='#d62828';c.beginPath();for(let k=0;k<=8;k++){const x=s*(.18+k*.08),y=s*(k%2?.9:.82);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()},
+ 'Astronauta':(c,s)=>{c.strokeStyle='#e9edf2';c.lineWidth=s*.12;c.beginPath();c.arc(s*.5,s*.5,s*.44,0,7);c.stroke();c.strokeStyle='#9aa4b1';c.lineWidth=s*.02;c.beginPath();c.arc(s*.5,s*.5,s*.38,0,7);c.stroke();
+   c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=s*.03;c.beginPath();c.arc(s*.5,s*.5,s*.3,3.6,4.4);c.stroke();c.fillStyle='#e9edf2';c.fillRect(s*.47,0,s*.06,s*.08);c.fillStyle='#ff3b3b';c.beginPath();c.arc(s*.5,s*.03,s*.035,0,7);c.fill()},
+ 'Reno':(c,s)=>{c.strokeStyle='#6b3e1e';c.lineWidth=s*.04;c.lineCap='round';[1,-1].forEach(d=>{const x=s*(.5+d*.22);c.beginPath();c.moveTo(x,s*.2);c.lineTo(x+d*s*.1,s*.02);c.moveTo(x+d*s*.05,s*.11);c.lineTo(x+d*s*.17,s*.1);c.moveTo(x+d*s*.02,s*.15);c.lineTo(x-d*s*.06,s*.04);c.stroke()});
+   c.fillStyle='#e01e1e';c.beginPath();c.arc(s*.5,s*.6,s*.065,0,7);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(s*.48,s*.58,s*.02,0,7);c.fill()},
+ 'Papá Noel':(c,s)=>{c.fillStyle='#d62828';c.beginPath();c.moveTo(s*.15,s*.22);c.quadraticCurveTo(s*.55,-s*.12,s*.92,s*.05);c.lineTo(s*.85,s*.22);c.fill();c.fillStyle='#fff';c.fillRect(s*.1,s*.18,s*.8,s*.09);c.beginPath();c.arc(s*.92,s*.07,s*.06,0,7);c.fill();
+   for(let k=0;k<9;k++){c.beginPath();c.arc(s*(.2+k*.075),s*(.86+Math.sin(k)*.04),s*.09,0,7);c.fill()}},
+ 'Pirata':(c,s)=>{c.fillStyle='#b5172b';c.beginPath();c.moveTo(0,s*.25);c.quadraticCurveTo(s*.5,-s*.05,s,s*.25);c.lineTo(s,s*.12);c.lineTo(0,s*.12);c.fill();c.fillRect(0,0,s,s*.14);
+   c.fillStyle='#111';c.beginPath();c.ellipse(s*.38,s*.44,s*.09,s*.07,0,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=s*.015;c.beginPath();c.moveTo(s*.05,s*.3);c.lineTo(s*.95,s*.5);c.stroke()},
+ 'Rey o reina':(c,s)=>{c.fillStyle='#f2c230';c.beginPath();c.moveTo(s*.22,s*.24);c.lineTo(s*.22,s*.06);c.lineTo(s*.36,s*.16);c.lineTo(s*.5,s*.02);c.lineTo(s*.64,s*.16);c.lineTo(s*.78,s*.06);c.lineTo(s*.78,s*.24);c.fill();
+   ['#d62828','#2a9d8f','#3a86ff'].forEach((col,k)=>{c.fillStyle=col;c.beginPath();c.arc(s*(.35+k*.15),s*.2,s*.025,0,7);c.fill()})},
+ 'Sin filtro':()=>{}
+};
+function avatarEditor(name,onDone){
+  let img=null,f='Perrito';
+  app.className='setup';app.dataset.mode='pick';
+  app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Tu foto de jugador</h1><p class="note">Pon la cara en el centro del círculo.</p><canvas id="avc" width="320" height="320" style="width:min(70vw,300px);border-radius:50%;background:#173f33;border:4px solid var(--gold)"></canvas><div class="row" style="margin:.8em 0"><label class="gold" style="display:inline-grid;place-items:center;min-height:44px;padding:.5em 1.2em;border-radius:14px;background:var(--gold);color:#1b1407;font-weight:800;cursor:pointer">Hacer foto<input id="avf" type="file" accept="image/*" capture="user" hidden></label></div><div class="row" id="flt">'+Object.keys(FILTERS).map(k=>'<button data-f="'+k+'">'+k+'</button>').join('')+'</div><div class="row" style="margin-top:1em"><button class="primary" id="avok">Usar esta foto</button><button id="avskip">Ahora no</button></div></div>';
+  const cv=$('#avc'),c=cv.getContext('2d'),s=320;
+  const draw=()=>{c.clearRect(0,0,s,s);c.save();c.beginPath();c.arc(s/2,s/2,s/2,0,7);c.clip();c.fillStyle='#173f33';c.fillRect(0,0,s,s);
+    if(img){const m=Math.min(img.width,img.height);c.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s)}else{c.fillStyle='#e8c35f';c.font='800 120px Cinzel,serif';c.textAlign='center';c.textBaseline='middle';c.fillText('?',s/2,s/2)}
+    FILTERS[f](c,s);c.restore();
+    document.querySelectorAll('#flt button').forEach(b=>b.classList.toggle('gold',b.dataset.f===f))};
+  draw();
+  $('#avf').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>{img=im;draw()};im.src=u};
+  document.querySelectorAll('#flt button').forEach(b=>b.onclick=()=>{f=b.dataset.f;draw()});
+  $('#avok').onclick=()=>{if(!img)return;const o=document.createElement('canvas');o.width=o.height=72;const oc=o.getContext('2d');oc.drawImage(cv,0,0,72,72);
+    let q=.7,d=o.toDataURL('image/jpeg',q);while(d.length>3500&&q>.2){q-=.1;d=o.toDataURL('image/jpeg',q)}
+    onDone(AVOK(d)?d:null)};
+  $('#avskip').onclick=()=>onDone(null);
+}
+
 /* ---------- vista ---------- */
 const app=$('#app');
 function layoutGame(){
@@ -273,7 +321,7 @@ function drawRing(){
   const r=$('#ring');if(!r)return;
   const h=S.hold||[];
   r.innerHTML=S.names.map((nm,i)=>{const a=-Math.PI/2+i*2*Math.PI/n(),x=50+42*Math.cos(a),y=50+42*Math.sin(a);
-    return '<div class="chip'+(h[i]===1?' h1':h[i]===2?' h2':'')+'" id="c'+i+'" style="left:'+x+'%;top:'+y+'%">'+esc(nm)+'</div>'}).join('');
+    return '<div class="chip'+(h[i]===1?' h1':h[i]===2?' h2':'')+'" id="c'+i+'" style="left:'+x+'%;top:'+y+'%">'+avImg(nm)+esc(nm)+'</div>'}).join('');
   const pc=$('#pcount');if(pc)pc.textContent=S.pile>0?'Montón: '+S.pile:'Montón vacío';
   $('#dirlbl').innerHTML='Pases hacia '+dirName()+' · <span class="lg1"></span> regalo cerrado · <span class="lg2"></span> abierto';
 }
@@ -282,7 +330,7 @@ function markMore(list){list.forEach(i=>{MK.tgt.push(i);const c=$('#c'+i);if(c)c
 function panel(html,anim,quiet,dice){
   if(!GUEST&&!quiet&&NET.topic){NET.last={t:'v',h:html,a:anim||'',r:ringState(),s:NET.pend.splice(0),d:dice?1:0};send(NET.last)}
   if(quiet)NET.pend=[];
-  const p=$('#panel');p.innerHTML=html;p.classList.remove('enter','flip');void p.offsetWidth;p.classList.add(anim||'enter');
+  const p=$('#panel');p.innerHTML=html;fillAvatars(p);p.classList.remove('enter','flip');void p.offsetWidth;p.classList.add(anim||'enter');
   const f=p.querySelector('.primary')||p.querySelector('button');if(f)setTimeout(()=>f.focus({preventScroll:true}),60);
 }
 function on(id,fn){const b=document.getElementById(id);if(b)b.onclick=()=>{if(b.closest('#panel'))document.querySelectorAll('#panel button').forEach(x=>x.disabled=true);audioInit();fn()}}
@@ -326,15 +374,16 @@ async function nextTurn(){
   if(S.pile===0&&S.emptyAt==null){S.emptyAt=S.turnsDone;save();return emptyIntro()}
   if(S.pile===0&&S.turnsDone-S.emptyAt>=S.rounds*n())return finalIntro();
   const since=S.turnsDone-S.lastTwist;
-  if(S.twists&&since>=3&&(Math.random()<.25||since>=n()+2)){const k=pickTwist();if(k){snap();return twist(k)}}
+  if(S.minis&&holders().length>=2&&since>=2&&S.turnsDone-(S.lastMini||0)>=4&&Math.random()<.22){snap();S.lastTwist=S.turnsDone;return secretGame()}
+  if(S.twists&&holders().length>=2&&since>=3&&(Math.random()<.25||since>=n()+2)){const k=pickTwist();if(k){snap();return twist(k)}}
   snap();
   if(!S.queue.length)S.queue=shuffle(all());
   let i=S.queue.shift();
-  if(S.pile>0&&Math.random()<.6){const em=all().filter(k=>S.hold[k]===0&&k!==S.lastP);if(em.length){S.queue.push(i);i=rnd(em);S.queue=S.queue.filter(k=>k!==i)}}
+  if(S.pile>0&&(holders().length<2||Math.random()<.3)){const em=all().filter(k=>S.hold[k]===0&&k!==S.lastP);if(em.length){S.queue.push(i);i=rnd(em);S.queue=S.queue.filter(k=>k!==i)}}
   S.cur=i;S.lastP=i;save();
   panel('<div class="kicker">Nuevo turno</div><h2 class="big">La ruleta decide…</h2>'+progHTML());
   await spinTo(i);
-  panel('<div class="kicker">Turno de</div><h2 class="huge">'+esc(S.names[i])+'</h2><p class="lead">'+(S.hold[i]===2?'Tiene un regalo ya abierto.':S.hold[i]===1?'Tiene un regalo sin abrir.':'Aún no tiene regalo.')+'</p>'+progHTML()+'<button class="primary" id="go">Tirar el dado</button>');
+  panel('<div class="kicker">Turno de</div><div data-av="'+esc(S.names[i])+'"></div><h2 class="huge">'+esc(S.names[i])+'</h2><p class="lead">'+(S.hold[i]===2?'Tiene un regalo ya abierto.':S.hold[i]===1?'Tiene un regalo sin abrir.':'Aún no tiene regalo.')+'</p>'+progHTML()+'<button class="primary" id="go">Tirar el dado</button>');
   on('go',()=>roll(i,false));
 }
 function emptyIntro(){
@@ -354,8 +403,8 @@ function swapDone(a,b,actor){const t=swapTxt(a,b);swap(a,b);mark(actor!=null?act
 const rivals=i=>all().filter(k=>k!==i&&(S.hold[i]||S.hold[k]));
 
 const ACTS={
- coger:{sym:'✚',t:'Coger del montón',w:i=>S.hold[i]===0&&S.pile>0?90:0,run:i=>{S.hold[i]=1;S.pile--;done(i,rnd(FLAVOR)(i))}},
- robar:{sym:'✋',t:'Robar',w:i=>holders([i]).length?(S.hold[i]?14:12):0,run:async i=>{const t=await pickNames('¿A quién le robas?',esc(S.names[i])+' roba',holders([i]),1);swapDone(i,t)}},
+ coger:{sym:'✚',t:'Coger del montón',w:i=>S.hold[i]===0&&S.pile>0?35:0,run:i=>{S.hold[i]=1;S.pile--;done(i,rnd(FLAVOR)(i))}},
+ robar:{sym:'✋',t:'Robar',w:i=>holders([i]).length?(S.hold[i]?14:16):0,run:async i=>{const t=await pickNames('¿A quién le robas?',esc(S.names[i])+' roba',holders([i]),1);swapDone(i,t)}},
  der:{sym:'→',t:'Pasa a tu derecha',w:i=>S.hold[i]?9:0,run:i=>swapDone(i,ix(i,1))},
  izq:{sym:'←',t:'Pasa a tu izquierda',w:i=>S.hold[i]?9:0,run:i=>swapDone(i,ix(i,-1))},
  otros:{sym:'⇄',t:'Cambio ajeno',w:i=>holders([i]).length>=2?7:0,run:async i=>{const p=await pickNames('Elige a dos personas',esc(S.names[i])+' obliga a dos personas a intercambiar',holders([i]),2);swapDone(p[0],p[1],i)}},
@@ -371,7 +420,8 @@ const ACTS={
 };
 async function roll(i,again){
   const pool=Object.keys(ACTS).filter(k=>ACTS[k].w(i)>0&&!(again&&k==='doble'));
-  const key=pickW(pool.map(k=>({k:k,w:ACTS[k].w(i)}))).k;
+  let key=pickW(pool.map(k=>({k:k,w:ACTS[k].w(i)}))).k;
+  if(S.hold[i]===0&&S.pile>0&&holders().length<2)key='coger';
   panel(CUBE,null,true);sfx.roll();
   await slotSpin();
   showAct(i,key,true);
@@ -504,6 +554,99 @@ function twist(k){
   setTimeout(()=>TW[k].run(),1700);
 }
 
+
+/* ---------- minijuegos secretos ---------- */
+const LETRAS='ABCDEFGHILMNOPRSTV'.split('');
+const CATEGORIAS=['un postre','un país','un animal','algo que hay en una cocina','un nombre de persona','una película','un cantante o grupo','algo que se regala en Navidad','una comida','una marca','una profesión','algo que se lleva puesto','una ciudad de España','un deporte'];
+const YONUNCA=['Yo nunca he abierto un regalo antes de tiempo.','Yo nunca he regalado algo que me habían regalado a mí.','Yo nunca me he dormido en la sobremesa de Navidad.','Yo nunca he fingido que me gustaba un regalo.','Yo nunca he cantado en un karaoke.','Yo nunca he mandado un mensaje a la persona equivocada.','Yo nunca me he comido las uvas a destiempo.','Yo nunca he buscado mi nombre en internet.','Yo nunca me he caído en público.','Yo nunca he escondido turrón para que no me lo quitaran.','Yo nunca he hablado solo en voz alta por la calle.','Yo nunca he llegado tarde a una cena familiar.'];
+const PREFIERES=[['no volver a comer turrón','no volver a comer jamón'],['cantar un villancico solo delante de todos','bailar 1 minuto sin música'],['tener que decir siempre la verdad','no poder volver a hablar en las cenas'],['pasar las Navidades en la playa','en una cabaña nevada'],['regalar siempre calcetines','recibir siempre calcetines'],['ser invisible','poder volar'],['que te lean la mente','leer la mente de los demás'],['volver a los 10 años','saltar a los 80']];
+const MIMICA=['Papá Noel atascado en la chimenea','un reno con resfriado','la abuela haciendo croquetas','alguien abriendo un regalo que no le gusta','montar el árbol de Navidad','las uvas de Nochevieja','un turista perdido','un pingüino patinando','un mago fallando un truco','un influencer haciendo un directo','un perro viendo el aspirador','alguien buscando el mando de la tele'];
+const FRASES=['El reno de la abuela se ha comido el turrón de chocolate','Mañana vamos a esquiar con el primo de Cuenca','Mi gato canta villancicos cuando nadie le mira','La tía Puri esconde polvorones en el bolso'];
+const COLMENA=['un postre navideño','un villancico','un regalo típico','algo que hay en la mesa de Nochebuena','un personaje de dibujos animados','una fruta','un color de la Navidad','un plato que no soportas'];
+const SIMON=['tocaos la nariz','levantad la mano derecha','poned cara de susto','aplaudid dos veces','guiñad un ojo','tocaos la cabeza','decid «jo, jo, jo»','señalad al techo','cruzad los brazos','poneos de pie','sacad la lengua','tocaos una oreja'];
+const PICK=a=>a[Math.floor(Math.random()*a.length)];
+const SECRETS=[
+ {t:'Mente colmena',d:()=>'Pensad en <b>'+PICK(COLMENA)+'</b>. A la de tres, todos decís vuestra respuesta en voz alta a la vez. Quien diga algo que no ha dicho nadie más, pierde.',timer:0,res:'lose'},
+ {t:'Simón dice',auto:'simon',d:()=>'Haced solo lo que diga la pantalla cuando empiece por <b>«Simón dice»</b>. Quien falle, queda eliminado. El último en pie gana.',res:'win'},
+ {t:'Categorías relámpago',d:()=>{const l=PICK(LETRAS),c=PICK(CATEGORIAS);return 'Por turnos, empezando por quien tenga el turno y siguiendo hacia la derecha, decid <b>'+c+'</b> que empiece por <b>'+l+'</b>. Quien tarde más de 5 segundos o repita, pierde.'},res:'lose'},
+ {t:'Yo nunca',auto:'yonunca',d:()=>'Leeré 5 frases. Quien SÍ lo haya hecho, levanta la mano. Quien levante más veces la mano, pierde.',res:'lose'},
+ {t:'¿Qué prefieres?',d:()=>{const p=PICK(PREFIERES);return '¿Qué prefieres: <b>'+p[0]+'</b> o <b>'+p[1]+'</b>? A la de tres, mano izquierda para lo primero y derecha para lo segundo. El grupo más pequeño defiende su elección en 20 segundos. La mesa decide quién lo ha defendido peor.'},res:'lose'},
+ {t:'Mímica relámpago',spin:1,secret:()=>PICK(MIMICA),d:n=>B(n)+' hace la mímica de lo que verá en la pantalla. Los demás, cerrad los ojos hasta que '+esc(n)+' lo haya leído. Tenéis 45 segundos para adivinarlo. Quien acierte, gana.',timer:45,res:'win'},
+ {t:'El teléfono escacharrado',spin:1,secret:()=>PICK(FRASES),d:n=>'Solo '+B(n)+' mira la frase. Luego la susurra a quien tiene a su derecha, y así hasta dar la vuelta a la mesa. El último la dice en voz alta. Si sale igual, todos ganáis. Si no, el desastre está asegurado.',res:'none'},
+ {t:'Duelo de miradas',spin:2,d:(a,b)=>B(a)+' y '+B(b)+' se miran fijamente. Los demás pueden hacer lo que quieran para hacerles reír, sin tocarles. Quien se ría o aparte la mirada primero, pierde.',timer:60,res:'lose'},
+ {t:'El rey del silencio',d:()=>'Silencio absoluto durante 45 segundos. El resto puede poner caras, pero sin hacer ruido. La primera persona que hable o se ría, pierde.',timer:45,res:'lose'},
+ {t:'¡Turrón!',d:()=>'Contad en voz alta por turnos hacia la derecha: 1, 2, 3… Cada número que sea múltiplo de 7 o que lleve un 7 se sustituye por <b>«¡Turrón!»</b>. Quien se equivoque, pierde.',res:'lose'},
+ {t:'Contad hasta 20',d:()=>'Toda la mesa cuenta hasta 20, en desorden: cualquiera dice el siguiente número, pero si dos personas hablan a la vez, se vuelve a empezar. Tenéis 90 segundos. Si lo conseguís, todos pasáis el regalo a la derecha para celebrarlo.',timer:90,res:'group'},
+ {t:'Dos verdades y una mentira',spin:1,d:n=>B(n)+' cuenta dos verdades y una mentira sobre su vida. La mesa vota cuál es la mentira. Si no la pilláis, '+esc(n)+' gana.',res:'win'},
+ {t:'¿Quién soy?',spin:1,d:n=>B(n)+' piensa en un personaje famoso. La mesa tiene 20 preguntas de sí o no para adivinarlo. Quien lo adivine, gana. Si nadie lo adivina, gana '+esc(n)+'.',res:'win'},
+ {t:'Palabras encadenadas',d:()=>'Por turnos hacia la derecha, cada uno dice una palabra que empiece por la última sílaba de la anterior. Empieza: <b>'+PICK(['turrón','regalo','Navidad','polvorón','estrella','camino'])+'</b>. Quien se quede en blanco 5 segundos, pierde.',res:'lose'},
+ {t:'Batalla de rap navideño',spin:2,d:(a,b)=>B(a)+' contra '+B(b)+': 20 segundos cada uno rapeando sobre <b>'+PICK(['el turrón','la cuñada','el amigo invisible','las uvas','la sobremesa'])+'</b>. La mesa elige al ganador con aplausos.',timer:0,res:'win'},
+ {t:'Imita al de tu derecha',d:()=>'Durante 30 segundos, todos imitáis a la persona que tenéis a la derecha: gestos, voz y forma de sentarse. La mesa elige la mejor imitación.',timer:30,res:'win'},
+ {t:'Orquesta navideña',d:()=>'Cada uno elige un instrumento y lo hace solo con la boca: tambor, trompeta, violín… Tocad juntos «Campana sobre campana». La mesa elige al mejor músico.',res:'win'},
+ {t:'Brindis encadenado',d:()=>'Construid un brindis entre todos, diciendo una sola palabra cada uno hacia la derecha. Quien rompa la frase o se ría, pierde.',res:'lose'},
+ {t:'Tararea y adivina',spin:1,d:n=>B(n)+' tararea, sin letra, una canción conocida: un villancico, un éxito del verano o una canción viral. Quien la adivine primero, gana.',timer:30,res:'win'},
+ {t:'Pon cara de…',spin:1,secret:()=>PICK(['alguien que ha visto un fantasma','quien recibe calcetines por quinta vez','un gato ofendido','alguien que pisa una pieza de Lego','quien se da cuenta de que es lunes','un villano de telenovela']),d:n=>'Solo '+B(n)+' mira la pantalla y pone esa cara sin hablar. Quien la adivine en 20 segundos, gana.',timer:20,res:'win'},
+ {t:'La estatua',auto:'estatua',d:()=>'Cuando suene la música, todos bailáis sentados. Cuando pare, quietos como estatuas. Quien se mueva, pierde.',res:'lose'},
+ {t:'Piedra, papel o tijera humano',d:()=>'Torneo relámpago: por parejas, jugad a piedra, papel o tijera. Los ganadores juegan entre sí hasta que quede una persona. Gana el campeón.',res:'win'},
+ {t:'Acento sorpresa',spin:1,d:n=>B(n)+' tiene que contar cómo ha sido su día con acento <b>'+PICK(['argentino','andaluz','gallego','francés','de robot','de presentador de telediario'])+'</b>. Si alguien de la mesa se ríe, '+esc(n)+' gana.',timer:30,res:'win'},
+ {t:'El objeto invisible',d:()=>'Pasad de mano en mano un objeto invisible. Cada persona tiene que cambiarlo en otra cosa con mímica antes de pasarlo. Quien no sepa qué hacer en 5 segundos, pierde.',res:'lose'}
+];
+async function timerRun(sec){
+  for(let t=sec;t>0;t--){panel('<div class="timer pulse">'+t+'</div>',null,t!==sec);if(t<=5)sfx.tick();await sleep(1000)}
+  sfx.buzz();flash();shake();
+}
+async function secretGame(){
+  S.lastMini=S.turnsDone;S.seenMini=S.seenMini||[];
+  let pool=SECRETS.map((g,k)=>k).filter(k=>S.seenMini.indexOf(k)<0);if(!pool.length){S.seenMini=[];pool=SECRETS.map((g,k)=>k)}
+  const gi=rnd(pool),g=SECRETS[gi];S.seenMini.push(gi);save();mark(null);
+  sfx.gong();shake();panel('<h2 class="huge pulse" style="color:var(--gold)">¡Minijuego secreto!</h2>');await sleep(1700);
+  let who=[];
+  if(g.spin){const a=shuffle(all()).slice(0,g.spin);for(const k of a)await spinTo(k);who=a;mark(a[0]);markMore(a)}
+  const d=g.d.apply(null,who.map(k=>S.names[k]));
+  sfx.reveal();flash();
+  panel('<div class="kicker">Minijuego secreto</div><div class="card"><h2 class="big">'+g.t+'</h2><p>'+d+'</p></div><button class="primary" id="go">'+(g.secret?'Ver la palabra secreta':g.auto?'¡Empezar!':g.timer?'Empezar ('+g.timer+' s)':'¡A jugar!')+'</button>','flip');
+  await btn('go');
+  if(g.secret){
+    const w=g.secret();
+    panel('<div class="kicker">Solo '+esc(S.names[who[0]])+'</div><div class="card"><h2 class="big">'+esc(w)+'</h2></div><button class="primary" id="go">Ocultar y empezar</button>',null,true);
+    send({t:'v',h:'<div class="kicker">Minijuego secreto</div><h2 class="big">'+g.t+'</h2><p class="lead">Solo '+esc(S.names[who[0]])+' puede mirar la pantalla principal.</p>',r:ringState(),s:[]});
+    await btn('go');
+  }
+  if(g.auto==='simon'){
+    const cmds=shuffle(SIMON).slice(0,10);
+    for(const c of cmds){const real=Math.random()<.7;panel('<h2 class="huge">'+(real?'Simón dice: ':'')+c+'</h2>');sfx.ding();await sleep(2600)}
+  }else if(g.auto==='yonunca'){
+    const fs=shuffle(YONUNCA).slice(0,5);
+    for(let k=0;k<fs.length;k++){panel('<div class="kicker">Frase '+(k+1)+' de 5</div><h2 class="big">'+fs[k]+'</h2><button class="primary" id="go">Siguiente</button>');sfx.ding();await btn('go')}
+  }else if(g.auto==='estatua'){
+    const was=A.on;setMusic(true);
+    for(let k=0;k<3;k++){A.mode='crazy';panel('<h2 class="huge pulse">¡Bailad!</h2>');await sleep(3000+Math.random()*4000);A.mode='calm';setMusic(false);sfx.buzz();flash();panel('<div class="go">¡QUIETOS!</div>');await sleep(3500);setMusic(true)}
+    setMusic(was);
+  }else if(g.timer){await timerRun(g.timer)}
+  CUR={sym:'✦',t:g.t};
+  if(g.res==='none'){twistCard('✦',g.t,'¡Bien jugado! Seguimos.');return}
+  if(g.res==='group'){
+    panel('<div class="card"><h2 class="big">¿Lo habéis conseguido?</h2></div><div class="row"><button class="primary" id="ok">¡Sí!</button><button id="ko">No</button></div>');
+    on('ok',()=>{rotate(1);confetti(120);twistCard('✦',g.t,'¡Lo habéis conseguido! Para celebrarlo, todos pasáis vuestro regalo hacia '+dirName()+'. La pantalla ya está actualizada.')});
+    on('ko',()=>twistCard('✦',g.t,'Esta vez no ha podido ser. Nadie se mueve.'));return;
+  }
+  const k=await pickNames(g.res==='win'?'¿Quién ha ganado?':'¿Quién ha perdido?',g.t,all(),1,'Nadie');
+  if(k==null){twistCard('✦',g.t,'Nadie se lleva nada esta vez.');return}
+  mark(k);
+  if(g.res==='win'){
+    confetti(100);
+    if(S.hold[k]===0&&S.pile>0){S.hold[k]=1;S.pile--;return twistCard('✦',g.t,'Premio: '+NM(k)+' coge un regalo del montón.')}
+    const t=holders([k]);
+    if(!t.length)return twistCard('✦',g.t,'¡Aplausos para '+NM(k)+'!');
+    const p=await pickNames('¿Qué regalo quieres?','Premio para '+esc(S.names[k]),t,1,'Me quedo como estoy');
+    if(p==null)return twistCard('✦',g.t,NM(k)+' gana y decide quedarse como está.');
+    const tx=swapTxt(k,p);swap(k,p);return twistCard('✦',g.t,'Premio: '+tx);
+  }
+  sfx.buzz();
+  if(S.hold[k]){const r=ix(k,1),tx=swapTxt(k,r);swap(k,r);return twistCard('✦',g.t,'Castigo: '+tx)}
+  twistCard('✦',g.t,NM(k)+' no tiene regalo que perder. Se libra por esta vez.');
+}
+
 /* ---------- final ---------- */
 function finalIntro(){
   S.phase='final';snap();save();mark(null);sfx.gong();shake();
@@ -532,7 +675,7 @@ async function openNext(){
   panel('<div class="kicker">La gran final</div><h2 class="big">¿A quién le toca abrir?</h2>');
   await spinTo(i);
   const was=S.hold[i];
-  panel('<div class="kicker">Momento de la verdad</div><h2 class="huge">'+esc(S.names[i])+'</h2><p class="lead">'+(was===2?'Ya lo había abierto: enséñalo otra vez con orgullo.':'Abre tu regalo delante de todos.')+'</p><button class="primary" id="go">'+(was===2?'Siguiente paso':'Redoble…')+'</button>');
+  panel('<div class="kicker">Momento de la verdad</div><div data-av="'+esc(S.names[i])+'"></div><h2 class="huge">'+esc(S.names[i])+'</h2><p class="lead">'+(was===2?'Ya lo había abierto: enséñalo otra vez con orgullo.':'Abre tu regalo delante de todos.')+'</p><button class="primary" id="go">'+(was===2?'Siguiente paso':'Redoble…')+'</button>');
   await btn('go');
   if(was!==2){sfx.drum(2.4);panel('<h2 class="huge pulse">¡Ábrelo!</h2>');await sleep(2500)}
   S.hold[i]=2;drawRing();confetti(120);flash();save();
@@ -542,7 +685,7 @@ async function openNext(){
 }
 function medal(k,kind,txt){
   S.medals[k]=(S.medals[k]||0)+1;save();sfx.reveal();confetti(100);mark(k);
-  panel('<div class="kicker">Medalla de '+kind+'</div><div class="sym" style="font-size:4em;color:var(--gold);line-height:1">✪</div><h2 class="huge">'+esc(S.names[k])+'</h2><p class="lead">'+txt+' ¡Que alguien le entregue una medalla!</p><button class="primary" id="go">'+(S.openQ.length?'Siguiente regalo':'Ver el medallero')+'</button>','flip');
+  panel('<div class="kicker">Medalla de '+kind+'</div><div class="sym" style="font-size:4em;color:var(--gold);line-height:1">✪</div><div data-av="'+esc(S.names[k])+'"></div><h2 class="huge">'+esc(S.names[k])+'</h2><p class="lead">'+txt+' ¡Que alguien le entregue una medalla!</p><button class="primary" id="go">'+(S.openQ.length?'Siguiente regalo':'Ver el medallero')+'</button>','flip');
   on('go',openNext);
 }
 function theEnd(){
@@ -590,6 +733,8 @@ function hostRoom(){
   netStart(room,m=>{
     if(m.t==='hi'){const g=NET.guests[m.id]||(NET.guests[m.id]={});if(m.name)g.name=String(m.name).slice(0,20);updInv();if(NET.last)send(NET.last);else if(S)send({t:'v',h:'<h2 class="big">La partida va a empezar…</h2>',r:ringState(),s:[]})}
     if(m.t==='ballot'&&NET.votes&&NET.onVote){NET.votes[m.id]=+m.v;NET.onVote()}
+    if(m.t==='ava')setAvatar(m.name,m.img);
+    if(m.t==='hi'&&m.name&&!NET.guests[m.id].avSent&&S){NET.guests[m.id].avSent=1;S.names.forEach(nm=>{if(AV[nm]&&nm!==m.name)send({t:'ava',name:nm,img:AV[nm]})})}
   });
   $('#bInv').hidden=false;
 }
@@ -659,11 +804,12 @@ function guestMode(){
   const pick=()=>{
     app.className='setup';app.dataset.mode='pick';
     app.innerHTML='<div style="text-align:center"><div class="kicker">Te unes a la partida</div><h1 style="font-size:clamp(34px,8vw,64px)">¿Quién eres?</h1><div class="row" style="margin-top:1em">'+names.map((x,k)=>'<button class="gold" data-k="'+k+'">'+esc(x)+'</button>').join('')+'</div><p class="note">Toca tu nombre. Se activará el sonido del juego en tu móvil.</p></div>';
-    app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{audioInit();if(A.music)A.music.gain.value=0;soundOn=true;$('#bMusic').textContent='Sonido: sí';me=names[+b.dataset.k];store.set('rbs-gname-'+ROOM,me);hello();enter()});
+    app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{audioInit();if(A.music)A.music.gain.value=0;soundOn=true;$('#bMusic').textContent='Sonido: sí';me=names[+b.dataset.k];store.set('rbs-gname-'+ROOM,me);photo()});
   };
   const hello=()=>send({t:'hi',id:myId,name:me});
+  const photo=()=>avatarEditor(me,d=>{if(d){setAvatar(me,d);send({t:'ava',id:myId,name:me,img:d})}hello();app.dataset.mode='';enter()});
   const enter=()=>{if(lastV)ring(lastV.r);if(!S)return;app.dataset.mode='';layoutGame();const x=document.createElement('div');x.id='me';app.prepend(x);paintMe();if(lastV)showV(lastV)};
-  const paintMe=(extra)=>{const e=$('#me');if(e&&!e.dataset.busy)e.innerHTML='<div class="me-tag">Juegas como <b>'+esc(me)+'</b> · <a href="#" id="chg" style="color:inherit">cambiar</a></div>';const c=$('#chg');if(c)c.onclick=ev=>{ev.preventDefault();pick()}};
+  const paintMe=(extra)=>{const e=$('#me');if(e&&!e.dataset.busy)e.innerHTML='<div class="me-tag">Juegas como <b>'+esc(me)+'</b> · <a href="#" id="chg" style="color:inherit">cambiar</a> · <a href="#" id="chf" style="color:inherit">mi foto</a></div>';const c=$('#chg');if(c)c.onclick=ev=>{ev.preventDefault();pick()};const cf=$('#chf');if(cf)cf.onclick=ev=>{ev.preventDefault();photo()}};
   const ring=r=>{
     const sp=S?S.spinPos:0;S={names:r.n,hold:r.h||[],pile:r.p||0,dir:r.dir||1,spinPos:sp||0};
   };
@@ -676,7 +822,7 @@ function guestMode(){
     ring(m.r);drawRing();applyMarks(m.r.mk);
     if(m.d){const p=$('#panel');p.innerHTML=CUBE;if(soundOn)sfx.roll();await slotSpin()}
     if(m!==lastV)return;
-    const p=$('#panel');p.innerHTML=clean(m.h);p.classList.remove('enter','flip');void p.offsetWidth;p.classList.add(m.a||'enter');
+    const p=$('#panel');p.innerHTML=clean(m.h);fillAvatars(p);p.classList.remove('enter','flip');void p.offsetWidth;p.classList.add(m.a||'enter');
     if(soundOn)playS(m.s);
     if(m.s&&m.s.indexOf('gong')>=0)shake();if(m.s&&m.s.indexOf('reveal')>=0)flash();if(/Feliz Navidad|Medalla|Ábrelo/.test(m.h))confetti(120);
   }
@@ -685,6 +831,7 @@ function guestMode(){
     if(m.t==='spin'&&me&&$('#ring')){ring(m.r);S.spinPos=m.from||0;drawRing();if(!soundOn){const t=sfx.tick,d=sfx.ding;sfx.tick=()=>{};sfx.ding=()=>{};spinning=spinTo(m.to);await spinning;sfx.tick=t;sfx.ding=d}else{spinning=spinTo(m.to);await spinning}spinning=null}
     if(m.t==='vote'&&me){const e=$('#me');if(!e)return;e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);if(navigator.vibrate)navigator.vibrate(150);e.innerHTML='<div class="card"><h3>Tu voto</h3><p>¿Quién es más probable que '+esc(m.q)+'?</p></div><div class="vote">'+m.o.map((x,k)=>'<button class="gold" data-v="'+k+'">'+esc(x)+'</button>').join('')+'</div>';
       e.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{send({t:'ballot',id:myId,v:+b.dataset.v});e.innerHTML='<div class="card"><h3>Voto enviado</h3><p>Has votado a '+B(m.o[+b.dataset.v])+'. Mira la pantalla principal.</p></div>'})}
+    if(m.t==='ava')setAvatar(m.name,m.img);
     if(m.t==='voteEnd'){const e=$('#me');if(e){delete e.dataset.busy;paintMe()}}
     if(m.t==='mis'&&m.to===myId){const e=$('#me');if(!e)return;e.dataset.busy=1;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),50);if(soundOn)sfx.gong();if(navigator.vibrate)navigator.vibrate([200,100,200]);
       e.innerHTML='<div class="card mission"><div class="sym">✉</div><h3>Tu misión secreta</h3><p>'+esc(m.x)+'</p><p class="note">Que nadie vea tu pantalla. Si la cumples sin que te pillen, en la gran final podrás quedarte el regalo que quieras.</p></div><button class="gold" id="hideM">Memorizada, ocultar</button>';
@@ -693,7 +840,7 @@ function guestMode(){
   const iv=setInterval(()=>{if(names)clearInterval(iv);else hello()},3000);
   setTimeout(()=>{if(!names)app.innerHTML='<div style="text-align:center;padding-top:20vh"><h1>Regalos bajo sospecha</h1><p class="lead" style="margin:1em auto">Esperando a que la partida empiece en el móvil de quien la dirige…</p></div>'},4000);
 }
-if(QS.get('relay'))window.__t={voto:i=>voto(i),mis:()=>missionTwist(),S:()=>S};
+if(QS.get('relay'))window.__t={sec:()=>secretGame(),voto:i=>voto(i),mis:()=>missionTwist(),S:()=>S};
 if(GUEST)guestMode();else setup();
 }
 </script>
