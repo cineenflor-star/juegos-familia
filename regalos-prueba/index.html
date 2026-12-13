@@ -363,68 +363,62 @@ function teeth(x,meta,W,H,ed,n,scale){const P=meta.oval.map(p=>[p[0]*W,p[1]*H]),
     const ox=cx+(px-cx)*1.14,oy=cy+(py-cy)*1.14,nx=cx-ox,ny=cy-oy,nl=Math.hypot(nx,ny),ux=nx/nl,uy=ny/nl,tw=ed*.17*scale,th=ed*(.32+.12*((k*7)%3)/2)*scale;
     x.beginPath();x.moveTo(ox-uy*tw,oy+ux*tw);x.quadraticCurveTo(ox+ux*th*.5-uy*tw*.4,oy+uy*th*.5+ux*tw*.4,ox+ux*th,oy+uy*th);x.quadraticCurveTo(ox+ux*th*.5+uy*tw*.4,oy+uy*th*.5-ux*tw*.4,ox+uy*tw,oy-ux*tw);x.closePath();x.fill();x.stroke()}
   x.restore()}
-const FRONT={
- vikingo:{draw:x=>{FX.brows(x,'#d2501e',-.3);FX.stache(x,'#ff6a1e','#a8300e',1.5,.8,1.4)}},
- tiburon:{tint:'rgba(60,140,255,.28)'},
- noel:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffffff','#cfd6e0',1.05,.78,.4);FX.brows(x,'#f4f4f4',-.32)}},
- pirata:{draw:x=>{FX.patch(x);FX.stache(x,'#3a2a1c','#0d0805',1,.78,1.4)}},
- reno:{draw:x=>{FX.cheeks(x,.3);FX.nose(x,'#ff1a1a',.26)}},
- pollo:{tint:'rgba(255,210,60,.12)',draw:x=>{FX.cheeks(x,.28);FX.beak(x)}},
- dino:{tint:'rgba(90,220,90,.15)'},
- elfo:{draw:x=>{FX.cheeks(x,.3);0}},
- astro:{draw:x=>{FX.cheeks(x,.3);FX.glass(x)}},
- buzo:{tint:'rgba(60,200,220,.18)',draw:x=>FX.glass(x)},
- reina:{draw:x=>{FX.cheeks(x,.3);x.fillStyle='#3a1a12';x.beginPath();x.arc(.55,.72,.05,0,7);x.fill()}},
- chef:{draw:x=>{FX.cheeks(x,.28);FX.stache(x,'#5a3a22','#24140a',1.2,.78,1.6)}},
- vaquero:{draw:x=>{FX.cheeks(x,.3);0}},
- hotdog:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffd400','#e0a800',.9,.78,.6)}}
-};
-const MASKC={};
-function charMask(meta,key,W,H,ed){const id=key+W+'|'+Math.round(ed);if(MASKC[id])return MASKC[id];
-  const cx=meta.oval.reduce((s,p)=>s+p[0],0)/meta.oval.length*W,cy=meta.oval.reduce((s,p)=>s+p[1],0)/meta.oval.length*H,sh=meta.shrink||.96;
-  const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');mx.filter='blur('+Math.max(3,Math.round(ed*.16))+'px)';mx.fillStyle='#000';mx.beginPath();
-  meta.oval.forEach((p,i)=>{const px=cx+(p[0]*W-cx)*sh,py=cy+(p[1]*H-cy)*sh+(p[1]*H<cy?(p[1]*H-cy)*(meta.top||0):0);i?mx.lineTo(px,py):mx.moveTo(px,py)});mx.closePath();mx.fill();return MASKC[id]=m}
-const SKINC={};
-function composeChar(meta,charImg,faceImg,out,key){
+const FRONT={tiburon:{tint:'rgba(60,140,255,.25)'},dino:{tint:'rgba(90,220,90,.12)'},buzo:{tint:'rgba(60,200,220,.12)'}};
+const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+const CMASK={},MASKC={},SKINC={};
+const maskImg=k=>CMASK[k]||(CMASK[k]=loadImg('chars/'+k+'_m.png'));
+// rectángulo de la cara (frente a barbilla) dentro del recorte: formato nuevo 200x250 o antiguo centrado en los ojos
+function srcRect(w,h){if(w===200)return[.14*w,.10*h,.86*w,.94*h];const ey=.3375*h,ed=.375*w;return[.5*w-1.15*ed,ey-1.35*ed,.5*w+1.15*ed,ey+1.85*ed]}
+function featherRect(img,r){const w=img.width,h=img.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='destination-in';
+  const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,rx=(r[2]-r[0])/2*1.12,ry=(r[3]-r[1])/2*1.08;x.translate(cx,cy);x.scale(1,ry/rx);const g=x.createRadialGradient(0,0,rx*.8,0,0,rx);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-w*2,-h*2,w*4,h*4);return c}
+function skinMask(key,mi,W,H,blur){const id=key+W+'|'+blur;if(MASKC[id])return MASKC[id];const m=document.createElement('canvas');m.width=W;m.height=H;const x=m.getContext('2d');
+  // la máscara es blanco/negro: pasar luminancia a alfa
+  x.drawImage(mi,0,0,W,H);const d=x.getImageData(0,0,W,H);for(let i=0;i<d.data.length;i+=4){d.data[i+3]=d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=0}x.putImageData(d,0,0);
+  const o=document.createElement('canvas');o.width=W;o.height=H;const ox=o.getContext('2d');ox.filter='blur('+blur+'px)';ox.drawImage(m,0,0);return MASKC[id]=o}
+function composeChar(meta,charImg,faceImg,out,key,mi){
   const W=meta.w,H=meta.h,c=out||document.createElement('canvas');if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;const x=c.getContext('2d'),HO=meta.hole;x.clearRect(0,0,W,H);
   if(HO){x.fillStyle=meta.inner||'#300';x.beginPath();x.ellipse((HO[0]+HO[2])/2*W,(HO[1]+HO[3])/2*H,(HO[2]-HO[0])/2*W+2,(HO[3]-HO[1])/2*H+2,0,0,7);x.fill()}else x.drawImage(charImg,0,0,W,H);
   if(!faceImg){if(HO)x.drawImage(charImg,0,0,W,H);return c}
-  const fw=faceImg.width,fh=faceImg.height,s1=[.3125*fw,.3375*fh],s2=[.6875*fw,.3375*fh],d1=[meta.eL[0]*W,meta.eL[1]*H],d2=[meta.eR[0]*W,meta.eR[1]*H];
-  const sv=[s2[0]-s1[0],s2[1]-s1[1]],dv=[d2[0]-d1[0],d2[1]-d1[1]],k=Math.hypot(dv[0],dv[1])/Math.hypot(sv[0],sv[1]),a=Math.atan2(dv[1],dv[0])-Math.atan2(sv[1],sv[0]);
-  const ed=Math.hypot(dv[0],dv[1]),ex=(d1[0]+d2[0])/2,ey=(d1[1]+d2[1])/2;
+  const fr=meta.fr,R=[fr[0]*W,fr[1]*H,fr[2]*W,fr[3]*H],s=srcRect(faceImg.width,faceImg.height);
+  const kx=(R[2]-R[0])/(s[2]-s[0]),ky=(R[3]-R[1])/(s[3]-s[1]);
+  const fw=R[2]-R[0],fh=R[3]-R[1],ex=(R[0]+R[2])/2,ey=R[1]+fh*.42,ed=fw/2.3;
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
-  fx.save();fx.translate(d1[0],d1[1]);fx.rotate(a);fx.scale(k,k*(meta.sy||1));fx.translate(-s1[0],-s1[1]);fx.drawImage(featherFace(faceImg),0,0);fx.restore();
+  fx.save();fx.translate(R[0]-s[0]*kx,R[1]-s[1]*ky);fx.scale(kx,ky);fx.drawImage(featherRect(faceImg,s),0,0);fx.restore();
   // igualar tono de piel con el muñeco (solo en la zona de la cara)
-  const rx=Math.max(0,ex-ed*2|0),ry=Math.max(0,ey-ed*2|0),rw=Math.min(W-rx,ed*4|0),rh=Math.min(H-ry,ed*4.4|0);
+  const rx=Math.max(0,R[0]-fw*.15|0),ry=Math.max(0,R[1]-fh*.1|0),rw=Math.min(W-rx,fw*1.3|0),rh=Math.min(H-ry,fh*1.2|0);
+  const ce=[(meta.eL[0]+meta.eR[0])/2*W,meta.eL[1]*H,(meta.eR[0]-meta.eL[0])*W];
   let sa=SKINC[key];if(!sa&&!HO){const q=document.createElement('canvas');q.width=W;q.height=H;const qx=q.getContext('2d');qx.drawImage(charImg,0,0,W,H);
-    const bx=Math.max(0,ex-ed*.45|0),by=Math.max(0,ey+ed*.15|0);sa=SKINC[key]=stats(qx.getImageData(bx,by,ed*.9|0,ed*.5|0).data)}
-  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,bx=ex-ed*.45-rx|0,by=ey+ed*.15-ry|0,sub=[];
-    for(let yy=by;yy<by+(ed*.5|0);yy+=2)for(let xx=bx;xx<bx+(ed*.9|0);xx+=2){const p=(yy*rw+xx)*4;if(p>=0&&p<d.length)sub.push(d[p],d[p+1],d[p+2],d[p+3])}
-    const sb=stats(sub),T=HO?.25:(meta.tone==null?.55:meta.tone),tgt=sa||sb;
-    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;for(let j=0;j<3;j++){const sd=sb[j][1]*(1-.25)+tgt[j][1]*.25;d[i+j]=(d[i+j]-sb[j][0])/sb[j][1]*Math.max(sd,sb[j][1]*.85)+(sb[j][0]*(1-T)+tgt[j][0]*T)}}
+    sa=SKINC[key]=stats(qx.getImageData(Math.max(0,ce[0]-ce[2]*.6|0),ce[1]+ce[2]*.2|0,ce[2]*1.2|0,ce[2]*.5|0).data)}
+  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,bx=ex-fw*.25-rx|0,by=ey+fh*.08-ry|0,sub=[];
+    for(let yy=by;yy<by+(fh*.18|0);yy+=2)for(let xx=bx;xx<bx+(fw*.5|0);xx+=2){const p=(yy*rw+xx)*4;if(p>=0&&p<d.length)sub.push(d[p],d[p+1],d[p+2],d[p+3])}
+    const sb=stats(sub),T=HO?.25:(meta.tone==null?.5:meta.tone),tgt=sa||sb;
+    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;for(let j=0;j<3;j++){const sd=sb[j][1]*.8+tgt[j][1]*.2;d[i+j]=(d[i+j]-sb[j][0])/sb[j][1]*Math.max(sd,sb[j][1]*.85)+(sb[j][0]*(1-T)+tgt[j][0]*T)}}
     fx.putImageData(img,rx,ry)}
-  if(!HO){fx.globalCompositeOperation='destination-in';fx.drawImage(charMask(meta,key,W,H,ed),0,0)}
+  if(!HO&&mi&&mi.naturalWidth){fx.globalCompositeOperation='destination-in';fx.drawImage(skinMask(key,mi,W,H,Math.max(1.5,ed*.05)),0,0)}
   const FR=FRONT[key]||{};fx.globalCompositeOperation='source-atop';
   if(FR.tint){fx.fillStyle=FR.tint;fx.fillRect(rx,ry,rw,rh)}
-  const sg=fx.createRadialGradient(ex,ey+ed*.35,ed*.7,ex,ey+ed*.35,ed*1.7);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.3)');fx.fillStyle=sg;fx.fillRect(rx,ry,rw,rh);
-  if(!HO){const tg=fx.createLinearGradient(0,ey-ed*1.1,0,ey-ed*.3);tg.addColorStop(0,'rgba(20,5,20,.4)');tg.addColorStop(1,'rgba(20,5,20,0)');fx.fillStyle=tg;fx.fillRect(rx,ry,rw,rh)}
+  const sg=fx.createRadialGradient(ex,ey+fh*.1,fw*.3,ex,ey+fh*.1,fw*.75);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.28)');fx.fillStyle=sg;fx.fillRect(rx,ry,rw,rh);
   fx.globalCompositeOperation='source-over';
   x.save();x.filter='saturate(1.2) contrast(1.08)';x.drawImage(f,0,0);x.restore();
   if(HO)x.drawImage(charImg,0,0,W,H);
-  if(FR.draw){x.save();x.translate(ex,ey);x.rotate(Math.atan2(dv[1],dv[0]));x.scale(ed,ed);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=ed*.06;x.shadowOffsetY=ed*.03;FR.draw(x);x.restore()}
   return c}
 function stats(d){const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}n=n||1;return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(25,q[j]/n-mu*mu))]})}
-// recorta la cara alineada (ojos en 31%/69% del ancho y 34% del alto)
-function cropFace(src,face,w,h,mirror){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#24145e';x.fillRect(0,0,w,h);
-  x.translate(w*.5,h*.3375);x.rotate(-face.a);const k=.375*w/face.d;x.scale(k,k);x.translate(-face.ex,-face.ey);x.drawImage(src,0,0);return c}
+// recorte 200x250: el óvalo de la cara (frente-barbilla, mejilla-mejilla) ocupa el rectángulo fijo de srcRect
+function cropFace(src,face,w,h){w=200;h=250;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#24145e';x.fillRect(0,0,w,h);
+  const o=face.o||[-1.15*face.d,-1.35*face.d,1.15*face.d,1.85*face.d],s=srcRect(w,h),kx=(s[2]-s[0])/(o[2]-o[0]),ky=(s[3]-s[1])/(o[3]-o[1]);
+  x.translate(s[0]-o[0]*kx,s[1]-o[1]*ky);x.scale(kx,ky);x.rotate(-face.a);x.translate(-face.ex,-face.ey);x.drawImage(src,0,0);return c}
+function faceOf(L,W,H){const P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
+  const ex=(e1[0]+e2[0])/2,ey=(e1[1]+e2[1])/2,a=Math.atan2(e2[1]-e1[1],e2[0]-e1[0]),ca=Math.cos(-a),sn=Math.sin(-a),o=[1e9,1e9,-1e9,-1e9];
+  OVAL.forEach(i=>{const p=P(i),dx=p[0]-ex,dy=p[1]-ey,qx=dx*ca-dy*sn,qy=dx*sn+dy*ca;o[0]=Math.min(o[0],qx);o[1]=Math.min(o[1],qy);o[2]=Math.max(o[2],qx);o[3]=Math.max(o[3],qy)});
+  return{ex,ey,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a,o}}
+function cardRect(m){const fr=m.fr,fw=(fr[2]-fr[0])*m.w,fh=(fr[3]-fr[1])*m.h,cx=(fr[0]+fr[2])/2*m.w,cw=Math.min(m.w,fw*2.5),ch=Math.min(m.h,cw*1.25);return[Math.max(0,Math.min(m.w-cw,cx-cw/2)),Math.max(0,Math.min(m.h-ch,fr[1]*m.h-fh*.45)),cw,ch]}
 
 
 async function buildChar(key,faceURL){await CMP;const m=CMETA&&CMETA[key];if(!m)return null;
-  const [ci,fi]=await Promise.all([charImg(key),faceURL?loadImg(faceURL):null]);const c=composeChar(m,ci,fi,null,key);
-  const ex=(m.eL[0]+m.eR[0])/2*m.w,ey=m.eL[1]*m.h,ed=(m.eR[0]-m.eL[0])*m.w,r=ed*2.2,h=document.createElement('canvas');h.width=h.height=160;
-  const bg=(g,w,hh)=>{const gr=g.createRadialGradient(w/2,hh*.35,0,w/2,hh*.35,Math.max(w,hh)*.8);gr.addColorStop(0,'#5a8cff');gr.addColorStop(.55,'#3b2bb8');gr.addColorStop(1,'#1a0d4a');g.fillStyle=gr;g.fillRect(0,0,w,hh)};
-  const hx=h.getContext('2d');bg(hx,160,160);hx.drawImage(c,ex-r,ey-r*.8,2*r,2*r,0,0,160,160);const cw=Math.min(m.w,ed*9),chh=Math.min(m.h,cw*1.25),cx0=Math.max(0,Math.min(m.w-cw,ex-cw/2)),cy0=Math.max(0,Math.min(m.h-chh,ey-ed*3)),cd=document.createElement('canvas');cd.width=400;cd.height=500;
-  const cx_=cd.getContext('2d');bg(cx_,400,500);cx_.drawImage(c,cx0,cy0,cw,chh,0,0,400,500);
+  const [ci,fi,mi]=await Promise.all([charImg(key),faceURL?loadImg(faceURL):null,m.hole?null:maskImg(key).catch(()=>null)]);const c=composeChar(m,ci,fi,null,key,mi);
+  const fr=m.fr,fw=(fr[2]-fr[0])*m.w,fh=(fr[3]-fr[1])*m.h,hcx=(fr[0]+fr[2])/2*m.w,hcy=(fr[1]+fr[3])/2*m.h,r=Math.max(fw,fh)*.68,h=document.createElement('canvas');h.width=h.height=160;
+  const hx=h.getContext('2d');cardBG(hx,160,160);hx.drawImage(c,hcx-r,hcy-r,2*r,2*r,0,0,160,160);
+  const cr=cardRect(m),cd=document.createElement('canvas');cd.width=400;cd.height=500;const cx_=cd.getContext('2d');cardBG(cx_,400,500);cx_.drawImage(c,cr[0],cr[1],cr[2],cr[3],0,0,400,500);
   let b=c.toDataURL('image/webp',.85);if(!b.startsWith('data:image/webp'))b=c.toDataURL('image/png');
   return{full:cd.toDataURL('image/jpeg',.86),body:b,head:h.toDataURL('image/jpeg',.85)}}
 
@@ -544,10 +538,7 @@ let FL=null,FLp=null;
 function faceLM(){if(FL)return Promise.resolve(FL);if(FLp)return FLp;
   FLp=(async()=>{const base=new URL('mp/',location.href).href;const v=await import(base+'vision_bundle.mjs');const fs=await v.FilesetResolver.forVisionTasks(base+'wasm');
     FL=await v.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:base+'face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:1});return FL})().catch(e=>{console.warn('face',e);FLp=null;return null});return FLp}
-async function findFace(src){try{const fl=await faceLM();if(!fl)return null;const r=fl.detect(src);const L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(!L)return null;
-  const W=src.width||src.videoWidth,H=src.height||src.videoHeight,P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
-  let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
-  return{ex:(e1[0]+e2[0])/2,ey:(e1[1]+e2[1])/2,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a:Math.atan2(e2[1]-e1[1],e2[0]-e1[0])}}catch(e){console.warn(e);return null}}
+async function findFace(src){try{const fl=await faceLM();if(!fl)return null;const r=fl.detect(src);const L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(!L)return null;return faceOf(L,src.width||src.videoWidth,src.height||src.videoHeight)}catch(e){console.warn(e);return null}}
 function blur3(d,s){const t=new Uint8ClampedArray(d.length);for(let pass=0;pass<2;pass++){const a=pass?t:d,b=pass?d:t;for(let y=0;y<s;y++)for(let x=0;x<s;x++){const p=(y*s+x)*4;for(let ch=0;ch<3;ch++){let sum=0,n=0;for(let k=-1;k<=1;k++){const xx=x+k;if(xx<0||xx>=s)continue;sum+=a[(y*s+xx)*4+ch];n++}b[p+ch]=sum/n}b[p+3]=255}
   for(let y=0;y<s;y++)for(let x=0;x<s;x++){const p=(y*s+x)*4;for(let ch=0;ch<3;ch++){let sum=0,n=0;for(let k=-1;k<=1;k++){const yy=y+k;if(yy<0||yy>=s)continue;sum+=b[(yy*s+x)*4+ch];n++}a[p+ch]=sum/n}}}}
 function renderAvatar(c,s,img,f,cartoon,face){
@@ -562,9 +553,6 @@ function renderAvatar(c,s,img,f,cartoon,face){
   if(cartoon){blur3(b,s);toon(b,s,F.fx)}else if(F.fx)toon(b,s,F.fx);
   oc.putImageData(dst,0,0);c.drawImage(o,0,0);if(F.o)F.o(c,s)}
 window.__av={FKEYS,renderAvatar,findFace};
-function faceOf(L,W,H){const P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
-  return{ex:(e1[0]+e2[0])/2,ey:(e1[1]+e2[1])/2,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a:Math.atan2(e2[1]-e1[1],e2[0]-e1[0])}}
-function cardRect(m){const ex=(m.eL[0]+m.eR[0])/2*m.w,ey=m.eL[1]*m.h,ed=(m.eR[0]-m.eL[0])*m.w,cw=Math.min(m.w,ed*9),ch=Math.min(m.h,cw*1.25);return[Math.max(0,Math.min(m.w-cw,ex-cw/2)),Math.max(0,Math.min(m.h-ch,ey-ed*3)),cw,ch]}
 function cardBG(g,w,h){const gr=g.createRadialGradient(w/2,h*.35,0,w/2,h*.35,Math.max(w,h)*.8);gr.addColorStop(0,'#5a8cff');gr.addColorStop(.55,'#3b2bb8');gr.addColorStop(1,'#1a0d4a');g.fillStyle=gr;g.fillRect(0,0,w,h)}
 function avatarEditor(name,onDone){
   let faceURL=null,ch=CH[name]||rnd(CKEYS),stream=null,live=false,lastF=null,fn=0,lastT=0;
@@ -580,11 +568,11 @@ function avatarEditor(name,onDone){
   const stop=()=>{live=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
   // pinta el personaje con una cara (recorte 192x240) en el lienzo visible
   const paint=async(face)=>{await CMP;const m=CMETA&&CMETA[ch];if(!m)return;const ci=await charImg(ch);if(!ci.complete&&ci.decode)await ci.decode().catch(()=>{});
-    composeChar(m,ci,face,big,ch);const r=cardRect(m);lx.clearRect(0,0,400,500);cardBG(lx,400,500);lx.drawImage(big,r[0],r[1],r[2],r[3],0,0,400,500)};
+    const mi=m.hole?null:await maskImg(ch).catch(()=>null);composeChar(m,ci,face,big,ch,mi);const r=cardRect(m);lx.clearRect(0,0,400,500);cardBG(lx,400,500);lx.drawImage(big,r[0],r[1],r[2],r[3],0,0,400,500)};
   const frame=()=>{const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.min(vw,vh),S2=480;sq.width=sq.height=S2;const x=sq.getContext('2d');x.save();x.translate(S2,0);x.scale(-1,1);x.drawImage(vid,(vw-s)/2,(vh-s)/2,s,s,0,0,S2,S2);x.restore();return sq};
   const loop=async t=>{if(!live)return;requestAnimationFrame(loop);if(t-lastT<60||!stream||vid.readyState<2||loop.busy)return;lastT=t;loop.busy=1;
     try{const s=frame();if(FL&&fn++%2===0){const r=FL.detect(s),L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(L){const f=faceOf(L,480,480);
-        lastF=lastF?{ex:lastF.ex*.4+f.ex*.6,ey:lastF.ey*.4+f.ey*.6,d:lastF.d*.4+f.d*.6,a:lastF.a*.4+f.a*.6}:f}}
+        lastF=lastF?{ex:lastF.ex*.4+f.ex*.6,ey:lastF.ey*.4+f.ey*.6,d:lastF.d*.4+f.d*.6,a:lastF.a*.4+f.a*.6,o:f.o.map((v,i)=>lastF.o[i]*.4+v*.6)}:f}}
       const f=lastF||{ex:240,ey:206,d:70,a:0};await paint(cropFace(s,f,192,240))}catch(e){console.warn(e)}loop.busy=0};
   const startCam=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});vid.srcObject=stream;await vid.play();live=true;requestAnimationFrame(loop)}
     catch(e){stream=null;$('#avshot').hidden=true;$('#avmsg').textContent='No puedo abrir la cámara aquí: usa «Subir foto».';paint(null)}};
@@ -592,13 +580,13 @@ function avatarEditor(name,onDone){
   const got=async(src,hint)=>{stop();$('#avmsg').textContent='Transformando…';
     const W=src.width||src.videoWidth,H=src.height||src.videoHeight;let face=await findFace(src);if(!face&&hint)face=hint;
     if(!face){const m=Math.min(W,H);face={ex:W/2,ey:H*.43,d:m*.15,a:0}}
-    const cf=cropFace(src,face,192,240);let q=.8;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>9000&&q>.3){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
+    const cf=cropFace(src,face,192,240);let q=.8;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>11000&&q>.3){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
     await show(true);if(sfx.reveal)sfx.reveal();$('#shotrow').hidden=true;$('#againrow').hidden=false;$('#avok').hidden=false;
     $('#avmsg').textContent='¡Ya eres un personaje! Cambia de disfraz si quieres.'};
   $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;if(sfx.tick)sfx.tick();await sleep(800)}$('#avcd').textContent='';
     const fl=$('#avfl');fl.style.transition='none';fl.style.opacity=1;void fl.offsetWidth;fl.style.transition='opacity .6s';fl.style.opacity=0;
     const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.min(vw,vh),k=document.createElement('canvas');k.width=k.height=s;const kc=k.getContext('2d');kc.translate(s,0);kc.scale(-1,1);kc.drawImage(vid,(vw-s)/2,(vh-s)/2,s,s,0,0,s,s);
-    const sc=s/480,hint=lastF&&{ex:lastF.ex*sc,ey:lastF.ey*sc,d:lastF.d*sc,a:lastF.a};$('#avshot').disabled=false;got(k,hint)};
+    const sc=s/480,hint=lastF&&{ex:lastF.ex*sc,ey:lastF.ey*sc,d:lastF.d*sc,a:lastF.a,o:lastF.o.map(v=>v*sc)};$('#avshot').disabled=false;got(k,hint)};
   $('#avf').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>got(im);im.src=u};
   document.querySelectorAll('#chl button').forEach(b=>b.onclick=()=>{ch=b.dataset.c;show(true)});
   const step=d=>{ch=CKEYS[(CKEYS.indexOf(ch)+d+CKEYS.length)%CKEYS.length];show(true)};
