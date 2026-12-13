@@ -452,7 +452,12 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
   let rx,ry,rw,rh;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
   if(fw0===FCW&&CDm){// la cara ocupa toda la piel del personaje
-    const Ai=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],Sc=apA(Ai,Dc),B=charBound(key,CDm,W,H,Dc,ed),Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN),Re=fitRatio(Rs,Rd);
+    const A0=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],B=charBound(key,CDm,W,H,Dc,ed);
+    // misma forma de cara, solo más grande o más pequeña: el ancho de tu cara se ajusta al ancho de la piel del personaje y la boca a su boca
+    let Sc=apA(A0,Dc),Rd=polyPolar(B.map(p=>apA(A0,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN),gs=[];
+    for(let k=0;k<WN;k++){const t=k/WN*2*Math.PI;if(Math.abs(Math.cos(t))>.82)gs.push(Rd[k]/Rs[k])}gs.sort((a,b)=>a-b);
+    const g=Math.max(.8,Math.min(1.7,gs.length?gs[gs.length>>1]:1)),Dm=Dp[2],Ai=[A0[0]/g,A0[1]/g,A0[2]/g,A0[3]/g,A0[0]*Dm[0]*(1-1/g)+A0[2]*Dm[1]*(1-1/g)+A0[4],A0[1]*Dm[0]*(1-1/g)+A0[3]*Dm[1]*(1-1/g)+A0[5]];
+    Sc=apA(Ai,Dc);Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN);Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN);const Re=fitRatio(Rs,Rd,1/1.08,1.06);
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
     rx=Math.max(0,(x0|0)-8);ry=Math.max(0,(y0|0)-8);rw=Math.min(W,(x1|0)+9)-rx;rh=Math.min(H,(y1|0)+9)-ry;
     const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Re,Rd,1.12,Rs);fx.putImageData(img,rx,ry)}
@@ -487,9 +492,9 @@ function polyPolar(poly,c,N){const R=new Float32Array(N),L=poly.length;for(let k
   for(let i=0;i<L;i++){const a=poly[i],e=poly[(i+1)%L],ex=e[0]-a[0],ey=e[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const wx=a[0]-c[0],wy=a[1]-c[1],sv=(wx*ey-wy*ex)/den,u=(wx*dy-wy*dx)/den;if(u>=-1e-6&&u<=1+1e-6&&sv>b)b=sv}R[k]=b}
   for(let k=0;k<N;k++)if(!R[k]){let j=1;while(j<N&&!R[(k+j)%N]&&!R[(k-j+N)%N])j++;R[k]=R[(k+j)%N]||R[(k-j+N)%N]||1}return R}
 // cuánto se estira la cara en cada dirección: suave (sin saltos entre rayos) y con tope, para no deformarla
-function fitRatio(Rs,Rd){const N=Rs.length,L=new Float32Array(N);for(let k=0;k<N;k++)L[k]=Math.log(Rs[k]/Rd[k]);
+function fitRatio(Rs,Rd,lo,hi){lo=lo||1/1.3;hi=hi||1.25;const N=Rs.length,L=new Float32Array(N);for(let k=0;k<N;k++)L[k]=Math.log(Rs[k]/Rd[k]);
   const sg=9,W=[];for(let j=-27;j<=27;j++)W.push(Math.exp(-j*j/(2*sg*sg)));const O=new Float32Array(N);
-  for(let k=0;k<N;k++){let a=0,w=0;for(let j=-27;j<=27;j++){a+=L[(k+j+N)%N]*W[j+27];w+=W[j+27]}let v=Math.exp(a/w);v=Math.max(1/1.3,Math.min(1.25,v));O[k]=v*Rd[k]}return O}
+  for(let k=0;k<N;k++){let a=0,w=0;for(let j=-27;j<=27;j++){a+=L[(k+j+N)%N]*W[j+27];w+=W[j+27]}let v=Math.exp(a/w);v=Math.max(lo,Math.min(hi,v));O[k]=v*Rd[k]}return O}
 function rAt(R,t){const N=R.length;let f=t/(2*Math.PI)*N;f=((f%N)+N)%N;const i=f|0,u=f-i;return R[i]*(1-u)+R[(i+1)%N]*u}
 const ellPoly=(c,rx,ry,n=72)=>Array.from({length:n},(_,k)=>[c[0]+rx*Math.cos(k/n*2*Math.PI),c[1]+ry*Math.sin(k/n*2*Math.PI)]);
 // rellena out (región ox0,oy0 de tamaño ow×oh) muestreando sd (región sx0,sy0 de tamaño sw×sh); Ai lleva destino->origen
