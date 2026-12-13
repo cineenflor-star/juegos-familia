@@ -1,0 +1,13 @@
+const {chromium}=require('playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
+const H=await (await b.newContext({viewport:{width:1180,height:820}})).newPage();H.on('pageerror',e=>errs.push('h '+e.message));
+await H.goto('http://localhost:8099/?relay='+encodeURIComponent('http://localhost:8099/relay'));await H.evaluate(()=>localStorage.clear());await H.reload();await H.waitForTimeout(400);
+const ins=await H.$$('.nm input');const N=['Germán','Maripaz','Eli'];for(let i=0;i<3;i++)await ins[i].fill(N[i]);await H.click('#start');await H.waitForTimeout(600);
+await H.screenshot({path:'/tmp/t/h_lobby.png'});
+const url=await H.$eval('#jurl',e=>e.textContent);
+const G=await (await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2})).newPage();G.on('pageerror',e=>errs.push('g '+e.message));
+await G.goto(url);await G.waitForSelector('[data-k]');await G.click('[data-k="0"]');await G.waitForSelector('#avf',{state:'attached'});await G.setInputFiles('#avf','/tmp/w/portrait.jpg');await G.waitForSelector('#avok:not([hidden])',{timeout:30000});await G.waitForTimeout(800);await G.click('#avok');await G.waitForTimeout(2500);
+await H.click('#go');await H.waitForTimeout(500);await H.screenshot({path:'/tmp/t/h_rules.png'});
+await H.evaluate(()=>{const S=__t.S();S.queue=[0,1,2];S.shown=[1,1,1];S.hold=[0,1,1];S.pile=1});await H.click('#go');
+await G.waitForSelector('[data-b]',{timeout:20000});await G.waitForTimeout(500);await G.screenshot({path:'/tmp/t/g_turn.png'});await H.screenshot({path:'/tmp/t/h_turn.png'});
+console.log(errs);await b.close()})();

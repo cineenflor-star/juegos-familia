@@ -1,0 +1,16 @@
+const {chromium}=require('playwright-core');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome'});const errs=[];
+const hc=await b.newContext({viewport:{width:1180,height:820}});const H=await hc.newPage();H.on('pageerror',e=>errs.push('h '+e.message));
+await H.goto('http://localhost:8099/?relay='+encodeURIComponent('http://localhost:8099/relay'));await H.evaluate(()=>localStorage.clear());await H.reload();await H.waitForTimeout(400);
+const ins=await H.$$('.nm input');const N=['Germán','Maripaz','Eli'];for(let i=0;i<3;i++)await ins[i].fill(N[i]);await H.click('#start');await H.waitForTimeout(600);
+const url=await H.$eval('#jurl',e=>e.textContent);
+const gc=await b.newContext({viewport:{width:390,height:844}});const G=await gc.newPage();G.on('pageerror',e=>errs.push('g '+e.message));
+await G.goto(url);await G.waitForSelector('[data-k]');await G.click('[data-k="1"]');await G.waitForSelector('#avskip');await G.click('#avskip');await G.waitForTimeout(1500);
+await H.click('#go');await H.waitForTimeout(500);
+await gc.setOffline(true);await G.waitForTimeout(500);
+H.evaluate(()=>__t.voto(0));await H.waitForTimeout(3000);
+console.log('vote visible while offline',!!await G.$('[data-v]'));
+await gc.setOffline(false);
+await G.waitForSelector('[data-v]',{timeout:20000}).then(()=>console.log('vote recovered after reconnect')).catch(()=>console.log('NOT recovered'));
+await G.click('[data-v="2"]');await H.waitForTimeout(3000);console.log('host panel',(await H.$eval('#panel',e=>e.innerText)).slice(0,120).replace(/\n/g,' | '));
+console.log(errs);await b.close()})();
