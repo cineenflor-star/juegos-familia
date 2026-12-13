@@ -363,23 +363,24 @@ function teeth(x,meta,W,H,ed,n,scale){const P=meta.oval.map(p=>[p[0]*W,p[1]*H]),
   x.restore()}
 const FRONT={
  vikingo:{draw:x=>{FX.brows(x,'#d2501e',-.3);FX.stache(x,'#ff6a1e','#a8300e',1.5,.8,1.4)}},
- tiburon:{tint:'rgba(60,140,255,.42)',teeth:13,big:1.2},
- noel:{draw:x=>{FX.cheeks(x,.5);FX.stache(x,'#ffffff','#cfd6e0',1.05,.78,.4);FX.brows(x,'#f4f4f4',-.32)}},
+ tiburon:{tint:'rgba(60,140,255,.32)'},
+ noel:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffffff','#cfd6e0',1.05,.78,.4);FX.brows(x,'#f4f4f4',-.32)}},
  pirata:{draw:x=>{FX.patch(x);FX.stache(x,'#3a2a1c','#0d0805',1,.78,1.4)}},
- reno:{draw:x=>{FX.cheeks(x,.45);FX.nose(x,'#ff1a1a',.26)}},
- pollo:{tint:'rgba(255,210,60,.12)',draw:x=>{FX.cheeks(x,.4);FX.beak(x)}},
+ reno:{draw:x=>{FX.cheeks(x,.3);FX.nose(x,'#ff1a1a',.26)}},
+ pollo:{tint:'rgba(255,210,60,.12)',draw:x=>{FX.cheeks(x,.28);FX.beak(x)}},
  dino:{tint:'rgba(90,220,90,.2)',teeth:10,big:1.3},
- elfo:{draw:x=>{FX.cheeks(x,.55);FX.freckles(x)}},
+ elfo:{draw:x=>{FX.cheeks(x,.3);0}},
  astro:{draw:x=>{FX.cheeks(x,.3);FX.glass(x)}},
  buzo:{tint:'rgba(60,200,220,.18)',draw:x=>FX.glass(x)},
- reina:{draw:x=>{FX.cheeks(x,.45);x.fillStyle='#3a1a12';x.beginPath();x.arc(.55,.72,.05,0,7);x.fill()}},
- chef:{draw:x=>{FX.cheeks(x,.4);FX.stache(x,'#5a3a22','#24140a',1.2,.78,1.6)}},
- vaquero:{draw:x=>{FX.cheeks(x,.45);FX.freckles(x)}},
- hotdog:{draw:x=>{FX.cheeks(x,.5);FX.stache(x,'#ffd400','#e0a800',.9,.78,.6)}}
+ reina:{draw:x=>{FX.cheeks(x,.3);x.fillStyle='#3a1a12';x.beginPath();x.arc(.55,.72,.05,0,7);x.fill()}},
+ chef:{draw:x=>{FX.cheeks(x,.28);FX.stache(x,'#5a3a22','#24140a',1.2,.78,1.6)}},
+ vaquero:{draw:x=>{FX.cheeks(x,.3);0}},
+ hotdog:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffd400','#e0a800',.9,.78,.6)}}
 };
 function composeChar(meta,charImg,faceImg,out,key){
-  const W=meta.w,H=meta.h,c=out||document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(charImg,0,0,W,H);
-  if(!faceImg)return c;
+  const W=meta.w,H=meta.h,c=out||document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),HO=meta.hole;
+  if(HO){x.fillStyle=meta.inner||'#300';x.beginPath();x.ellipse((HO[0]+HO[2])/2*W,(HO[1]+HO[3])/2*H,(HO[2]-HO[0])/2*W+2,(HO[3]-HO[1])/2*H+2,0,0,7);x.fill()}else x.drawImage(charImg,0,0,W,H);
+  if(!faceImg){if(HO)x.drawImage(charImg,0,0,W,H);return c}
   const fw=faceImg.width,fh=faceImg.height,s1=[.3125*fw,.3375*fh],s2=[.6875*fw,.3375*fh],d1=[meta.eL[0]*W,meta.eL[1]*H],d2=[meta.eR[0]*W,meta.eR[1]*H];
   const sv=[s2[0]-s1[0],s2[1]-s1[1]],dv=[d2[0]-d1[0],d2[1]-d1[1]],k=Math.hypot(dv[0],dv[1])/Math.hypot(sv[0],sv[1]),a=Math.atan2(dv[1],dv[0])-Math.atan2(sv[1],sv[0]);
   const f=document.createElement('canvas');f.width=W;f.height=H;const fx=f.getContext('2d');
@@ -390,13 +391,19 @@ function composeChar(meta,charImg,faceImg,out,key){
   meta.oval.forEach((p,i)=>{const px=cx+(p[0]*W-cx)*sh,py=cy+(p[1]*H-cy)*sh+(p[1]*H<cy?(p[1]*H-cy)*(meta.top||0):0);i?mx.lineTo(px,py):mx.moveTo(px,py)});mx.closePath();mx.fill();
   // igualar color de piel con el personaje
   const ed=Math.hypot(dv[0],dv[1]),ex=(d1[0]+d2[0])/2,ey=(d1[1]+d2[1])/2,bx=Math.max(0,ex-ed*.45|0),by=Math.max(0,ey+ed*.15|0),bw=Math.min(W-bx,ed*.9|0),bh=Math.min(H-by,ed*.5|0);
-  if(bw>4&&bh>4){const A=x.getImageData(bx,by,bw,bh).data,B=fx.getImageData(bx,by,bw,bh).data,st=d=>{const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(1,q[j]/n-mu*mu))]})};
+  if(!HO&&bw>4&&bh>4){const A=x.getImageData(bx,by,bw,bh).data,B=fx.getImageData(bx,by,bw,bh).data,st=d=>{const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(1,q[j]/n-mu*mu))]})};
     const sa=st(A),sb=st(B),T=meta.tone==null?.5:meta.tone;const img=fx.getImageData(0,0,W,H),d=img.data;
     for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;for(let j=0;j<3;j++){const v=(d[i+j]-sb[j][0])/sb[j][1]*(sb[j][1]*(1-T)+sa[j][1]*T)+(sb[j][0]*(1-T)+sa[j][0]*T);d[i+j]=v}}
     fx.putImageData(img,0,0)}
-  fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0);
-  const FR=FRONT[key]||{};if(FR.tint){fx.globalCompositeOperation='source-atop';fx.fillStyle=FR.tint;fx.fillRect(0,0,W,H)}
+  if(!HO){fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0)}
+  const FR=FRONT[key]||{};fx.globalCompositeOperation='source-atop';
+  if(FR.tint){fx.fillStyle=FR.tint;fx.fillRect(0,0,W,H)}
+  // volumen: bordes más oscuros y sombra del gorro en la frente, para que parezca parte del muñeco
+  const sg=fx.createRadialGradient(ex,ey+ed*.35,ed*.5,ex,ey+ed*.35,ed*1.6);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.45)');fx.fillStyle=sg;fx.fillRect(0,0,W,H);
+  if(!HO){const tg=fx.createLinearGradient(0,ey-ed*1.1,0,ey-ed*.2);tg.addColorStop(0,'rgba(20,5,20,.5)');tg.addColorStop(1,'rgba(20,5,20,0)');fx.fillStyle=tg;fx.fillRect(0,0,W,H)}
+  const hl=fx.createRadialGradient(ex-ed*.35,ey-ed*.25,0,ex-ed*.35,ey-ed*.25,ed*.9);hl.addColorStop(0,'rgba(255,240,220,.18)');hl.addColorStop(1,'rgba(255,240,220,0)');fx.fillStyle=hl;fx.fillRect(0,0,W,H);
   x.save();x.filter='saturate(1.1) contrast(1.05) blur(.6px)';x.drawImage(f,0,0);x.restore();
+  if(HO)x.drawImage(charImg,0,0,W,H);
   if(FR.teeth)teeth(x,meta,W,H,ed,FR.teeth,FR.big||1);
   if(FR.draw){x.save();x.translate(ex,ey);x.rotate(Math.atan2(dv[1],dv[0]));x.scale(ed,ed);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=ed*.06;x.shadowOffsetY=ed*.03;FR.draw(x);x.restore()}
   return c}
