@@ -41,6 +41,7 @@ button.gold{background:linear-gradient(180deg,#ffe37a,#ffd23f 55%,#f5b800);color
 .chview{width:min(70vw,300px);aspect-ratio:4/5;margin:0 auto;filter:drop-shadow(0 0 30px rgba(39,225,255,.45))}
 .chview img{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px;box-shadow:0 0 0 4px var(--cyan),0 20px 50px rgba(0,0,0,.5)}
 .bigchimg{display:block;margin:0 auto;height:clamp(200px,38vh,420px);border-radius:22px;box-shadow:0 0 0 4px var(--cyan),0 0 40px rgba(39,225,255,.45);animation:popin .7s cubic-bezier(.2,1.6,.4,1)}
+.livev{position:relative}.livev canvas{width:100%;height:100%;display:block;border-radius:24px;box-shadow:0 0 0 4px var(--cyan),0 20px 50px rgba(0,0,0,.5)}.livev video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}.livev .cd{position:absolute;inset:0;display:grid;place-items:center;font:120px 'Lilita One',sans-serif;color:#fff;text-shadow:0 0 20px #000}.livev .fl{position:absolute;inset:0;background:#fff;opacity:0;border-radius:24px}
 .chview.pop,.bigch{animation:popin .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes popin{0%{transform:scale(.2) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
 .chlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:640px;margin:.4em auto}
@@ -201,15 +202,16 @@ const QS=new URLSearchParams(location.search);
 const RELAY=QS.get('relay')||'https://ntfy.sh';
 const ROOM=(QS.get('sala')||'').replace(/[^a-z0-9-]/gi,'');
 const GUEST=!!ROOM;
-const NET={topic:null,q:[],busy:false,guests:{},votes:null,onVote:null,last:null,pend:[]};
+const NET={chk:{},topic:null,q:[],busy:false,guests:{},votes:null,onVote:null,last:null,pend:[]};
 function netStart(topic,fn,onOpen){
   NET.topic=topic;
   try{const es=new EventSource(RELAY+'/'+topic+'/sse');
     if(onOpen)es.onopen=onOpen;
-    es.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event&&d.event!=='message')return;fn(JSON.parse(d.message))}catch(x){}};
+    es.onmessage=e=>{try{const d=JSON.parse(e.data);if(d.event&&d.event!=='message')return;const m=JSON.parse(d.message);
+      if(m.t==='chk'){const b=NET.chk[m.c]||(NET.chk[m.c]={n:m.n,p:[]});b.p[m.k]=m.d;if(b.p.filter(x=>x!=null).length===b.n){delete NET.chk[m.c];fn(JSON.parse(b.p.join('')))}return}fn(m)}catch(x){}};
   }catch(e){}
 }
-function send(m){if(!NET.topic)return;NET.q.push(JSON.stringify(m));pump()}
+function send(m){if(!NET.topic)return;const j=JSON.stringify(m);if(j.length<3600)NET.q.push(j);else{const c=Math.random().toString(36).slice(2,10),n=Math.ceil(j.length/3200);for(let k=0;k<n;k++)NET.q.push(JSON.stringify({t:'chk',c,k,n,d:j.slice(k*3200,(k+1)*3200)}))}pump()}
 async function pump(){
   if(NET.busy)return;NET.busy=true;
   while(NET.q.length){
@@ -323,7 +325,7 @@ const btn=id=>new Promise(r=>on(id,r));
 
 /* ---------- fotos de perfil con filtro ---------- */
 const AV=store.get('rbs-av')||{};
-const AVOK=s=>typeof s==='string'&&s.length<4200&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+const AVOK=s=>typeof s==='string'&&s.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
 function avImg(name,cls){if(!AV[name])return'';const v=CH[name]&&charFor(name);return'<img class="'+(cls||'av')+'" alt="" src="'+(v?v.head:AV[name])+'">'}
 function fillAvatars(root){(root||document).querySelectorAll('[data-av]').forEach(e=>{const nm=e.getAttribute('data-av');if(!AV[nm])return;const v=CH[nm]&&charFor(nm);const src=v?v.full:AV[nm],cur=e.querySelector('img');if(cur&&cur.getAttribute('src')===src)return;e.innerHTML=v?'<img class="bigchimg" alt="" src="'+src+'">':'<img class="bigav" alt="" src="'+src+'">'})}
 function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.set('rbs-av',AV);if(c&&CHARS[c]){CH[name]=c;store.set('rbs-ch',CH)}if(S&&S.names&&$('#ring'))drawRing();fillAvatars()}
@@ -363,12 +365,12 @@ function teeth(x,meta,W,H,ed,n,scale){const P=meta.oval.map(p=>[p[0]*W,p[1]*H]),
   x.restore()}
 const FRONT={
  vikingo:{draw:x=>{FX.brows(x,'#d2501e',-.3);FX.stache(x,'#ff6a1e','#a8300e',1.5,.8,1.4)}},
- tiburon:{tint:'rgba(60,140,255,.32)'},
+ tiburon:{tint:'rgba(60,140,255,.28)'},
  noel:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffffff','#cfd6e0',1.05,.78,.4);FX.brows(x,'#f4f4f4',-.32)}},
  pirata:{draw:x=>{FX.patch(x);FX.stache(x,'#3a2a1c','#0d0805',1,.78,1.4)}},
  reno:{draw:x=>{FX.cheeks(x,.3);FX.nose(x,'#ff1a1a',.26)}},
  pollo:{tint:'rgba(255,210,60,.12)',draw:x=>{FX.cheeks(x,.28);FX.beak(x)}},
- dino:{tint:'rgba(90,220,90,.2)',teeth:10,big:1.3},
+ dino:{tint:'rgba(90,220,90,.15)'},
  elfo:{draw:x=>{FX.cheeks(x,.3);0}},
  astro:{draw:x=>{FX.cheeks(x,.3);FX.glass(x)}},
  buzo:{tint:'rgba(60,200,220,.18)',draw:x=>FX.glass(x)},
@@ -377,36 +379,45 @@ const FRONT={
  vaquero:{draw:x=>{FX.cheeks(x,.3);0}},
  hotdog:{draw:x=>{FX.cheeks(x,.32);FX.stache(x,'#ffd400','#e0a800',.9,.78,.6)}}
 };
+const MASKC={};
+function charMask(meta,key,W,H,ed){const id=key+W+'|'+Math.round(ed);if(MASKC[id])return MASKC[id];
+  const cx=meta.oval.reduce((s,p)=>s+p[0],0)/meta.oval.length*W,cy=meta.oval.reduce((s,p)=>s+p[1],0)/meta.oval.length*H,sh=meta.shrink||.96;
+  const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');mx.filter='blur('+Math.max(3,Math.round(ed*.16))+'px)';mx.fillStyle='#000';mx.beginPath();
+  meta.oval.forEach((p,i)=>{const px=cx+(p[0]*W-cx)*sh,py=cy+(p[1]*H-cy)*sh+(p[1]*H<cy?(p[1]*H-cy)*(meta.top||0):0);i?mx.lineTo(px,py):mx.moveTo(px,py)});mx.closePath();mx.fill();return MASKC[id]=m}
+const SKINC={};
 function composeChar(meta,charImg,faceImg,out,key){
-  const W=meta.w,H=meta.h,c=out||document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),HO=meta.hole;
+  const W=meta.w,H=meta.h,c=out||document.createElement('canvas');if(c.width!==W)c.width=W;if(c.height!==H)c.height=H;const x=c.getContext('2d'),HO=meta.hole;x.clearRect(0,0,W,H);
   if(HO){x.fillStyle=meta.inner||'#300';x.beginPath();x.ellipse((HO[0]+HO[2])/2*W,(HO[1]+HO[3])/2*H,(HO[2]-HO[0])/2*W+2,(HO[3]-HO[1])/2*H+2,0,0,7);x.fill()}else x.drawImage(charImg,0,0,W,H);
   if(!faceImg){if(HO)x.drawImage(charImg,0,0,W,H);return c}
   const fw=faceImg.width,fh=faceImg.height,s1=[.3125*fw,.3375*fh],s2=[.6875*fw,.3375*fh],d1=[meta.eL[0]*W,meta.eL[1]*H],d2=[meta.eR[0]*W,meta.eR[1]*H];
   const sv=[s2[0]-s1[0],s2[1]-s1[1]],dv=[d2[0]-d1[0],d2[1]-d1[1]],k=Math.hypot(dv[0],dv[1])/Math.hypot(sv[0],sv[1]),a=Math.atan2(dv[1],dv[0])-Math.atan2(sv[1],sv[0]);
-  const f=document.createElement('canvas');f.width=W;f.height=H;const fx=f.getContext('2d');
-  fx.translate(d1[0],d1[1]);fx.rotate(a);fx.scale(k,k*(meta.sy||1));fx.translate(-s1[0],-s1[1]);fx.drawImage(featherFace(faceImg),0,0);fx.setTransform(1,0,0,1,0,0);
-  // máscara: óvalo de la cara del personaje, encogido y difuminado
-  const cx=meta.oval.reduce((s,p)=>s+p[0],0)/meta.oval.length*W,cy=meta.oval.reduce((s,p)=>s+p[1],0)/meta.oval.length*H,sh=meta.shrink||.97;
-  const m=document.createElement('canvas');m.width=W;m.height=H;const mx=m.getContext('2d');const fr=Math.max(3,Math.round(Math.hypot(dv[0],dv[1])*.12));mx.filter='blur('+fr+'px)';mx.fillStyle='#000';mx.beginPath();
-  meta.oval.forEach((p,i)=>{const px=cx+(p[0]*W-cx)*sh,py=cy+(p[1]*H-cy)*sh+(p[1]*H<cy?(p[1]*H-cy)*(meta.top||0):0);i?mx.lineTo(px,py):mx.moveTo(px,py)});mx.closePath();mx.fill();
-  // igualar color de piel con el personaje
-  const ed=Math.hypot(dv[0],dv[1]),ex=(d1[0]+d2[0])/2,ey=(d1[1]+d2[1])/2,bx=Math.max(0,ex-ed*.45|0),by=Math.max(0,ey+ed*.15|0),bw=Math.min(W-bx,ed*.9|0),bh=Math.min(H-by,ed*.5|0);
-  if(!HO&&bw>4&&bh>4){const A=x.getImageData(bx,by,bw,bh).data,B=fx.getImageData(bx,by,bw,bh).data,st=d=>{const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(1,q[j]/n-mu*mu))]})};
-    const sa=st(A),sb=st(B),T=meta.tone==null?.5:meta.tone;const img=fx.getImageData(0,0,W,H),d=img.data;
-    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;for(let j=0;j<3;j++){const v=(d[i+j]-sb[j][0])/sb[j][1]*(sb[j][1]*(1-T)+sa[j][1]*T)+(sb[j][0]*(1-T)+sa[j][0]*T);d[i+j]=v}}
-    fx.putImageData(img,0,0)}
-  if(!HO){fx.globalCompositeOperation='destination-in';fx.drawImage(m,0,0)}
+  const ed=Math.hypot(dv[0],dv[1]),ex=(d1[0]+d2[0])/2,ey=(d1[1]+d2[1])/2;
+  const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
+  fx.save();fx.translate(d1[0],d1[1]);fx.rotate(a);fx.scale(k,k*(meta.sy||1));fx.translate(-s1[0],-s1[1]);fx.drawImage(featherFace(faceImg),0,0);fx.restore();
+  // igualar tono de piel con el muñeco (solo en la zona de la cara)
+  const rx=Math.max(0,ex-ed*2|0),ry=Math.max(0,ey-ed*2|0),rw=Math.min(W-rx,ed*4|0),rh=Math.min(H-ry,ed*4.4|0);
+  let sa=SKINC[key];if(!sa&&!HO){const q=document.createElement('canvas');q.width=W;q.height=H;const qx=q.getContext('2d');qx.drawImage(charImg,0,0,W,H);
+    const bx=Math.max(0,ex-ed*.45|0),by=Math.max(0,ey+ed*.15|0);sa=SKINC[key]=stats(qx.getImageData(bx,by,ed*.9|0,ed*.5|0).data)}
+  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,bx=ex-ed*.45-rx|0,by=ey+ed*.15-ry|0,sub=[];
+    for(let yy=by;yy<by+(ed*.5|0);yy+=2)for(let xx=bx;xx<bx+(ed*.9|0);xx+=2){const p=(yy*rw+xx)*4;if(p>=0&&p<d.length)sub.push(d[p],d[p+1],d[p+2],d[p+3])}
+    const sb=stats(sub),T=HO?.25:(meta.tone==null?.55:meta.tone),tgt=sa||sb;
+    for(let i=0;i<d.length;i+=4){if(!d[i+3])continue;for(let j=0;j<3;j++){const sd=sb[j][1]*(1-.25)+tgt[j][1]*.25;d[i+j]=(d[i+j]-sb[j][0])/sb[j][1]*Math.max(sd,sb[j][1]*.85)+(sb[j][0]*(1-T)+tgt[j][0]*T)}}
+    fx.putImageData(img,rx,ry)}
+  if(!HO){fx.globalCompositeOperation='destination-in';fx.drawImage(charMask(meta,key,W,H,ed),0,0)}
   const FR=FRONT[key]||{};fx.globalCompositeOperation='source-atop';
-  if(FR.tint){fx.fillStyle=FR.tint;fx.fillRect(0,0,W,H)}
-  // volumen: bordes más oscuros y sombra del gorro en la frente, para que parezca parte del muñeco
-  const sg=fx.createRadialGradient(ex,ey+ed*.35,ed*.5,ex,ey+ed*.35,ed*1.6);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.45)');fx.fillStyle=sg;fx.fillRect(0,0,W,H);
-  if(!HO){const tg=fx.createLinearGradient(0,ey-ed*1.1,0,ey-ed*.2);tg.addColorStop(0,'rgba(20,5,20,.5)');tg.addColorStop(1,'rgba(20,5,20,0)');fx.fillStyle=tg;fx.fillRect(0,0,W,H)}
-  const hl=fx.createRadialGradient(ex-ed*.35,ey-ed*.25,0,ex-ed*.35,ey-ed*.25,ed*.9);hl.addColorStop(0,'rgba(255,240,220,.18)');hl.addColorStop(1,'rgba(255,240,220,0)');fx.fillStyle=hl;fx.fillRect(0,0,W,H);
-  x.save();x.filter='saturate(1.1) contrast(1.05) blur(.6px)';x.drawImage(f,0,0);x.restore();
+  if(FR.tint){fx.fillStyle=FR.tint;fx.fillRect(rx,ry,rw,rh)}
+  const sg=fx.createRadialGradient(ex,ey+ed*.35,ed*.7,ex,ey+ed*.35,ed*1.7);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.3)');fx.fillStyle=sg;fx.fillRect(rx,ry,rw,rh);
+  if(!HO){const tg=fx.createLinearGradient(0,ey-ed*1.1,0,ey-ed*.3);tg.addColorStop(0,'rgba(20,5,20,.4)');tg.addColorStop(1,'rgba(20,5,20,0)');fx.fillStyle=tg;fx.fillRect(rx,ry,rw,rh)}
+  fx.globalCompositeOperation='source-over';
+  x.save();x.filter='saturate(1.2) contrast(1.08)';x.drawImage(f,0,0);x.restore();
   if(HO)x.drawImage(charImg,0,0,W,H);
-  if(FR.teeth)teeth(x,meta,W,H,ed,FR.teeth,FR.big||1);
   if(FR.draw){x.save();x.translate(ex,ey);x.rotate(Math.atan2(dv[1],dv[0]));x.scale(ed,ed);x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=ed*.06;x.shadowOffsetY=ed*.03;FR.draw(x);x.restore()}
   return c}
+function stats(d){const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}n=n||1;return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(25,q[j]/n-mu*mu))]})}
+// recorta la cara alineada (ojos en 31%/69% del ancho y 34% del alto)
+function cropFace(src,face,w,h,mirror){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#24145e';x.fillRect(0,0,w,h);
+  x.translate(w*.5,h*.3375);x.rotate(-face.a);const k=.375*w/face.d;x.scale(k,k);x.translate(-face.ex,-face.ey);x.drawImage(src,0,0);return c}
+
 
 async function buildChar(key,faceURL){await CMP;const m=CMETA&&CMETA[key];if(!m)return null;
   const [ci,fi]=await Promise.all([charImg(key),faceURL?loadImg(faceURL):null]);const c=composeChar(m,ci,fi,null,key);
@@ -551,39 +562,52 @@ function renderAvatar(c,s,img,f,cartoon,face){
   if(cartoon){blur3(b,s);toon(b,s,F.fx)}else if(F.fx)toon(b,s,F.fx);
   oc.putImageData(dst,0,0);c.drawImage(o,0,0);if(F.o)F.o(c,s)}
 window.__av={FKEYS,renderAvatar,findFace};
+function faceOf(L,W,H){const P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
+  return{ex:(e1[0]+e2[0])/2,ey:(e1[1]+e2[1])/2,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a:Math.atan2(e2[1]-e1[1],e2[0]-e1[0])}}
+function cardRect(m){const ex=(m.eL[0]+m.eR[0])/2*m.w,ey=m.eL[1]*m.h,ed=(m.eR[0]-m.eL[0])*m.w,cw=Math.min(m.w,ed*9),ch=Math.min(m.h,cw*1.25);return[Math.max(0,Math.min(m.w-cw,ex-cw/2)),Math.max(0,Math.min(m.h-ch,ey-ed*3)),cw,ch]}
+function cardBG(g,w,h){const gr=g.createRadialGradient(w/2,h*.35,0,w/2,h*.35,Math.max(w,h)*.8);gr.addColorStop(0,'#5a8cff');gr.addColorStop(.55,'#3b2bb8');gr.addColorStop(1,'#1a0d4a');g.fillStyle=gr;g.fillRect(0,0,w,h)}
 function avatarEditor(name,onDone){
-  let face=null,faceURL=null,ch=CH[name]||rnd(CKEYS),stream=null;
+  let faceURL=null,ch=CH[name]||rnd(CKEYS),stream=null,live=false,lastF=null,fn=0,lastT=0;
   app.className='setup';app.dataset.mode='pick';
-  app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Crea tu personaje</h1><p class="note" id="avmsg">Acércate: que tu cara llene el óvalo. Luego pulsa el botón.</p>'+
-    '<div class="cam" id="cam"><video id="avv" playsinline muted autoplay></video><div class="guide"></div><div class="cd" id="avcd"></div><div class="fl" id="avfl"></div></div>'+
-    '<div id="chv" class="chview" hidden></div>'+
-    '<div class="row" style="margin:.8em 0" id="shotrow"><button class="primary" id="avshot">📸 ¡Foto!</button><label class="btnlike">Subir foto<input id="avf" type="file" accept="image/*" hidden></label></div>'+
-    '<div id="post" hidden><div class="row" style="margin:.4em 0"><button id="avprev">◀</button><button class="gold" id="avrnd">🎲 Otro disfraz</button><button id="avnext">▶</button></div><div id="chl" class="chlist">'+CKEYS.map(k=>'<button data-c="'+k+'">'+CHARS[k]+'</button>').join('')+'</div><div class="row" style="margin-top:.6em"><button id="avagain">Repetir foto</button></div></div>'+
+  app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Crea tu personaje</h1><p class="note" id="avmsg">Mira a la cámara: tu cara aparece dentro del personaje. Pulsa ¡Foto! cuando te guste.</p>'+
+    '<div class="chview livev" id="chwrap"><canvas id="livec" width="400" height="500"></canvas><video id="avv" playsinline muted autoplay></video><div class="cd" id="avcd"></div><div class="fl" id="avfl"></div></div>'+
+    '<div class="row" style="margin:.6em 0" id="shotrow"><button class="primary" id="avshot">📸 ¡Foto!</button><label class="btnlike">Subir foto<input id="avf" type="file" accept="image/*" hidden></label></div>'+
+    '<div class="row" style="margin:.4em 0" id="againrow" hidden><button id="avagain">Repetir foto</button></div>'+
+    '<div class="row" style="margin:.4em 0"><button id="avprev">◀</button><button class="gold" id="avrnd">🎲 Otro disfraz</button><button id="avnext">▶</button></div><div id="chl" class="chlist">'+CKEYS.map(k=>'<button data-c="'+k+'">'+CHARS[k]+'</button>').join('')+'</div>'+
     '<div class="row" style="margin-top:1em"><button class="primary" id="avok" hidden>¡Este soy yo!</button><button id="avskip">Ahora no</button></div></div>';
-  const vid=$('#avv');faceLM();
-  const stop=()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
-  const startCam=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1080},height:{ideal:1080}},audio:false});vid.srcObject=stream;await vid.play()}catch(e){stream=null;$('#avshot').hidden=true;$('#avmsg').textContent='No puedo abrir la cámara aquí: usa «Subir foto».'}};
-  let shown=0;const show=anim=>{const v=$('#chv'),my=++shown;v.innerHTML='<p class="lead" style="padding-top:40%">✨ Transformando…</p>';buildChar(ch,faceURL).then(r=>{if(my!==shown||!r)return;v.innerHTML='<img alt="" src="'+r.full+'">';if(anim){v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop')}});
-    document.querySelectorAll('#chl button').forEach(b=>b.classList.toggle('gold',b.dataset.c===ch))};
-  const got=async src=>{stop();$('#cam').hidden=true;$('#shotrow').hidden=true;$('#avmsg').textContent='Transformando…';
-    face=await findFace(src);
-    const o=document.createElement('canvas');o.width=o.height=320;renderAvatar(o.getContext('2d'),320,src,'Sin filtro',false,face);
-    const f=document.createElement('canvas');f.width=96;f.height=120;f.getContext('2d').drawImage(o,57.6,51.2,204.8,256,0,0,96,120);
-    let q=.8;faceURL=f.toDataURL('image/jpeg',q);while(faceURL.length>3900&&q>.2){q-=.08;faceURL=f.toDataURL('image/jpeg',q)}
-    $('#chv').hidden=false;show(true);if(sfx.reveal)sfx.reveal();
-    $('#avmsg').textContent=face?'¡Ya eres un personaje! Elige tu disfraz.':'No encuentro bien tu cara: si no queda centrada, repite la foto.';$('#post').hidden=false;$('#avok').hidden=false};
+  const vid=$('#avv'),lc=$('#livec'),lx=lc.getContext('2d'),big=document.createElement('canvas'),sq=document.createElement('canvas');faceLM();
+  const marks=()=>document.querySelectorAll('#chl button').forEach(b=>b.classList.toggle('gold',b.dataset.c===ch));marks();
+  const stop=()=>{live=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
+  // pinta el personaje con una cara (recorte 192x240) en el lienzo visible
+  const paint=async(face)=>{await CMP;const m=CMETA&&CMETA[ch];if(!m)return;const ci=await charImg(ch);if(!ci.complete&&ci.decode)await ci.decode().catch(()=>{});
+    composeChar(m,ci,face,big,ch);const r=cardRect(m);lx.clearRect(0,0,400,500);cardBG(lx,400,500);lx.drawImage(big,r[0],r[1],r[2],r[3],0,0,400,500)};
+  const frame=()=>{const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.min(vw,vh),S2=480;sq.width=sq.height=S2;const x=sq.getContext('2d');x.save();x.translate(S2,0);x.scale(-1,1);x.drawImage(vid,(vw-s)/2,(vh-s)/2,s,s,0,0,S2,S2);x.restore();return sq};
+  const loop=async t=>{if(!live)return;requestAnimationFrame(loop);if(t-lastT<60||!stream||vid.readyState<2||loop.busy)return;lastT=t;loop.busy=1;
+    try{const s=frame();if(FL&&fn++%2===0){const r=FL.detect(s),L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(L){const f=faceOf(L,480,480);
+        lastF=lastF?{ex:lastF.ex*.4+f.ex*.6,ey:lastF.ey*.4+f.ey*.6,d:lastF.d*.4+f.d*.6,a:lastF.a*.4+f.a*.6}:f}}
+      const f=lastF||{ex:240,ey:206,d:70,a:0};await paint(cropFace(s,f,192,240))}catch(e){console.warn(e)}loop.busy=0};
+  const startCam=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});vid.srcObject=stream;await vid.play();live=true;requestAnimationFrame(loop)}
+    catch(e){stream=null;$('#avshot').hidden=true;$('#avmsg').textContent='No puedo abrir la cámara aquí: usa «Subir foto».';paint(null)}};
+  const show=async anim=>{marks();if(live)return;const f=faceURL?await loadImg(faceURL):null;await paint(f);if(anim){const w=$('#chwrap');w.classList.remove('pop');void w.offsetWidth;w.classList.add('pop')}};
+  const got=async(src,hint)=>{stop();$('#avmsg').textContent='Transformando…';
+    const W=src.width||src.videoWidth,H=src.height||src.videoHeight;let face=await findFace(src);if(!face&&hint)face=hint;
+    if(!face){const m=Math.min(W,H);face={ex:W/2,ey:H*.43,d:m*.15,a:0}}
+    const cf=cropFace(src,face,192,240);let q=.8;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>9000&&q>.3){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
+    await show(true);if(sfx.reveal)sfx.reveal();$('#shotrow').hidden=true;$('#againrow').hidden=false;$('#avok').hidden=false;
+    $('#avmsg').textContent='¡Ya eres un personaje! Cambia de disfraz si quieres.'};
   $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;if(sfx.tick)sfx.tick();await sleep(800)}$('#avcd').textContent='';
     const fl=$('#avfl');fl.style.transition='none';fl.style.opacity=1;void fl.offsetWidth;fl.style.transition='opacity .6s';fl.style.opacity=0;
-    const vw=vid.videoWidth,vh=vid.videoHeight,Z=1.7,sd=Math.min(vw,vh)/Z,k=document.createElement('canvas');k.width=k.height=Math.round(sd);const kc=k.getContext('2d');kc.translate(k.width,0);kc.scale(-1,1);kc.drawImage(vid,(vw-sd)/2,(vh-sd)/2,sd,sd,0,0,sd,sd);$('#avshot').disabled=false;got(k)};
+    const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.min(vw,vh),k=document.createElement('canvas');k.width=k.height=s;const kc=k.getContext('2d');kc.translate(s,0);kc.scale(-1,1);kc.drawImage(vid,(vw-s)/2,(vh-s)/2,s,s,0,0,s,s);
+    const sc=s/480,hint=lastF&&{ex:lastF.ex*sc,ey:lastF.ey*sc,d:lastF.d*sc,a:lastF.a};$('#avshot').disabled=false;got(k,hint)};
   $('#avf').onchange=e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl),im=new Image();im.onload=()=>got(im);im.src=u};
   document.querySelectorAll('#chl button').forEach(b=>b.onclick=()=>{ch=b.dataset.c;show(true)});
   const step=d=>{ch=CKEYS[(CKEYS.indexOf(ch)+d+CKEYS.length)%CKEYS.length];show(true)};
   $('#avprev').onclick=()=>step(-1);$('#avnext').onclick=()=>step(1);
   $('#avrnd').onclick=()=>{let k;do{k=rnd(CKEYS)}while(k===ch);ch=k;show(true)};
-  $('#avagain').onclick=()=>{faceURL=null;$('#chv').hidden=true;$('#cam').hidden=false;$('#shotrow').hidden=false;$('#post').hidden=true;$('#avok').hidden=true;$('#avmsg').textContent='Acércate: que tu cara llene el óvalo. Luego pulsa el botón.';startCam()};
+  $('#avagain').onclick=()=>{faceURL=null;$('#shotrow').hidden=false;$('#againrow').hidden=true;$('#avok').hidden=true;$('#avmsg').textContent='Mira a la cámara: tu cara aparece dentro del personaje. Pulsa ¡Foto! cuando te guste.';startCam()};
   $('#avok').onclick=()=>{if(!faceURL)return;stop();onDone(AVOK(faceURL)?faceURL:null,ch)};
   $('#avskip').onclick=()=>{stop();onDone(null)};
-  startCam();
+  paint(null);startCam();
 }
 
 /* ---------- vista ---------- */
