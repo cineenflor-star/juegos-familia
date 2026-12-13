@@ -31,6 +31,8 @@ button.gold{background:linear-gradient(180deg,#ffe37a,#ffd23f 55%,#f5b800);color
 #app.setup{display:block;max-width:1240px;margin:auto}
 .ringwrap{position:relative;width:min(44vw,82vh);aspect-ratio:1;margin:auto}
 @media(max-aspect-ratio:1/1){.ringwrap{width:min(88vw,50vh)}}
+@media(max-aspect-ratio:1/1){.ringwrap{margin-bottom:2.6em}}
+@media(max-width:620px){body:not(.guest) .ringwrap{width:min(64vw,46vh)}body:not(.guest) .chip{font-size:13px;padding:.25em .6em}}
 .ring{position:absolute;inset:0}
 .chip .pw{display:inline-block;margin-left:.3em;font-size:.8em;background:#ffd400;color:#1b1407;border-radius:999px;padding:0 .35em}
 .ice{position:absolute;inset:0;z-index:5;border-radius:16px;background:linear-gradient(135deg,rgba(190,235,255,.92),rgba(120,190,240,.88));display:grid;place-items:center;text-align:center;color:#06324d;font-weight:900;font-size:19px;padding:10px;user-select:none;box-shadow:inset 0 0 30px #fff}
@@ -567,15 +569,14 @@ const SECRETS=[
  {t:'¿Qué prefieres?',d:()=>{const p=PICK(PREFIERES);return '¿Qué prefieres: <b>'+p[0]+'</b> o <b>'+p[1]+'</b>? A la de tres, mano izquierda para lo primero y derecha para lo segundo. El grupo más pequeño defiende su elección en 20 segundos. La mesa decide quién lo ha defendido peor.'},res:'lose'},
  {t:'Mímica relámpago',spin:1,secret:()=>PICK(MIMICA),d:n=>B(n)+' hace la mímica de lo que verá en la pantalla. Los demás, cerrad los ojos hasta que '+esc(n)+' lo haya leído. Tenéis 45 segundos para adivinarlo. Quien acierte, gana.',timer:45,res:'win'},
  {t:'El teléfono escacharrado',spin:1,secret:()=>PICK(FRASES),d:n=>'Solo '+B(n)+' mira la frase. Luego la susurra a quien tiene a su derecha, y así hasta dar la vuelta a la mesa. El último la dice en voz alta. Si sale igual, todos ganáis. Si no, el desastre está asegurado.',res:'none'},
- {t:'Duelo de miradas',spin:2,d:(a,b)=>B(a)+' y '+B(b)+' se miran fijamente. Los demás pueden hacer lo que quieran para hacerles reír, sin tocarles. Quien se ría o aparte la mirada primero, pierde.',timer:60,res:'lose'},
- {t:'El rey del silencio',d:()=>'Silencio absoluto durante 45 segundos. El resto puede poner caras, pero sin hacer ruido. La primera persona que hable o se ría, pierde.',timer:45,res:'lose'},
+ {t:'Duelo de miradas',stop:'¡Alguien se ha reído!',spin:2,d:(a,b)=>B(a)+' y '+B(b)+' se miran fijamente. Los demás pueden hacer lo que quieran para hacerles reír, sin tocarles. Quien se ría o aparte la mirada primero, pierde.',timer:60,res:'lose'},
+ {t:'El rey del silencio',stop:'¡Alguien ha hablado!',d:()=>'Silencio absoluto durante 45 segundos. El resto puede poner caras, pero sin hacer ruido. La primera persona que hable o se ría, pierde.',timer:45,res:'lose'},
  {t:'¡Turrón!',d:()=>'Contad en voz alta por turnos hacia la derecha: 1, 2, 3… Cada número que sea múltiplo de 7 o que lleve un 7 se sustituye por <b>«¡Turrón!»</b>. Quien se equivoque, pierde.',res:'lose'},
- {t:'Contad hasta 20',d:()=>'Toda la mesa cuenta hasta 20, en desorden: cualquiera dice el siguiente número, pero si dos personas hablan a la vez, se vuelve a empezar. Tenéis 90 segundos. Si lo conseguís, todos pasáis el regalo a la derecha para celebrarlo.',timer:90,res:'group'},
+ {t:'Contad hasta 20',stop:'¡Ya está!',d:()=>'Toda la mesa cuenta hasta 20, en desorden: cualquiera dice el siguiente número, pero si dos personas hablan a la vez, se vuelve a empezar. Tenéis 90 segundos. Si lo conseguís, todos pasáis el regalo a la derecha para celebrarlo.',timer:90,res:'group'},
  {t:'Dos verdades y una mentira',spin:1,d:n=>B(n)+' cuenta dos verdades y una mentira sobre su vida. La mesa vota cuál es la mentira. Si no la pilláis, '+esc(n)+' gana.',res:'win'},
  {t:'¿Quién soy?',spin:1,d:n=>B(n)+' piensa en un personaje famoso. La mesa tiene 20 preguntas de sí o no para adivinarlo. Quien lo adivine, gana. Si nadie lo adivina, gana '+esc(n)+'.',res:'win'},
  {t:'Palabras encadenadas',d:()=>'Por turnos hacia la derecha, cada uno dice una palabra que empiece por la última sílaba de la anterior. Empieza: <b>'+PICK(['turrón','regalo','Navidad','polvorón','estrella','camino'])+'</b>. Quien se quede en blanco 5 segundos, pierde.',res:'lose'},
- {t:'Batalla de rap navideño',spin:2,d:(a,b)=>B(a)+' contra '+B(b)+': 20 segundos cada uno rapeando sobre <b>'+PICK(['el turrón','la cuñada','el amigo invisible','las uvas','la sobremesa'])+'</b>. La mesa elige al ganador con aplausos.',timer:0,res:'win'},
- {t:'Imita al de tu derecha',d:()=>'Durante 30 segundos, todos imitáis a la persona que tenéis a la derecha: gestos, voz y forma de sentarse. La mesa elige la mejor imitación.',timer:30,res:'win'},
+ {t:'Imita al de tu derecha',stop:'Terminar ya',d:()=>'Durante 30 segundos, todos imitáis a la persona que tenéis a la derecha: gestos, voz y forma de sentarse. La mesa elige la mejor imitación.',timer:30,res:'win'},
  {t:'Orquesta navideña',d:()=>'Cada uno elige un instrumento y lo hace solo con la boca: tambor, trompeta, violín… Tocad juntos «Campana sobre campana». La mesa elige al mejor músico.',res:'win'},
  {t:'Brindis encadenado',d:()=>'Construid un brindis entre todos, diciendo una sola palabra cada uno hacia la derecha. Quien rompa la frase o se ría, pierde.',res:'lose'},
  {t:'Tararea y adivina',spin:1,d:n=>B(n)+' tararea, sin letra, una canción conocida: un villancico, un éxito del verano o una canción viral. Quien la adivine primero, gana.',timer:30,res:'win'},
@@ -585,9 +586,12 @@ const SECRETS=[
  {t:'Acento sorpresa',spin:1,d:n=>B(n)+' tiene que contar cómo ha sido su día con acento <b>'+PICK(['argentino','andaluz','gallego','francés','de robot','de presentador de telediario'])+'</b>. Si alguien de la mesa se ríe, '+esc(n)+' gana.',timer:30,res:'win'},
  {t:'El objeto invisible',d:()=>'Pasad de mano en mano un objeto invisible. Cada persona tiene que cambiarlo en otra cosa con mímica antes de pasarlo. Quien no sepa qué hacer en 5 segundos, pierde.',res:'lose'}
 ];
-async function timerRun(sec){
-  for(let t=sec;t>0;t--){panel('<div class="timer pulse">'+t+'</div>',null,t!==sec);if(t<=5)sfx.tick();await sleep(1000)}
-  sfx.buzz();flash();shake();
+async function timerRun(sec,stop){
+  // cuenta atrás con botón para acabar antes (si aciertan, si alguien falla…)
+  let done=false;const end=new Promise(r=>{timerRun.stop=()=>{done=true;r()}});
+  for(let t=sec;t>0&&!done;t--){panel('<div class="timer pulse">'+t+'</div><button class="primary" id="tstop">✔ '+(stop||'¡Acertado!')+'</button>',null,t!==sec);on('tstop',()=>timerRun.stop());if(t<=5)sfx.tick();await Promise.race([sleep(1000),end])}
+  if(done){sfx.ding();flash();return true}
+  sfx.buzz();flash();shake();return false
 }
 async function secretGame(){
   S.lastMini=S.turnsDone;S.seenMini=S.seenMini||[];
@@ -618,7 +622,7 @@ async function secretGame(){
     const was=A.on;setMusic(true);
     for(let k=0;k<3;k++){A.mode='crazy';panel('<h2 class="huge pulse">¡Bailad!</h2>');await sleep(3000+Math.random()*4000);A.mode='calm';setMusic(false);sfx.buzz();flash();panel('<div class="go">¡QUIETOS!</div>');await sleep(3500);setMusic(true)}
     setMusic(was);
-  }else if(g.timer){await timerRun(g.timer)}
+  }else if(g.timer){await timerRun(g.timer,g.stop)}
   CUR={sym:'✦',t:g.t};
   if(g.res==='none'){twistCard('✦',g.t,'¡Bien jugado! Seguimos.');return}
   if(g.res==='group'){
@@ -687,10 +691,12 @@ function medal(k,kind,txt){
 }
 function theEnd(){
   S.phase='end';save();mark(null);confetti(300);sfx.reveal();setTimeout(()=>sfx.gong(),400);
-  const rank=all().filter(k=>S.medals[k]).sort((a,b)=>S.medals[b]-S.medals[a]),st=S.stat||{};
-  const top=kind=>{const a=st[kind]||[];let b=-1,v=0;a.forEach((x,k)=>{if((x||0)>v){v=x;b=k}});return b>=0?b:null};
-  const aw=[['roba','🦹','Ladrón oficial','robos'],['robado','😭','Víctima favorita','veces robado'],['gana','🏆','Rey de los minijuegos','victoria(s)']].map(([k,ic,t,u])=>{const w=top(k);return w==null?'':'<div class="award"><div data-av="'+esc(S.names[w])+'"></div><div class="aic">'+ic+'</div><b>'+t+'</b><span>'+esc(S.names[w])+' · '+st[k][w]+' '+u+'</span></div>'}).join('');
-  panel('<h2 class="huge">¡Feliz Navidad!</h2><p class="lead">Ningún regalo ha salido ileso.</p>'+(aw?'<div class="awards">'+aw+'</div>':'')+(rank.length?'<div class="card"><h3>Medallero</h3>'+rank.map(k=>'<div class="mrow"><span>'+esc(S.names[k])+'</span><b>'+S.medals[k]+' medalla'+(S.medals[k]>1?'s':'')+'</b></div>').join('')+'</div>':'')+'<div class="row"><button class="primary" id="again">Jugar otra vez</button><button id="cfg">Cambiar jugadores</button></div>');
+  const st=S.stat||{};
+  const top=kind=>{const a=st[kind]||[];let v=0;a.forEach(x=>{if((x||0)>v)v=x});return v?a.map((x,k)=>x===v?k:-1).filter(k=>k>=0):[]};
+  const ex={};// medallas especiales: cuentan también en el medallero (los empates las ganan todos)
+  const aw=[['roba','🦹','Ladrón oficial','robo','robos'],['robado','😭','Víctima favorita','vez robado','veces robado'],['gana','🏆','Rey de los minijuegos','victoria','victorias']].map(([k,ic,t,u1,u2])=>top(k).map(w=>{(ex[w]=ex[w]||[]).push(ic);const n=st[k][w];return '<div class="award"><div data-av="'+esc(S.names[w])+'"></div><div class="aic">'+ic+'</div><b>'+t+'</b><span>'+esc(S.names[w])+' · '+n+' '+(n===1?u1:u2)+'</span></div>'}).join('')).join('');
+  const tot=k=>(S.medals[k]||0)+(ex[k]||[]).length,rank=all().sort((a,b)=>tot(b)-tot(a));
+  panel('<h2 class="huge">¡Feliz Navidad!</h2><p class="lead">Ningún regalo ha salido ileso.</p>'+(aw?'<div class="awards">'+aw+'</div>':'')+(rank.length?'<div class="card"><h3>Medallero</h3>'+rank.map(k=>'<div class="mrow"><span>'+esc(S.names[k])+' '+'✪'.repeat(S.medals[k]||0)+(ex[k]||[]).join('')+'</span><b>'+(tot(k)?tot(k)+' medalla'+(tot(k)>1?'s':''):'sin medalla')+'</b></div>').join('')+'</div>':'')+'<div class="row"><button class="primary" id="again">Jugar otra vez</button><button id="cfg">Cambiar jugadores</button></div>');
   on('again',()=>startGame(S.names,S.rounds,S.twists,S.minis));on('cfg',setup);
 }
 
