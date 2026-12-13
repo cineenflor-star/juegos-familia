@@ -368,7 +368,7 @@ const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,3
 const CMASK={},MASKC={},SKINC={};
 const maskImg=k=>CMASK[k]||(CMASK[k]=loadImg('chars/'+k+'_m.png'));
 // puntos ojo izq, ojo der y boca dentro del recorte de cara (formato nuevo 210x260 y formatos antiguos)
-function srcPts(w,h){if(w===210||w===260)return[[.32*w,.40*h],[.68*w,.40*h],[.5*w,.71*h]];
+function srcPts(w,h){if(w===210||w===260||w===256)return[[.32*w,.40*h],[.68*w,.40*h],[.5*w,.71*h]];
   if(w===200){const x0=.14*w,y0=.10*h,rw=.72*w,rh=.84*h;return[[x0+.3*rw,y0+.42*rh],[x0+.7*rw,y0+.42*rh],[x0+.5*rw,y0+.78*rh]]}
   const ey=.3375*h;return[[.3125*w,ey],[.6875*w,ey],[.5*w,ey+.39*w]]}
 // transformación afín que lleva 3 puntos a otros 3: [a,b,c,d,e,f] para setTransform
@@ -394,12 +394,17 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   const fw0=faceImg.width,fh0=faceImg.height,S=srcPts(fw0,fh0),Dp=[[meta.eL[0]*W,meta.eL[1]*H],[meta.eR[0]*W,meta.eR[1]*H],[meta.m[0]*W,meta.m[1]*H]],T=aff(S,Dp);
   const ed=Math.hypot(Dp[1][0]-Dp[0][0],Dp[1][1]-Dp[0][1]),ex=(Dp[0][0]+Dp[1][0])/2,ey=(Dp[0][1]+Dp[1][1])/2;
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
-  fx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);fx.drawImage(featherPts(faceImg,S),0,0);fx.setTransform(1,0,0,1,0,0);
-  // zona ocupada por la cara
+  let rx,ry,rw,rh;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
+  if(fw0===FCW&&CDm){// la cara ocupa toda la piel del personaje
+    const Ai=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],Sc=apA(Ai,Dc),B=charBound(key,CDm,W,H,Dc,ed),Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN);
+    let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
+    rx=Math.max(0,(x0|0)-8);ry=Math.max(0,(y0|0)-8);rw=Math.min(W,(x1|0)+9)-rx;rh=Math.min(H,(y1|0)+9)-ry;
+    const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Rs,Rd,1.12);fx.putImageData(img,rx,ry)}
+  else{fx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);fx.drawImage(featherPts(faceImg,S),0,0);fx.setTransform(1,0,0,1,0,0);
   const cs=[[0,0],[fw0,0],[0,fh0],[fw0,fh0]].map(p=>[T[0]*p[0]+T[2]*p[1]+T[4],T[1]*p[0]+T[3]*p[1]+T[5]]);
-  const rx=Math.max(0,Math.min(...cs.map(p=>p[0]))|0),ry=Math.max(0,Math.min(...cs.map(p=>p[1]))|0),rw=Math.min(W,Math.max(...cs.map(p=>p[0]))+1|0)-rx,rh=Math.min(H,Math.max(...cs.map(p=>p[1]))+1|0)-ry;
+  rx=Math.max(0,Math.min(...cs.map(p=>p[0]))|0);ry=Math.max(0,Math.min(...cs.map(p=>p[1]))|0);rw=Math.min(W,Math.max(...cs.map(p=>p[0]))+1|0)-rx;rh=Math.min(H,Math.max(...cs.map(p=>p[1]))+1|0)-ry}
   // reiluminar: quitar la luz de la foto y poner la luz y el volumen del muñeco
-  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,n=rw*rh,CD=HO?null:charData(key,charImg,mi,W,H);
+  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,n=rw*rh,CD=HO?null:CDm;
     const Yf=new Float32Array(n),Af=new Float32Array(n),Yc=new Float32Array(n),Mc=new Float32Array(n);let sF=[0,0,0],wF=0,sC=[0,0,0],wC=0;
     for(let p=0;p<n;p++){const i=p*4,a=d[i+3]/255;Af[p]=a;Yf[p]=(.3*d[i]+.59*d[i+1]+.11*d[i+2])*a;if(a>.6){sF[0]+=d[i]*a;sF[1]+=d[i+1]*a;sF[2]+=d[i+2]*a;wF+=a}
       if(CD){const xx=rx+p%rw,yy=ry+(p/rw|0),q=(yy*W+xx)*4,m=CD.m[yy*W+xx]/255;Mc[p]=m;Yc[p]=(.3*CD.px[q]+.59*CD.px[q+1]+.11*CD.px[q+2])*m;if(m>.6&&a>.3){sC[0]+=CD.px[q]*m;sC[1]+=CD.px[q+1]*m;sC[2]+=CD.px[q+2]*m;wC+=m}}}
@@ -419,15 +424,39 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   if(HO)x.drawImage(charImg,0,0,W,H);
   return c}
 function stats(d){const r=[0,0,0],q=[0,0,0];let n=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<200)continue;n++;for(let j=0;j<3;j++){r[j]+=d[i+j];q[j]+=d[i+j]*d[i+j]}}n=n||1;return r.map((v,j)=>{const mu=v/n;return[mu,Math.sqrt(Math.max(25,q[j]/n-mu*mu))]})}
-// recorte 210x260 con ojos y boca en sitios fijos; lo que cae fuera de la foto se rellena con el tono medio de la cara
-function cropFace(src,face){const w=260,h=320,P=srcPts(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+// --- encaje por deformación: dentro se respeta ojos-boca, el borde de la cara se estira hasta el borde de la piel ---
+const WN=120,FCW=256,FCH=344,FCC=[.5*FCW,.555*FCH],CRX=.44*FCW,CRY=.44*FCH;
+const apA=(A,p)=>[A[0]*p[0]+A[2]*p[1]+A[4],A[1]*p[0]+A[3]*p[1]+A[5]];
+function polyPolar(poly,c,N){const R=new Float32Array(N),L=poly.length;for(let k=0;k<N;k++){const t=k/N*2*Math.PI,dx=Math.cos(t),dy=Math.sin(t);let b=0;
+  for(let i=0;i<L;i++){const a=poly[i],e=poly[(i+1)%L],ex=e[0]-a[0],ey=e[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const wx=a[0]-c[0],wy=a[1]-c[1],sv=(wx*ey-wy*ex)/den,u=(wx*dy-wy*dx)/den;if(u>=-1e-6&&u<=1+1e-6&&sv>b)b=sv}R[k]=b}
+  for(let k=0;k<N;k++)if(!R[k]){let j=1;while(j<N&&!R[(k+j)%N]&&!R[(k-j+N)%N])j++;R[k]=R[(k+j)%N]||R[(k-j+N)%N]||1}return R}
+function rAt(R,t){const N=R.length;let f=t/(2*Math.PI)*N;f=((f%N)+N)%N;const i=f|0,u=f-i;return R[i]*(1-u)+R[(i+1)%N]*u}
+const ellPoly=(c,rx,ry,n=72)=>Array.from({length:n},(_,k)=>[c[0]+rx*Math.cos(k/n*2*Math.PI),c[1]+ry*Math.sin(k/n*2*Math.PI)]);
+// rellena out (región ox0,oy0 de tamaño ow×oh) muestreando sd (región sx0,sy0 de tamaño sw×sh); Ai lleva destino->origen
+function warpInto(od,ow,oh,ox0,oy0,sd,sw,sh,sx0,sy0,Ai,Sc,Rs,Rd,hi){
+  for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const X=ox0+x+.5,Y=oy0+y+.5,ax=Ai[0]*X+Ai[2]*Y+Ai[4]-Sc[0],ay=Ai[1]*X+Ai[3]*Y+Ai[5]-Sc[1],r=Math.hypot(ax,ay),t=Math.atan2(ay,ax),rd=rAt(Rd,t),rs=rAt(Rs,t),q=r/rd,o=(y*ow+x)*4;
+    if(q>hi){od[o+3]=0;continue}let rr;if(q>=.985)rr=.985*rs;else{let u=(q-.5)/.5;u=u<0?0:u*u*(3-2*u);rr=r*(1+(rs/rd-1)*u)}const k=r>1e-6?rr/r:1;
+    let px=Sc[0]+ax*k-sx0-.5,py=Sc[1]+ay*k-sy0-.5;px=px<0?0:px>sw-1.001?sw-1.001:px;py=py<0?0:py>sh-1.001?sh-1.001:py;const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,i0=(iy*sw+ix)*4,i1=i0+sw*4;
+    for(let j=0;j<3;j++)od[o+j]=(sd[i0+j]*(1-fx)+sd[i0+4+j]*fx)*(1-fy)+(sd[i1+j]*(1-fx)+sd[i1+4+j]*fx)*fy;od[o+3]=255}}
+function regionData(src,x0,y0,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,-x0,-y0);return x.getImageData(0,0,w,h).data}
+// recorte 256x344 normalizado: ojos y boca en sitios fijos y el óvalo de la cara estirado a una elipse fija
+function cropFace(src,face){const w=FCW,h=FCH,P=srcPts(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
   let U=face.e1&&face.mo?[face.e1,face.e2,face.mo]:null;if(!U){const ca=Math.cos(face.a),sn=Math.sin(face.a),r=face.d/2,l=face.d*1.05;U=[[face.ex-r*ca,face.ey-r*sn],[face.ex+r*ca,face.ey+r*sn],[face.ex-l*sn,face.ey+l*ca]]}
-  const T=aff(U,P),t=document.createElement('canvas');t.width=w;t.height=h;const tx=t.getContext('2d');tx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);tx.drawImage(src,0,0);
-  const st=stats(tx.getImageData(w*.35|0,h*.45|0,w*.3|0,h*.15|0).data);x.fillStyle='rgb('+st.map(v=>v[0]|0).join(',')+')';x.fillRect(0,0,w,h);
-  // fuera del óvalo de la cara (fondo, orejas) se pone tono de piel, con borde suave
-  if(face.ov){const q=4,m=document.createElement('canvas');m.width=w/q;m.height=h/q;const mx=m.getContext('2d');mx.setTransform(T[0]/q,T[1]/q,T[2]/q,T[3]/q,T[4]/q,T[5]/q);mx.beginPath();face.ov.forEach((p,i)=>i?mx.lineTo(p[0],p[1]):mx.moveTo(p[0],p[1]));mx.closePath();mx.fillStyle='#000';mx.fill();
-    tx.setTransform(1,0,0,1,0,0);tx.globalCompositeOperation='destination-in';tx.imageSmoothingEnabled=true;tx.drawImage(m,0,0,w,h)}
-  x.drawImage(t,0,0);return c}
+  const Ai=aff(P,U),Sc=apA(Ai,FCC);let poly;
+  if(face.ov&&face.ov.length>8)poly=face.ov.map(p=>[Sc[0]+(p[0]-Sc[0])*.93,Sc[1]+(p[1]-Sc[1])*.95]);else poly=ellPoly(CC,CRX*.92,CRY*.92).map(p=>apA(Ai,p));
+  const Rs=polyPolar(poly,Sc,WN),Rd=polyPolar(ellPoly(FCC,CRX,CRY).map(p=>apA(Ai,p)),Sc,WN);
+  const sW=src.videoWidth||src.naturalWidth||src.width,sH=src.videoHeight||src.naturalHeight||src.height;let bx0=1e9,by0=1e9,bx1=-1e9,by1=-1e9;
+  [[0,0],[w,0],[0,h],[w,h]].map(p=>apA(Ai,p)).concat(poly).forEach(p=>{bx0=Math.min(bx0,p[0]);by0=Math.min(by0,p[1]);bx1=Math.max(bx1,p[0]);by1=Math.max(by1,p[1])});
+  if(!isFinite(bx0+by0+bx1+by1))return c;
+  bx0=Math.max(0,Math.floor(bx0)-2);by0=Math.max(0,Math.floor(by0)-2);bx1=Math.min(sW,Math.ceil(bx1)+2);by1=Math.min(sH,Math.ceil(by1)+2);
+  const sw=Math.max(2,bx1-bx0),sh=Math.max(2,by1-by0),sd=regionData(src,bx0,by0,sw,sh),img=x.createImageData(w,h);
+  warpInto(img.data,w,h,0,0,sd,sw,sh,bx0,by0,Ai,Sc,Rs,Rd,1e9);x.putImageData(img,0,0);return c}
+// borde de la piel del personaje visto desde el centro de la cara (rayos sobre la máscara)
+const CBND={};
+function charBound(key,CD,W,H,Dc,ed){const id=key+W+'_'+(Dc[0]|0)+'_'+(Dc[1]|0);if(CBND[id])return CBND[id];const N=WN,R=new Float32Array(N),mx=ed*3.4;
+  for(let k=0;k<N;k++){const t=k/N*2*Math.PI,dx=Math.cos(t),dy=Math.sin(t);let b=0;for(let r=2;r<mx;r+=1){const xx=Dc[0]+dx*r|0,yy=Dc[1]+dy*r|0;if(xx<0||yy<0||xx>=W||yy>=H)break;if(CD.m[yy*W+xx]>110)b=r}R[k]=Math.max(b,ed*.6)}
+  const S=new Float32Array(N);for(let k=0;k<N;k++){const v=[];for(let j=-2;j<=2;j++)v.push(R[(k+j+N)%N]);v.sort((a,b)=>a-b);S[k]=v[2]}
+  return CBND[id]=Array.from(S,(r,k)=>[Dc[0]+Math.cos(k/N*2*Math.PI)*r,Dc[1]+Math.sin(k/N*2*Math.PI)*r])}
 function faceOf(L,W,H){const P=i=>[L[i].x*W,L[i].y*H],av=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let e1=av(P(33),P(133)),e2=av(P(362),P(263));if(e1[0]>e2[0]){const t=e1;e1=e2;e2=t}
   const mo=av(P(13),P(14)),ov=OVAL.map(P);return{ov,ex:(e1[0]+e2[0])/2,ey:(e1[1]+e2[1])/2,d:Math.hypot(e2[0]-e1[0],e2[1]-e1[1]),a:Math.atan2(e2[1]-e1[1],e2[0]-e1[0]),e1,e2,mo}}
 function cardRect(m){const fr=m.fr,fw=(fr[2]-fr[0])*m.w,fh=(fr[3]-fr[1])*m.h,cx=(fr[0]+fr[2])/2*m.w,cw=Math.min(m.w,fw*2.5),ch=Math.min(m.h,cw*1.25);return[Math.max(0,Math.min(m.w-cw,cx-cw/2)),Math.max(0,Math.min(m.h-ch,fr[1]*m.h-fh*.45)),cw,ch]}
