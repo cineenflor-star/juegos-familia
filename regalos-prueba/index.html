@@ -450,17 +450,18 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   const fw0=faceImg.width,fh0=faceImg.height,S=srcPts(fw0,fh0),Dp=[[meta.eL[0]*W,meta.eL[1]*H],[meta.eR[0]*W,meta.eR[1]*H],[meta.m[0]*W,meta.m[1]*H]],T=aff(S,Dp);
   const ed=Math.hypot(Dp[1][0]-Dp[0][0],Dp[1][1]-Dp[0][1]),ex=(Dp[0][0]+Dp[1][0])/2,ey=(Dp[0][1]+Dp[1][1])/2;
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
-  let rx,ry,rw,rh;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
+  let rx,ry,rw,rh,RC=null;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
   if(fw0===FCW&&CDm){// la cara ocupa toda la piel del personaje
-    const A0=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],B=charBound(key,CDm,W,H,Dc,ed);
-    // misma forma de cara, solo más grande o más pequeña: el ancho de tu cara se ajusta al ancho de la piel del personaje y la boca a su boca
-    let Sc=apA(A0,Dc),Rd=polyPolar(B.map(p=>apA(A0,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN),gs=[];
+    // sin deformar: solo girar y escalar tu cara entera (las proporciones de los muñecos no son humanas)
+    const Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],B=charBound(key,CDm,W,H,Dc,ed),th=Math.atan2(Dp[1][1]-Dp[0][1],Dp[1][0]-Dp[0][0]),co=Math.cos(th),si=Math.sin(th);
+    const sim=sc=>{const a=co/sc,c=si/sc,b=-si/sc,d=co/sc;return[a,b,c,d,FCC[0]-(a*Dc[0]+c*Dc[1]),FCC[1]-(b*Dc[0]+d*Dc[1])]};
+    let sc=ed/(.36*FCW),Ai=sim(sc),Sc=FCC,Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN),gs=[];
     for(let k=0;k<WN;k++){const t=k/WN*2*Math.PI;if(Math.abs(Math.cos(t))>.82)gs.push(Rd[k]/Rs[k])}gs.sort((a,b)=>a-b);
-    const g=Math.max(.8,Math.min(1.7,gs.length?gs[gs.length>>1]:1)),Dm=Dp[2],Ai=[A0[0]/g,A0[1]/g,A0[2]/g,A0[3]/g,A0[0]*Dm[0]*(1-1/g)+A0[2]*Dm[1]*(1-1/g)+A0[4],A0[1]*Dm[0]*(1-1/g)+A0[3]*Dm[1]*(1-1/g)+A0[5]];
-    Sc=apA(Ai,Dc);Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN);Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN);const Re=fitRatio(Rs,Rd,1/1.08,1.06);
+    sc*=Math.max(.7,Math.min(2.2,gs.length?gs[gs.length>>1]:1));Ai=sim(sc);
+    Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN);const Re=fitRatio(Rs,Rd,1/1.06,1.04);
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
     rx=Math.max(0,(x0|0)-8);ry=Math.max(0,(y0|0)-8);rw=Math.min(W,(x1|0)+9)-rx;rh=Math.min(H,(y1|0)+9)-ry;
-    const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Re,Rd,1.12,Rs);fx.putImageData(img,rx,ry)}
+    const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Re,Rd,1.12,Rs,1);fx.putImageData(img,rx,ry)}
   else{fx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);fx.drawImage(featherPts(faceImg,S),0,0);fx.setTransform(1,0,0,1,0,0);
   const cs=[[0,0],[fw0,0],[0,fh0],[fw0,fh0]].map(p=>[T[0]*p[0]+T[2]*p[1]+T[4],T[1]*p[0]+T[3]*p[1]+T[5]]);
   rx=Math.max(0,Math.min(...cs.map(p=>p[0]))|0);ry=Math.max(0,Math.min(...cs.map(p=>p[1]))|0);rw=Math.min(W,Math.max(...cs.map(p=>p[0]))+1|0)-rx;rh=Math.min(H,Math.max(...cs.map(p=>p[1]))+1|0)-ry}
@@ -471,6 +472,7 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
       if(CD){const xx=rx+p%rw,yy=ry+(p/rw|0),q=(yy*W+xx)*4,m=CD.m[yy*W+xx]/255;Mc[p]=m;Yc[p]=(.3*CD.px[q]+.59*CD.px[q+1]+.11*CD.px[q+2])*m;if(m>.6&&a>.3){sC[0]+=CD.px[q]*m;sC[1]+=CD.px[q+1]*m;sC[2]+=CD.px[q+2]*m;wC+=m}}}
     const r=Math.max(2,Math.round(ed*.75)),BfN=boxBlur(Yf,rw,rh,r),BfD=boxBlur(Af,rw,rh,r),mF=sF.map(v=>v/(wF||1)),LF=.3*mF[0]+.59*mF[1]+.11*mF[2]||1;
     let BcN,BcD,mC=mF,LC=LF;if(CD&&wC>20){BcN=boxBlur(Yc,rw,rh,r);BcD=boxBlur(Mc,rw,rh,r);mC=sC.map(v=>v/wC);LC=.3*mC[0]+.59*mC[1]+.11*mC[2]}
+    if(BcN)RC={mF,mC,r:[rx,ry,rw,rh]};
     const cr=[0,1,2].map(j=>Math.pow((mC[j]/LC)/(mF[j]/LF||1),.75)),lift=HO?Math.max(1,150/LF):1;
     for(let p=0;p<n;p++){const i=p*4;if(!d[i+3])continue;const bf=BfN[p]/(BfD[p]||1e-3)||LF;let bc=BcN&&BcD[p]>.05?BcN[p]/BcD[p]:LC*lift;
       const k=1+(Math.pow(Math.min(1.3,Math.max(.6,bc/Math.max(8,bf))),.7)-1)*(meta.rl==null?1:meta.rl);for(let j=0;j<3;j++){const base=bf*(mF[j]/LF),det=d[i+j]-base;let v=base*k*cr[j]+det;if(v>200)v=200+(v-200)*.45;d[i+j]=v}
@@ -481,6 +483,9 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   if(FR.tint){fx.fillStyle=FR.tint;fx.fillRect(rx,ry,rw,rh)}
   if(HO){const sg=fx.createRadialGradient(ex,ey+ed*.5,ed*.9,ex,ey+ed*.5,ed*2.1);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,'rgba(40,10,30,.25)');fx.fillStyle=sg;fx.fillRect(rx,ry,rw,rh)}
   fx.globalCompositeOperation='source-over';
+  // la piel del personaje que tu cara no cubre (frente, sienes) toma tu tono de piel
+  if(RC&&fw0===FCW&&CDm){const [qx,qy,qw,qh]=RC.r,im=x.getImageData(qx,qy,qw,qh),dd=im.data,kk=[0,1,2].map(j=>Math.min(1.8,Math.max(.5,RC.mF[j]/(RC.mC[j]||1))));
+    for(let p=0;p<qw*qh;p++){const mm=CDm.m[(qy+(p/qw|0))*W+qx+p%qw]/255;if(!mm)continue;const i=p*4;for(let j=0;j<3;j++)dd[i+j]=dd[i+j]*(1+(kk[j]-1)*mm)}x.putImageData(im,qx,qy)}
   x.drawImage(f,0,0);
   if(HO)x.drawImage(charImg,0,0,W,H);
   return c}
@@ -498,11 +503,13 @@ function fitRatio(Rs,Rd,lo,hi){lo=lo||1/1.3;hi=hi||1.25;const N=Rs.length,L=new 
 function rAt(R,t){const N=R.length;let f=t/(2*Math.PI)*N;f=((f%N)+N)%N;const i=f|0,u=f-i;return R[i]*(1-u)+R[(i+1)%N]*u}
 const ellPoly=(c,rx,ry,n=72)=>Array.from({length:n},(_,k)=>[c[0]+rx*Math.cos(k/n*2*Math.PI),c[1]+ry*Math.sin(k/n*2*Math.PI)]);
 // rellena out (región ox0,oy0 de tamaño ow×oh) muestreando sd (región sx0,sy0 de tamaño sw×sh); Ai lleva destino->origen
-function warpInto(od,ow,oh,ox0,oy0,sd,sw,sh,sx0,sy0,Ai,Sc,Rs,Rd,hi,Rm){Rm=Rm||Rs;
+function warpInto(od,ow,oh,ox0,oy0,sd,sw,sh,sx0,sy0,Ai,Sc,Rs,Rd,hi,Rm,fade){Rm=Rm||Rs;
   for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const X=ox0+x+.5,Y=oy0+y+.5,ax=Ai[0]*X+Ai[2]*Y+Ai[4]-Sc[0],ay=Ai[1]*X+Ai[3]*Y+Ai[5]-Sc[1],r=Math.hypot(ax,ay),t=Math.atan2(ay,ax),rd=rAt(Rd,t),rs=rAt(Rs,t),q=r/rd,o=(y*ow+x)*4;
-    if(q>hi){od[o+3]=0;continue}let u=(q-.45)/.55;u=u<0?0:u>1?1:u*u*(3-2*u);let rr=r*(1+(rs/rd-1)*u);const lim=.985*rAt(Rm,t);if(rr>lim)rr=lim;const k=r>1e-6?rr/r:1;
+    if(q>hi){od[o+3]=0;continue}let u=(q-.45)/.55;u=u<0?0:u>1?1:u*u*(3-2*u);let rr=r*(1+(rs/rd-1)*u);const lim=.985*rAt(Rm,t),e=rr/lim;if(rr>lim)rr=lim;const k=r>1e-6?rr/r:1;
+    // fuera de tu cara no se estira el borde: se funde con la piel del personaje
+    const al=!fade||e<=.9?255:e>=1.04?0:255*(1.04-e)/.14;if(!al){od[o+3]=0;continue}
     let px=Sc[0]+ax*k-sx0-.5,py=Sc[1]+ay*k-sy0-.5;px=px<0?0:px>sw-1.001?sw-1.001:px;py=py<0?0:py>sh-1.001?sh-1.001:py;const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,i0=(iy*sw+ix)*4,i1=i0+sw*4;
-    for(let j=0;j<3;j++)od[o+j]=(sd[i0+j]*(1-fx)+sd[i0+4+j]*fx)*(1-fy)+(sd[i1+j]*(1-fx)+sd[i1+4+j]*fx)*fy;od[o+3]=255}}
+    for(let j=0;j<3;j++)od[o+j]=(sd[i0+j]*(1-fx)+sd[i0+4+j]*fx)*(1-fy)+(sd[i1+j]*(1-fx)+sd[i1+4+j]*fx)*fy;od[o+3]=al}}
 function regionData(src,x0,y0,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,-x0,-y0);return x.getImageData(0,0,w,h).data}
 // recorte 256x344 normalizado: ojos y boca en sitios fijos y el óvalo de la cara estirado a una elipse fija
 function cropFace(src,face){const w=FCW,h=FCH,P=srcPts(w,h),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
