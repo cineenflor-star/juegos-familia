@@ -330,7 +330,7 @@ function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.se
 /* ---------- personajes (cara en el círculo y disfraz delante) ---------- */
 /* ---------- personajes (render 3D generado por IA + tu cara encima) ---------- */
 const CH=store.get('rbs-ch')||{};
-const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',pollo:'Pollo',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo'};
+const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',pollo:'Pollo',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo',buzo:'Buzo',chef:'Chef',vaquero:'Vaquera'};
 const CKEYS=Object.keys(CHARS);
 let CMETA=null;const CMP=fetch('chars/meta.json').then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
