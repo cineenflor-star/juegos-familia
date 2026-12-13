@@ -390,9 +390,9 @@ function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.se
 const CH=store.get('rbs-ch')||{};
 const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo',buzo:'Buzo',chef:'Chef',vaquero:'Vaquera'};
 const CKEYS=Object.keys(CHARS);
-let CMETA=null;const CMP=fetch('chars/meta.json').then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
+const CV='20261213b';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
-const CIMG={};const charImg=k=>CIMG[k]||(CIMG[k]=loadImg('chars/'+k+'.webp'));
+const CIMG={};const charImg=k=>CIMG[k]||(CIMG[k]=loadImg('chars/'+k+'.webp?v='+CV));
 /* pone la cara del jugador (recorte canónico: ojos en (0.30,0.383) y (0.70,0.383)) sobre el personaje */
 function featherFace(img){const w=img.width,h=img.height,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='destination-in';
   x.translate(w/2,h*.45);x.scale(1,h/w*1.05);const g=x.createRadialGradient(0,0,w*.4,0,0,w*.5);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(-w,-h,2*w,2*h);return c}
@@ -422,7 +422,7 @@ function teeth(x,meta,W,H,ed,n,scale){const P=meta.oval.map(p=>[p[0]*W,p[1]*H]),
 const FRONT={tiburon:{tint:'rgba(60,140,255,.25)'},dino:{tint:'rgba(90,220,90,.12)'},buzo:{tint:'rgba(60,200,220,.12)'}};
 const OVAL=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
 const CMASK={},MASKC={},SKINC={};
-const maskImg=k=>CMASK[k]||(CMASK[k]=loadImg('chars/'+k+'_m.png'));
+const maskImg=k=>CMASK[k]||(CMASK[k]=loadImg('chars/'+k+'_m.png?v='+CV));
 // puntos ojo izq, ojo der y boca dentro del recorte de cara (formato nuevo 210x260 y formatos antiguos)
 function srcPts(w,h){if(w===210||w===260||w===256)return[[.32*w,.40*h],[.68*w,.40*h],[.5*w,.71*h]];
   if(w===200){const x0=.14*w,y0=.10*h,rw=.72*w,rh=.84*h;return[[x0+.3*rw,y0+.42*rh],[x0+.7*rw,y0+.42*rh],[x0+.5*rw,y0+.78*rh]]}
