@@ -36,7 +36,7 @@ async function pump(){
     const it=NET.q[0];if(it.st&&NET.q.some((x,k)=>k>0&&x.st)){NET.q.shift();continue}
     let parts;try{const w=await encS(it.j);if(w.length<3800)parts=[w];else{const c=Math.random().toString(36).slice(2,10),n=Math.ceil(w.length/3500);parts=[];for(let k=0;k<n;k++)parts.push(JSON.stringify({t:'chk',c,k,n,d:w.slice(k*3500,(k+1)*3500)}))}}catch(e){NET.q.shift();continue}
     for(let k=0;k<parts.length;k++){let ok=false,tries=0;
-      while(!ok&&tries<40){try{const r=await fetch(RELAY+'/'+NET.topic,{method:'POST',body:parts[k]});if(r.ok){ok=true;NET.sent++}else{await sleep(r.status===429?6000:2500)}}catch(e){await sleep(2500)}tries++}}
+      while(!ok&&tries<40){try{const r=await fetch(RELAY+'/'+NET.topic,{method:'POST',body:parts[k]});if(r.ok){ok=true;NET.sent++}else{await wait(r.status===429?6000:2500)}}catch(e){await wait(2500)}tries++}}
     NET.q.shift();
   }
   NET.busy=false;

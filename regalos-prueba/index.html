@@ -210,8 +210,8 @@ body.guest .vote{display:grid;gap:10px}body.guest .vote button{font-size:20px;pa
 <main id="app" class="setup"></main>
 <canvas id="fx"></canvas>
 <div id="blk"></div><div id="menu"></div>
-<script src="comun/util.js?v=20261213f"></script><script>
-</script><script src="comun/red.js?v=20261213f"></script><script>
+<script src="comun/util.js?v=20261213g"></script><script>
+</script><script src="comun/red.js?v=20261213g"></script><script>
 const guestCount=()=>Object.keys(NET.guests).filter(k=>NET.guests[k].name).length;
 function ringState(){return{n:S.names,h:S.hold,p:S.pile,dir:S.dir,mk:MK,pw:S.power||{}}}
 const hasPhone=i=>i!=null&&!!guestByName()[S.names[i]];
@@ -229,7 +229,7 @@ function hostOrPhone(btns,a,who,valid){return new Promise(res=>{let fin=false,id
   (btns||[]).forEach((b,k)=>on(b,()=>finish(k)))})}
 let MK={sel:null,hot:[],tgt:[]};
 
-</script><script src="comun/audio.js?v=20261213f"></script><script>
+</script><script src="comun/audio.js?v=20261213g"></script><script>
 /* ---------- contenido del juego ---------- */
 const RETOS=['Imita a alguien de esta mesa hasta que lo adivinen.','Canta 10 segundos de un villancico con voz de ópera.','Cuenta en 30 segundos tu recuerdo navideño más vergonzoso.','Haz un brindis de 20 segundos por la persona de tu izquierda.','Di tres cosas buenas de quien tienes enfrente.','Habla con acento extranjero hasta tu próximo turno.','Haz el baile más ridículo que sepas durante 10 segundos.','Imita a tu animal favorito hasta que lo adivinen.','Di el nombre de todos los de la mesa sin equivocarte, de un tirón.','Haz una reverencia real y saluda como un rey o una reina.','Cuenta un chiste. Si nadie se ríe, cuenta otro.','Recita la lista de la compra como si fuera un poema épico.','Aguanta 20 segundos con cara de póker mientras los demás intentan hacerte reír.','Tararea una canción y que la mesa la adivine en 30 segundos.','Haz de presentador del tiempo y da el pronóstico de esta cena.','Habla como un robot hasta tu próximo turno.','Haz la mímica de una película hasta que la adivinen.','Di un trabalenguas tres veces seguidas sin fallar: «tres tristes tigres tragaban trigo en un trigal».','Cuenta qué regalo te gustaría que hubiera en el montón, sin decir la palabra «regalo».','Pon voz de abuelito y cuenta cómo eran las Navidades «de antes».'];
 const VOTOS=['se quede dormido en el sofá después de cenar','se coma el último turrón sin preguntar','llegue tarde a su propia boda','gane un concurso de la tele','abra los regalos antes de tiempo','se pierda con el GPS puesto','llore viendo una película de dibujos','haga trampas en este juego','se haga famoso en internet','olvide dónde ha aparcado','tenga el móvil sin batería ahora mismo','se ría en el momento menos oportuno','regale algo que le regalaron a él o a ella','sobreviva a un apocalipsis zombi','acabe la cena con la camisa manchada','tenga más fotos de comida que de personas en el móvil','se haga un selfie con Papá Noel este año','monte un drama por una partida de cartas','se apunte al gimnasio en enero y lo deje en febrero','sea el primero en dormirse esta noche','se aprenda una coreografía de TikTok','envíe un audio de más de 5 minutos','sobreviva una semana sin móvil','gane un reality show','se pierda en un centro comercial','se coma el roscón entero sin compartir','llore con un anuncio de la lotería','sea pillado cantando en la ducha','se haga viral sin querer','se olvide de su propio cumpleaños','haya regalado lo más raro esta noche','le compre un regalo a su mascota','se haga vegano solo durante un día','acabe siendo alcalde del pueblo','cuente el mismo chiste dos veces en la misma cena','se quede con el mejor regalo al final','esconda los polvorones de la abuela','haga un directo en redes durante la cena','se presente a Eurovisión','se case en Las Vegas'];
@@ -260,7 +260,7 @@ function stat(kind,i){S.stat=S.stat||{};const a=S.stat[kind]=S.stat[kind]||[];a[
 function robo(a,b){if(S.hold[b]){stat('roba',a);stat('robado',b)}}
 
 
-</script><script src="comun/personajes.js?v=20261213f"></script><script>
+</script><script src="comun/personajes.js?v=20261213g"></script><script>
 /* ---------- vista ---------- */
 const app=$('#app');
 function layoutGame(){
@@ -297,7 +297,7 @@ async function spinTo(target){
 function progHTML(){
   if(S.pile>0)return '<div class="note">'+(S.pile===1?'Queda <b>1</b> regalo':'Quedan <b>'+S.pile+'</b> regalos')+' en el montón</div>';
   if(S.emptyAt==null)return '';
-  const done=S.turnsDone-S.emptyAt,tot=S.rounds*n(),pct=Math.min(100,Math.round(done/tot*100));
+  const done=S.turnsDone-S.emptyAt,tot=Math.max(1,S.rounds*n()),pct=Math.min(100,Math.round(done/tot*100));
   return '<div class="prog"><i style="width:'+pct+'%"></i></div><div class="note">Montón vacío · ronda '+Math.min(S.rounds,Math.floor(done/n())+1)+' de '+S.rounds+' antes de la gran final</div>';
 }
 function pickNames(title,sub,cands,count,skipLbl,who){
@@ -331,8 +331,8 @@ async function nextTurn(){
   if(S.pile===0&&S.emptyAt==null){S.emptyAt=S.turnsDone;save();return emptyIntro()}
   if(S.pile===0&&S.turnsDone-S.emptyAt>=S.rounds*n())return finalIntro();
   const since=S.turnsDone-S.lastTwist;
-  if(S.minis&&holders().length>=2&&since>=2&&S.turnsDone-(S.lastMini||0)>=4&&Math.random()<.22){snap();S.lastTwist=S.turnsDone;return secretGame()}
-  if(S.twists&&holders().length>=2&&since>=3&&(Math.random()<.25||since>=n()+2)){const k=pickTwist();if(k){snap();return twist(k)}}
+  if(S.minis&&holders().length>=2&&since>=2&&S.turnsDone-(S.lastMini||0)>=(FAST()?7:4)&&Math.random()<(FAST()?.14:.22)){snap();S.lastTwist=S.turnsDone;return secretGame()}
+  if(S.twists&&holders().length>=2&&since>=(FAST()?5:3)&&(Math.random()<(FAST()?.15:.25)||since>=n()+(FAST()?4:2))){const k=pickTwist();if(k){snap();return twist(k)}}
   snap();
   if(!S.queue.length)S.queue=shuffle(all());
   let i=S.queue.shift();
@@ -340,13 +340,13 @@ async function nextTurn(){
   S.cur=i;S.lastP=i;save();
   panel('<div class="kicker">Nuevo turno</div><h2 class="big">La ruleta decide…</h2>'+progHTML());
   await spinTo(i);
-  S.shown=S.shown||[];if(!S.shown[i]||Math.random()<.2){S.shown[i]=1;save();await charShow([i],{cap:'¡Te toca!'})}
+  S.shown=S.shown||[];if(!S.shown[i]||(!FAST()&&Math.random()<.2)){S.shown[i]=1;save();await charShow([i],{cap:'¡Te toca!'})}
   panel('<div class="kicker">Turno de</div><div data-av="'+esc(S.names[i])+'"></div><h2 class="huge">'+esc(S.names[i])+'</h2><p class="lead">'+(S.hold[i]===2?'Tiene un regalo ya abierto.':S.hold[i]===1?'Tiene un regalo sin abrir.':'Aún no tiene regalo.')+'</p>'+progHTML()+(hasPhone(i)?'<p class="lead">📱 Tira el dado desde tu móvil… o aquí</p>':'')+'<button class="primary" id="go">Tirar el dado</button>');
   hostOrPhone(['go'],{k:'btn',title:'¡Te toca!',opts:['🎲 Tirar el dado']},i).then(()=>roll(i,false));
 }
 function emptyIntro(){
   mark(null);sfx.gong();shake();
-  panel('<div class="kicker">Se acabó el montón</div><h2 class="huge">Ahora, el caos</h2><p class="lead">Todo el mundo tiene ya un regalo. Quedan '+S.rounds+' ronda'+(S.rounds>1?'s':'')+' de robos y cambios antes de la gran final.</p><button class="primary" id="go">¡Adelante!</button>');
+  panel('<div class="kicker">Se acabó el montón</div><h2 class="huge">Ahora, el caos</h2><p class="lead">Todo el mundo tiene ya un regalo. '+(S.rounds?'Quedan '+S.rounds+' ronda'+(S.rounds>1?'s':'')+' de robos y cambios antes de la gran final.':'¡Directos a la gran final!')+'</p><button class="primary" id="go">¡Adelante!</button>');
   on('go',nextTurn);
 }
 function endTurn(){S.cur=null;S.turnsDone++;save();nextTurn()}
@@ -697,7 +697,7 @@ function theEnd(){
   const aw=[['roba','🦹','Ladrón oficial','robo','robos'],['robado','😭','Víctima favorita','vez robado','veces robado'],['gana','🏆','Rey de los minijuegos','victoria','victorias']].map(([k,ic,t,u1,u2])=>top(k).map(w=>{(ex[w]=ex[w]||[]).push(ic);const n=st[k][w];return '<div class="award"><div data-av="'+esc(S.names[w])+'"></div><div class="aic">'+ic+'</div><b>'+t+'</b><span>'+esc(S.names[w])+' · '+n+' '+(n===1?u1:u2)+'</span></div>'}).join('')).join('');
   const tot=k=>(S.medals[k]||0)+(ex[k]||[]).length,rank=all().sort((a,b)=>tot(b)-tot(a));
   panel('<h2 class="huge">¡Feliz Navidad!</h2><p class="lead">Ningún regalo ha salido ileso.</p>'+(aw?'<div class="awards">'+aw+'</div>':'')+(rank.length?'<div class="card"><h3>Medallero</h3>'+rank.map(k=>'<div class="mrow"><span>'+esc(S.names[k])+' '+'✪'.repeat(S.medals[k]||0)+(ex[k]||[]).join('')+'</span><b>'+(tot(k)?tot(k)+' medalla'+(tot(k)>1?'s':''):'sin medalla')+'</b></div>').join('')+'</div>':'')+'<div class="row"><button class="primary" id="again">Jugar otra vez</button><button id="cfg">Cambiar jugadores</button></div>');
-  on('again',()=>startGame(S.names,S.rounds,S.twists,S.minis));on('cfg',setup);
+  on('again',()=>startGame(S.names,S.rounds,S.twists,S.minis,S.speed));on('cfg',setup);
 }
 
 /* ---------- configuración ---------- */
@@ -712,17 +712,17 @@ function setup(){
   (saved&&saved.phase&&saved.phase!=='end'?'<p><button class="gold" id="resume">Continuar la partida a medias</button></p>':'')+
   '<div class="pile" style="max-width:340px">'+giftSVG()+'</div></div>'+
   '<div class="box"><h3>Jugadores, en orden de la mesa</h3><p class="note">Escribidlos siguiendo la mesa hacia la derecha: el siguiente de la lista es quien está a tu derecha.</p><div class="names" id="names"></div><button id="add" type="button">Añadir jugador</button>'+
-  '<div class="opts"><label>Rondas extra cuando se vacíe el montón <select id="rounds">'+[1,2,3].map(r=>'<option'+(r===(last.rounds||1)?' selected':'')+'>'+r+'</option>').join('')+'</select><span class="note">Con 10 personas y 1 ronda extra, unos 30 o 40 minutos</span></label>'+
+  '<div class="opts"><label>Duración <select id="speed">'+DUR.map(d=>'<option value="'+d.k+'"'+(d.k===(last.speed||'n')?' selected':'')+'>'+d.t+'</option>').join('')+'</select><span class="note" id="durn"></span></label>'+
   '<label><input type="checkbox" id="tw"'+(last.twists===false?'':' checked')+'> Giros inesperados</label>'+
   '<label><input type="checkbox" id="mi"'+(last.minis===false?'':' checked')+'> Minijuegos (duelos, retos, votaciones)</label></div>'+
   '<p class="err" id="err"></p><button class="primary" id="start">Empezar la partida</button></div></div>';
-  drawNames();
+  drawNames();{const u=()=>{const d=DUR.find(d=>d.k===$('#speed').value);$('#durn').textContent=d.n};$('#speed').onchange=u;u()}
   on('add',()=>{readNames();draft.push('');drawNames();const ins=document.querySelectorAll('.nm input');ins[ins.length-1].focus()});
   on('start',()=>{readNames();const ns=draft.map(s=>s.trim()).filter(Boolean);
     if(ns.length<3){$('#err').textContent='Hacen falta al menos 3 jugadores.';return}
     if(new Set(ns.map(s=>s.toLowerCase())).size!==ns.length){$('#err').textContent='Hay nombres repetidos: añadid una inicial para distinguirlos.';return}
-    const cfg={names:ns,rounds:+$('#rounds').value,twists:$('#tw').checked,minis:$('#mi').checked};store.set('rbs-cfg',cfg);
-    startGame(cfg.names,cfg.rounds,cfg.twists,cfg.minis)});
+    const sp=$('#speed').value,cfg={names:ns,speed:sp,rounds:DUR.find(d=>d.k===sp).r,twists:$('#tw').checked,minis:$('#mi').checked};store.set('rbs-cfg',cfg);
+    startGame(cfg.names,cfg.rounds,cfg.twists,cfg.minis,cfg.speed)});
   on('resume',()=>{S=saved;app.dataset.mode='';resume()});
 }
 function readNames(){document.querySelectorAll('.nm input').forEach((x,i)=>draft[i]=x.value)}
@@ -760,9 +760,11 @@ function lobby(){
   on('pics',()=>{panel('<h2 class="big">¿Quién se hace el personaje?</h2><div class="row">'+S.names.map((x,k)=>'<button class="'+(AV[x]?'':'gold')+'" id="pn'+k+'">'+avImg(x)+esc(x)+'</button>').join('')+'</div><button id="pb">Volver</button>',null,true);
     on('pb',lobby);S.names.forEach((x,k)=>on('pn'+k,()=>avatarEditor(x,(d,c)=>{if(d)setAvatar(x,d,c);app.dataset.mode='';app.className='';lobby()})))});
 }
-function startGame(names,rounds,twists,minis){
+const DUR=[{k:'r',t:'Rápida',r:0,n:'Al vaciarse el montón, directos a la gran final. Menos minijuegos y animaciones. Con 10 personas, unos 15-20 minutos.'},{k:'n',t:'Normal',r:1,n:'Una ronda de robos al vaciarse el montón. Con 10 personas, unos 30-40 minutos.'},{k:'l',t:'Larga',r:2,n:'Dos rondas de robos al vaciarse el montón. Con 10 personas, unos 50-60 minutos.'}];
+const FAST=()=>S&&S.speed==='r';
+function startGame(names,rounds,twists,minis,speed){
   audioInit();hostRoom();
-  S={names:names,rounds:rounds,twists:twists,minis:minis,phase:'play',hold:names.map(()=>0),pile:names.length,queue:shuffle(names.map((x,i)=>i)),turnsDone:0,emptyAt:null,lastTwist:0,dir:1,spinPos:0,openQ:[],medals:{},hist:[],power:{}};names.forEach((x,i)=>addPower(i));
+  S={names:names,rounds:rounds,speed:speed||(rounds?'n':'r'),twists:twists,minis:minis,phase:'play',hold:names.map(()=>0),pile:names.length,queue:shuffle(names.map((x,i)=>i)),turnsDone:0,emptyAt:null,lastTwist:0,dir:1,spinPos:0,openQ:[],medals:{},hist:[],power:{}};names.forEach((x,i)=>addPower(i));
   app.dataset.mode='';save();NET.cap='La partida va a empezar';pushState();lobby();
 }
 function resume(){
@@ -783,17 +785,22 @@ $('#bInv').onclick=()=>{
 };
 $('#bMusic').onclick=()=>{audioInit();setMusic(!A.on)};
 $('#bFull').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+// corta lo que estuviera en marcha (ruleta, cuenta atrás, animación, pregunta al móvil)
+function cutFlow(){FLOW++;document.querySelectorAll('.stage').forEach(e=>e.remove());if(NET.ask){NET.ask=null;NET.onAct=null;pushState()}}
 $('#bMenu').onclick=()=>{
   if(app.dataset.mode!=='game')return;
   const m=$('#menu');m.classList.add('on');
-  m.innerHTML='<div><h2 class="big">Menú</h2><br><div class="row"><button class="primary" id="mBack">Volver al juego</button><button id="mUndo">Deshacer el último turno</button><button id="mSkip">Saltar este turno</button><button id="mEnd">Ir a la gran final</button><button id="mCfg">Salir a la configuración</button></div></div>';
+  m.innerHTML='<div><h2 class="big">Menú</h2><br><div class="row"><button class="primary" id="mBack">Volver al juego</button><button class="gold" id="mEnd">⏩ Ir a la gran final</button><button id="mUndo">Deshacer el último turno</button><button id="mSkip">Saltar este turno</button><button id="mCfg">Salir a la configuración</button></div></div>';
   const close=()=>{m.classList.remove('on');m.innerHTML='';const f=$('#panel .primary')||$('#panel button');if(f)f.focus()};
   const b=id=>document.getElementById(id);
   b('mBack').focus();
   b('mBack').onclick=close;
-  b('mUndo').onclick=()=>{close();if(undo()){app.dataset.mode='';layoutGame();if(S.phase==='final')return finalIntro();nextTurn()}};
-  b('mSkip').onclick=()=>{close();if(S.phase==='play')endTurn()};
-  b('mEnd').onclick=()=>{close();if(S.pile>0){S.hold=S.hold.map(h=>h||1);S.pile=0}finalIntro()};
+  b('mUndo').onclick=()=>{close();cutFlow();if(undo()){app.dataset.mode='';layoutGame();if(S.phase==='final')return finalIntro();nextTurn()}};
+  b('mSkip').onclick=()=>{close();if(S.phase==='play'){cutFlow();endTurn()}};
+  b('mEnd').onclick=()=>{if(S.phase!=='play'){close();return}
+    m.innerHTML='<div><h2 class="big">¿Vamos ya a la gran final?</h2><p class="lead">'+(S.pile>0?'Quien aún no tenga regalo coge uno del montón y ':'Se corta el turno actual y ')+'empieza la final.</p><br><div class="row"><button class="gold" id="mYes">Sí, a la gran final</button><button class="primary" id="mNo">Seguir jugando</button></div></div>';
+    b('mNo').onclick=close;b('mNo').focus();
+    b('mYes').onclick=()=>{close();cutFlow();if(S.pile>0){S.hold=S.hold.map(h=>h||1);S.pile=0}S.cur=null;layoutGame();drawRing();finalIntro()}};
   b('mCfg').onclick=()=>{close();draft=S.names.slice();setup()};
 };
 document.addEventListener('keydown',e=>{

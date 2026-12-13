@@ -10,7 +10,7 @@ function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.se
 const CH=store.get('rbs-ch')||{};
 const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo',buzo:'Buzo',chef:'Chef',vaquero:'Vaquera'};
 const CKEYS=Object.keys(CHARS);
-const CV='20261213f';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
+const CV='20261213g';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 const CIMG={};const charImg=k=>CIMG[k]||(CIMG[k]=loadImg('chars/'+k+'.webp?v='+CV));
 /* pone la cara del jugador (recorte canónico: ojos en (0.30,0.383) y (0.70,0.383)) sobre el personaje */
@@ -370,7 +370,7 @@ function avatarEditor(name,onDone){
     const cf=cropFace(src,face);let q=.88;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>32000&&q>.6){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
     await show(true);if(sfx.reveal)sfx.reveal();$('#shotrow').hidden=true;$('#againrow').hidden=false;$('#avok').hidden=false;
     $('#avmsg').textContent='¡Ya eres un personaje! Cambia de disfraz si quieres.'};
-  $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;if(sfx.tick)sfx.tick();await sleep(800)}$('#avcd').textContent='';
+  $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;if(sfx.tick)sfx.tick();await wait(800)}$('#avcd').textContent='';
     const fl=$('#avfl');fl.style.transition='none';fl.style.opacity=1;void fl.offsetWidth;fl.style.transition='opacity .6s';fl.style.opacity=0;
     const vw=vid.videoWidth,vh=vid.videoHeight,k=document.createElement('canvas');k.width=vw;k.height=vh;const kc=k.getContext('2d');kc.translate(vw,0);kc.scale(-1,1);kc.drawImage(vid,0,0,vw,vh);
     const sc=vw/(sq.width||vw),hint=lastF&&{ex:lastF.ex*sc,ey:lastF.ey*sc,d:lastF.d*sc,a:lastF.a,e1:lastF.e1.map(v=>v*sc),e2:lastF.e2.map(v=>v*sc),mo:lastF.mo.map(v=>v*sc),ov:lastF.ov.map(p=>p.map(v=>v*sc))};$('#avshot').disabled=false;got(k,hint)};

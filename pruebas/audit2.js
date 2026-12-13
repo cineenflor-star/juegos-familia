@@ -8,7 +8,7 @@ await H.goto('http://localhost:8099/?relay='+encodeURIComponent('http://localhos
 await H.evaluate(()=>{localStorage.clear()});await H.reload();await H.waitForTimeout(400);
 const N=['Germán','Maripaz','Eli','Tete','Nit','Ana'];
 for(let i=0;i<N.length;i++){let ins=await H.$$('.nm input');if(ins.length<=i){await H.click('#add');ins=await H.$$('.nm input')}await ins[i].fill(N[i])}
-await H.selectOption('#rounds','1');
+await H.selectOption('#speed','n');
 await H.click('#start');await H.waitForTimeout(800);
 const url=await H.$eval('#jurl',e=>e.textContent);console.log('url has key',/#k=/.test(url));
 const G=[];
