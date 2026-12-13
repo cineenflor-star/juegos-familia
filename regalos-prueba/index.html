@@ -390,7 +390,7 @@ function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.se
 const CH=store.get('rbs-ch')||{};
 const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo',buzo:'Buzo',chef:'Chef',vaquero:'Vaquera'};
 const CKEYS=Object.keys(CHARS);
-const CV='20261213b';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
+const CV='20261213c';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 const CIMG={};const charImg=k=>CIMG[k]||(CIMG[k]=loadImg('chars/'+k+'.webp?v='+CV));
 /* pone la cara del jugador (recorte canónico: ojos en (0.30,0.383) y (0.70,0.383)) sobre el personaje */
