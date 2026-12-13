@@ -325,7 +325,7 @@ const btn=id=>new Promise(r=>on(id,r));
 
 /* ---------- fotos de perfil con filtro ---------- */
 const AV=store.get('rbs-av')||{};
-const AVOK=s=>typeof s==='string'&&s.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
+const AVOK=s=>typeof s==='string'&&s.length<48000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(s);
 function avImg(name,cls){if(!AV[name])return'';const v=CH[name]&&charFor(name);return'<img class="'+(cls||'av')+'" alt="" src="'+(v?v.head:AV[name])+'">'}
 function fillAvatars(root){(root||document).querySelectorAll('[data-av]').forEach(e=>{const nm=e.getAttribute('data-av');if(!AV[nm])return;const v=CH[nm]&&charFor(nm);const src=v?v.full:AV[nm],cur=e.querySelector('img');if(cur&&cur.getAttribute('src')===src)return;e.innerHTML=v?'<img class="bigchimg" alt="" src="'+src+'">':'<img class="bigav" alt="" src="'+src+'">'})}
 function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.set('rbs-av',AV);if(c&&CHARS[c]){CH[name]=c;store.set('rbs-ch',CH)}if(S&&S.names&&$('#ring'))drawRing();fillAvatars()}
@@ -437,9 +437,9 @@ async function buildChar(key,faceURL){await CMP;const m=CMETA&&CMETA[key];if(!m)
   const [ci,fi,mi]=await Promise.all([charImg(key),faceURL?loadImg(faceURL):null,m.hole?null:maskImg(key).catch(()=>null)]);const c=composeChar(m,ci,fi,null,key,mi);
   const fr=m.fr,fw=(fr[2]-fr[0])*m.w,fh=(fr[3]-fr[1])*m.h,hcx=(fr[0]+fr[2])/2*m.w,hcy=(fr[1]+fr[3])/2*m.h,r=Math.max(fw,fh)*.68,h=document.createElement('canvas');h.width=h.height=160;
   const hx=h.getContext('2d');cardBG(hx,160,160);hx.drawImage(c,hcx-r,hcy-r,2*r,2*r,0,0,160,160);
-  const cr=cardRect(m),cd=document.createElement('canvas');cd.width=400;cd.height=500;const cx_=cd.getContext('2d');cardBG(cx_,400,500);cx_.drawImage(c,cr[0],cr[1],cr[2],cr[3],0,0,400,500);
+  const cr=cardRect(m),cd=document.createElement('canvas');cd.width=600;cd.height=750;const cx_=cd.getContext('2d');cardBG(cx_,600,750);cx_.drawImage(c,cr[0],cr[1],cr[2],cr[3],0,0,600,750);
   let b=c.toDataURL('image/webp',.85);if(!b.startsWith('data:image/webp'))b=c.toDataURL('image/png');
-  return{full:cd.toDataURL('image/jpeg',.86),body:b,head:h.toDataURL('image/jpeg',.85)}}
+  return{full:cd.toDataURL('image/jpeg',.9),body:b,head:h.toDataURL('image/jpeg',.85)}}
 
 /* ---------- personaje entero en escena ---------- */
 async function charBody(name){const k=CH[name],f=AV[name];if(!k||!f||!CHARS[k])return null;const v=charFor(name);if(v&&v.body)return v.body;try{const r=await buildChar(k,f);return r&&r.body}catch(e){return null}}
@@ -577,7 +577,7 @@ function avatarEditor(name,onDone){
   let faceURL=null,ch=CH[name]||rnd(CKEYS),stream=null,live=false,lastF=null,fn=0,lastT=0;
   app.className='setup';app.dataset.mode='pick';
   app.innerHTML='<div style="text-align:center"><div class="kicker">'+esc(name)+'</div><h1 style="font-size:clamp(30px,7vw,56px)">Crea tu personaje</h1><p class="note" id="avmsg">Ponte de cara a una luz y mira a la cámara: tu cara aparece dentro del personaje. Pulsa ¡Foto! cuando te guste.</p>'+
-    '<div class="chview livev" id="chwrap"><canvas id="livec" width="400" height="500"></canvas><video id="avv" playsinline muted autoplay></video><div class="cd" id="avcd"></div><div class="fl" id="avfl"></div></div>'+
+    '<div class="chview livev" id="chwrap"><canvas id="livec" width="600" height="750"></canvas><video id="avv" playsinline muted autoplay></video><div class="cd" id="avcd"></div><div class="fl" id="avfl"></div></div>'+
     '<div class="row" style="margin:.6em 0" id="shotrow"><button class="primary" id="avshot">📸 ¡Foto!</button><label class="btnlike">Subir foto<input id="avf" type="file" accept="image/*" hidden></label></div>'+
     '<div class="row" style="margin:.4em 0" id="againrow" hidden><button id="avagain">Repetir foto</button></div>'+
     '<div class="row" style="margin:.4em 0"><button id="avprev">◀</button><button class="gold" id="avrnd">🎲 Otro disfraz</button><button id="avnext">▶</button></div><div id="chl" class="chlist">'+CKEYS.map(k=>'<button data-c="'+k+'">'+CHARS[k]+'</button>').join('')+'</div>'+
@@ -587,10 +587,11 @@ function avatarEditor(name,onDone){
   const stop=()=>{live=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}};
   // pinta el personaje con una cara (recorte 192x240) en el lienzo visible
   const paint=async(face)=>{await CMP;const m=CMETA&&CMETA[ch];if(!m)return;const ci=await charImg(ch);if(!ci.complete&&ci.decode)await ci.decode().catch(()=>{});
-    const mi=m.hole?null:await maskImg(ch).catch(()=>null);composeChar(m,ci,face,big,ch,mi);const r=cardRect(m);lx.clearRect(0,0,400,500);cardBG(lx,400,500);lx.drawImage(big,r[0],r[1],r[2],r[3],0,0,400,500)};
-  const frame=()=>{const vw=vid.videoWidth,vh=vid.videoHeight,sc=640/Math.max(vw,vh),w=Math.round(vw*sc),h=Math.round(vh*sc);if(sq.width!==w)sq.width=w;if(sq.height!==h)sq.height=h;const x=sq.getContext('2d');x.save();x.translate(w,0);x.scale(-1,1);x.drawImage(vid,0,0,w,h);x.restore();return sq};
+    const mi=m.hole?null:await maskImg(ch).catch(()=>null);composeChar(m,ci,face,big,ch,mi);const r=cardRect(m);lx.clearRect(0,0,600,750);cardBG(lx,600,750);lx.drawImage(big,r[0],r[1],r[2],r[3],0,0,600,750)};
+  const frame=()=>{const vw=vid.videoWidth,vh=vid.videoHeight,sc=Math.min(1,1280/Math.max(vw,vh)),w=Math.round(vw*sc),h=Math.round(vh*sc);if(sq.width!==w)sq.width=w;if(sq.height!==h)sq.height=h;const x=sq.getContext('2d');x.save();x.translate(w,0);x.scale(-1,1);x.drawImage(vid,0,0,w,h);x.restore();return sq};
+  const sm=document.createElement('canvas'),small=c=>{const k=480/Math.max(c.width,c.height);if(k>=1)return c;sm.width=Math.round(c.width*k);sm.height=Math.round(c.height*k);sm.getContext('2d').drawImage(c,0,0,sm.width,sm.height);return sm};
   const loop=async t=>{if(!live)return;requestAnimationFrame(loop);if(t-lastT<60||!stream||vid.readyState<2||loop.busy)return;lastT=t;loop.busy=1;
-    try{const s=frame();if(FL&&fn++%2===0){const r=FL.detect(s),L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(L){const f=faceOf(L,s.width,s.height);
+    try{const s=frame();if(FL&&fn++%2===0){const r=FL.detect(small(s)),L=r&&r.faceLandmarks&&r.faceLandmarks[0];if(L){const f=faceOf(L,s.width,s.height);
         lastF=lastF?(()=>{const g=(p,q)=>[p[0]*.4+q[0]*.6,p[1]*.4+q[1]*.6];return{ex:lastF.ex*.4+f.ex*.6,ey:lastF.ey*.4+f.ey*.6,d:lastF.d*.4+f.d*.6,a:lastF.a*.4+f.a*.6,e1:g(lastF.e1,f.e1),e2:g(lastF.e2,f.e2),mo:g(lastF.mo,f.mo),ov:f.ov.map((p,i)=>g(lastF.ov[i],p))}})():f}}
       const f=lastF||{ex:s.width/2,ey:s.height*.43,d:s.width*.15,a:0};await paint(cropFace(s,f))}catch(e){console.warn(e)}loop.busy=0};
   const startCam=async()=>{try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:1280}},audio:false});vid.srcObject=stream;await vid.play();live=true;requestAnimationFrame(loop)}
@@ -599,7 +600,7 @@ function avatarEditor(name,onDone){
   const got=async(src,hint)=>{stop();$('#avmsg').textContent='Transformando…';
     const W=src.width||src.videoWidth,H=src.height||src.videoHeight;let face=await findFace(src);if(!face&&hint)face=hint;
     if(!face){const m=Math.min(W,H);face={ex:W/2,ey:H*.43,d:m*.15,a:0}}
-    const cf=cropFace(src,face);let q=.8;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>17000&&q>.3){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
+    const cf=cropFace(src,face);let q=.88;faceURL=cf.toDataURL('image/jpeg',q);while(faceURL.length>32000&&q>.6){q-=.1;faceURL=cf.toDataURL('image/jpeg',q)}
     await show(true);if(sfx.reveal)sfx.reveal();$('#shotrow').hidden=true;$('#againrow').hidden=false;$('#avok').hidden=false;
     $('#avmsg').textContent='¡Ya eres un personaje! Cambia de disfraz si quieres.'};
   $('#avshot').onclick=async()=>{if(!stream)return;$('#avshot').disabled=true;for(const k of ['3','2','1']){$('#avcd').textContent=k;if(sfx.tick)sfx.tick();await sleep(800)}$('#avcd').textContent='';
