@@ -390,7 +390,7 @@ function setAvatar(name,img,c){if(!AVOK(img)||!name)return;AV[name]=img;store.se
 const CH=store.get('rbs-ch')||{};
 const CHARS={astro:'Astronauta',dino:'Dinosaurio',elfo:'Elfa',noel:'Papá Noel',pirata:'Pirata',reina:'Reina',reno:'Reno',tiburon:'Tiburón',vikingo:'Vikingo',buzo:'Buzo',chef:'Chef',vaquero:'Vaquera'};
 const CKEYS=Object.keys(CHARS);
-const CV='20261213d';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
+const CV='20261213e';let CMETA=null;const CMP=fetch('chars/meta.json?v='+CV,{cache:'no-cache'}).then(r=>r.json()).then(m=>CMETA=m).catch(()=>null);
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 const CIMG={};const charImg=k=>CIMG[k]||(CIMG[k]=loadImg('chars/'+k+'.webp?v='+CV));
 /* pone la cara del jugador (recorte canónico: ojos en (0.30,0.383) y (0.70,0.383)) sobre el personaje */
@@ -452,23 +452,46 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
   let rx,ry,rw,rh,RC=null;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
   const FT=meta.feat&&fw0===FCW&&CDm?{}:null;
-  if(FT){// modo rasgos: solo tus ojos y tu boca (un poco agrandados) sobre el muñeco; nariz, cejas y resto del muñeco
+  if(FT){// modo rasgos: tus ojos y tu boca fundidos con la piel, la luz y la nariz del muñeco
     const th=Math.atan2(Dp[1][1]-Dp[0][1],Dp[1][0]-Dp[0][0]),sp=ed/Math.hypot(S[1][0]-S[0][0],S[1][1]-S[0][1]),F=meta.feat;
-    if(!CDm.skin){const c=[0,0,0];let n=0;for(let i=0;i<W*H;i+=3)if(CDm.m[i]>220){for(let j=0;j<3;j++)c[j]+=CDm.px[i*4+j];n++}CDm.skin=c.map(v=>v/(n||1))}
-    {const t=document.createElement('canvas');t.width=fw0;t.height=fh0;const tx=t.getContext('2d');tx.drawImage(faceImg,0,0);const c=[0,0,0];let n=0;
-      for(const[u,v]of[[.3,.56],[.7,.56],[.5,.22]]){const dd=tx.getImageData(u*fw0-8,v*fh0-8,16,16).data;for(let i=0;i<dd.length;i+=4)if(dd[i+3]>200){for(let j=0;j<3;j++)c[j]+=dd[i+j];n++}}
-      FT.g=[0,1,2].map(j=>Math.min(2.2,Math.max(.5,CDm.skin[j]/((c[j]/(n||1))||1))))}
-    // tapar los ojos y la boca del muñeco con su color de piel, para que no asomen por el borde
-    const sk='rgb('+CDm.skin.map(v=>v|0).join(',')+')';
-    for(const[i,ax,ay,oy]of[[0,F.ex*1.22,F.ey*1.25,0],[1,F.ex*1.22,F.ey*1.25,0],[2,F.mx*1.12,F.my*1.2,F.mo||0]]){x.save();x.translate(Dp[i][0],Dp[i][1]+oy*ed);x.scale(1,ay/ax);const r=ax*ed,g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,sk);g.addColorStop(.86,sk);g.addColorStop(1,sk.replace('rgb','rgba').replace(')',',0)'));x.fillStyle=g;x.fillRect(-r,-r,2*r,2*r);x.restore()}
-    const parts=[[0,F.ez,F.ex,F.ey,F.eo||0],[1,F.ez,F.ex,F.ey,F.eo||0],[2,F.mz,F.mx,F.my,F.mo||0]];let X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;
-    const pc=composeChar.pc||(composeChar.pc=document.createElement('canvas')),px=pc.getContext('2d');
-    for(const[i,z,ax,ay,oy]of parts){const cx=Dp[i][0],cy=Dp[i][1]+oy*ed,hw=ax*ed,hh=ay*ed,bw=Math.ceil(hw*2)+2,bh=Math.ceil(hh*2)+2,ox=cx-hw-1,oy2=cy-hh-1;
-      pc.width=bw;pc.height=bh;const k=sp*z,co=Math.cos(th)*k,si=Math.sin(th)*k;
-      px.setTransform(co,si,-si,co,cx-ox-(co*S[i][0]-si*S[i][1]),cy-oy2-(si*S[i][0]+co*S[i][1])-oy*ed);px.drawImage(faceImg,0,0);px.setTransform(1,0,0,1,0,0);
-      px.globalCompositeOperation='destination-in';px.save();px.translate(bw/2,bh/2);px.scale(1,hh/hw);const g=px.createRadialGradient(0,0,0,0,0,hw);g.addColorStop(0,'#000');g.addColorStop(.5,'#000');g.addColorStop(1,'rgba(0,0,0,0)');px.fillStyle=g;px.fillRect(-hw-2,-hw-2,hw*2+4,hw*2+4);px.restore();px.globalCompositeOperation='source-over';
-      fx.drawImage(pc,ox,oy2);X0=Math.min(X0,ox);Y0=Math.min(Y0,oy2);X1=Math.max(X1,ox+bw);Y1=Math.max(Y1,oy2+bh)}
-    rx=Math.max(0,X0|0);ry=Math.max(0,Y0|0);rw=Math.min(W,X1+1|0)-rx;rh=Math.min(H,Y1+1|0)-ry}
+    const parts=[[0,F.ez,F.ex,F.ey,0,F.cx||.36,F.cy||.15],[1,F.ez,F.ex,F.ey,0,F.cx||.36,F.cy||.15],[2,F.mz,F.mx,F.my,F.mo||0,F.qx||.48,F.qy||.17]];
+    const E=parts.map(([i,z,ax,ay,oy,cx,cy])=>({i,z,X:Dp[i][0],Y:Dp[i][1]+oy*ed,ax:ax*ed,ay:ay*ed,cx:cx*ed,cy:cy*ed,oy}));
+    let X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;E.forEach(e=>{X0=Math.min(X0,e.X-e.ax*2);X1=Math.max(X1,e.X+e.ax*2);Y0=Math.min(Y0,e.Y-e.ay*2.2);Y1=Math.max(Y1,e.Y+e.ay*2.2)});
+    const qx=Math.max(0,X0|0),qy=Math.max(0,Y0|0),qw=Math.min(W,X1+1|0)-qx,qh=Math.min(H,Y1+1|0)-qy,n=qw*qh;
+    const ell=(e,px,py,sx,sy)=>{const dx=(px-e.X)/sx,dy=(py-e.Y)/sy;return Math.sqrt(dx*dx+dy*dy)},smooth=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
+    // 1) borrar los ojos y la boca del muñeco: dentro se rellena con la luz de la piel de alrededor (ajuste suave)
+    const bi=x.getImageData(qx,qy,qw,qh),b=bi.data,cov=e=>[e.i<2?(F.kx||.45)*ed:(F.lx||.43)*ed,e.i<2?(F.ky||.385)*ed:(F.ly||.15)*ed];
+    const solve=(A,v)=>{const m=v.length;for(let c=0;c<m;c++){let piv=c;for(let r=c+1;r<m;r++)if(Math.abs(A[r][c])>Math.abs(A[piv][c]))piv=r;[A[c],A[piv]]=[A[piv],A[c]];[v[c],v[piv]]=[v[piv],v[c]];const d=A[c][c]||1e-9;
+      for(let r=0;r<m;r++){if(r===c)continue;const f=A[r][c]/d;for(let k=c;k<m;k++)A[r][k]-=f*A[c][k];v[r]-=f*v[c]}}return v.map((x,c)=>x/(A[c][c]||1e-9))};
+    for(const e of E){const[sx,sy]=cov(e),A=[...Array(6)].map(()=>new Float64Array(6)),V=[0,1,2].map(()=>new Float64Array(6));let cnt=0;
+      const bas=(px,py)=>{const u=(px-e.X)/sx,v=(py-e.Y)/sy;return[1,u,v,0,0,0]};
+      for(let py=Math.max(qy,e.Y-sy*1.9|0);py<Math.min(qy+qh,e.Y+sy*1.9);py++)for(let px=Math.max(qx,e.X-sx*1.9|0);px<Math.min(qx+qw,e.X+sx*1.9);px++){const d=ell(e,px,py,sx,sy);if(d<1.3||d>1.9||CDm.m[py*W+px]<235)continue;
+        const f=bas(px,py),q=((py-qy)*qw+px-qx)*4;for(let a=0;a<6;a++){for(let c=0;c<6;c++)A[a][c]+=f[a]*f[c];for(let j=0;j<3;j++)V[j][a]+=f[a]*b[q+j]}cnt++}
+      if(cnt<30)continue;for(let a=0;a<6;a++)A[a][a]+=1e-3*cnt;const C=V.map(v=>solve(A.map(r=>Array.from(r)),Array.from(v)));
+      for(let py=Math.max(qy,e.Y-sy*1.3|0);py<Math.min(qy+qh,e.Y+sy*1.3);py++)for(let px=Math.max(qx,e.X-sx*1.3|0);px<Math.min(qx+qw,e.X+sx*1.3);px++){const d=ell(e,px,py,sx,sy),f=1-smooth(.7,1.3,d);if(f<=0)continue;
+        const g=bas(px,py),q=((py-qy)*qw+px-qx)*4;for(let j=0;j<3;j++){let v=0;for(let a=0;a<6;a++)v+=C[j][a]*g[a];b[q+j]=b[q+j]*(1-f)+v*f}}}
+    // 2) tu foto colocada sobre cada rasgo (girada y agrandada, sin deformar)
+    const pc=composeChar.pc||(composeChar.pc=document.createElement('canvas'));pc.width=qw;pc.height=qh;const px2=pc.getContext('2d');
+    for(const e of E){const k=sp*e.z,co=Math.cos(th)*k,si=Math.sin(th)*k,s=S[e.i];px2.save();px2.beginPath();px2.ellipse(e.X-qx,e.Y-qy,e.ax*1.3,e.ay*1.3,th,0,7);px2.clip();
+      px2.setTransform(co,si,-si,co,e.X-qx-(co*s[0]-si*s[1]),e.Y-e.oy*ed-qy-(si*s[0]+co*s[1]));px2.drawImage(faceImg,0,0);px2.restore()}
+    const P=px2.getImageData(0,0,qw,qh).data;
+    // color de tu piel -> color de la piel del muñeco
+    const t=document.createElement('canvas');t.width=fw0;t.height=fh0;const tx=t.getContext('2d');tx.drawImage(faceImg,0,0);const sF=[0,0,0];let nF=0;
+    for(const[u,v]of[[.3,.56],[.7,.56],[.5,.22]]){const dd=tx.getImageData(u*fw0-8,v*fh0-8,16,16).data;for(let i=0;i<dd.length;i+=4)if(dd[i+3]>200){for(let j=0;j<3;j++)sF[j]+=dd[i+j];nF++}}
+    if(!CDm.skin){const c=[0,0,0];let k=0;for(let q=0;q<W*H;q+=3)if(CDm.m[q]>220){for(let j=0;j<3;j++)c[j]+=CDm.px[q*4+j];k++}CDm.skin=c.map(v=>v/(k||1))}
+    const GG=[0,1,2].map(j=>Math.min(2,Math.max(.5,CDm.skin[j]/Math.max(20,sF[j]/(nF||1))))),YS=.3*CDm.skin[0]+.59*CDm.skin[1]+.11*CDm.skin[2]||1;
+    const LF=(.3*sF[0]+.59*sF[1]+.11*sF[2])/(nF||1)||1;
+    // 3) separar la foto en luz (borrosa) y detalle; en la piel se queda la luz del muñeco + tu detalle; dentro del ojo y los labios, tu color
+    const Yp=new Float32Array(n),Ap=new Float32Array(n);for(let p=0;p<n;p++){const i=p*4;Ap[p]=P[i+3]/255;Yp[p]=(.3*P[i]+.59*P[i+1]+.11*P[i+2])*Ap[p]}
+    const rl=Math.max(2,Math.round(ed*.07)),YlN=boxBlur(Yp,qw,qh,rl),YlD=boxBlur(Ap,qw,qh,rl);
+    for(let p=0;p<n;p++){const i=p*4;if(Ap[p]<.02)continue;const px=qx+p%qw,py=qy+(p/qw|0);let mo=0,mc=0;
+      for(const e of E){const d=ell(e,px,py,e.ax,e.ay);mo=Math.max(mo,1-smooth(.55,1.15,d));mc=Math.max(mc,1-smooth(.75,1.12,ell(e,px,py,e.cx,e.cy)))}
+      mo*=Ap[p];mc*=Ap[p];if(mo<=0)continue;
+      const Yl=YlN[p]/(YlD[p]||1e-3)||LF,Yd=Yp[p]/(Ap[p]||1)-Yl,Yb=.3*b[i]+.59*b[i+1]+.11*b[i+2],sh=Yb/LF;
+      for(let j=0;j<3;j++){const base=b[i+j],skin=base+Yd*(base/(Yb||1))*1.1,own=Math.min(255,P[i+j]*GG[j]*Math.min(1.25,Math.max(.6,Yb/YS)));
+        let v=skin*(1-mc)+own*mc;b[i+j]=base*(1-mo)+v*mo}
+      const Y=.3*b[i]+.59*b[i+1]+.11*b[i+2];for(let j=0;j<3;j++)b[i+j]=Y+(b[i+j]-Y)*(1+.15*mc)}
+    x.putImageData(bi,qx,qy);rx=ry=rw=rh=0}
   else if(fw0===FCW&&CDm){// la cara ocupa toda la piel del personaje
     // sin deformar: solo girar y escalar tu cara entera (las proporciones de los muñecos no son humanas)
     const Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],B=charBound(key,CDm,W,H,Dc,ed),th=Math.atan2(Dp[1][1]-Dp[0][1],Dp[1][0]-Dp[0][0]),co=Math.cos(th),si=Math.sin(th);
@@ -483,13 +506,8 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   else{fx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);fx.drawImage(featherPts(faceImg,S),0,0);fx.setTransform(1,0,0,1,0,0);
   const cs=[[0,0],[fw0,0],[0,fh0],[fw0,fh0]].map(p=>[T[0]*p[0]+T[2]*p[1]+T[4],T[1]*p[0]+T[3]*p[1]+T[5]]);
   rx=Math.max(0,Math.min(...cs.map(p=>p[0]))|0);ry=Math.max(0,Math.min(...cs.map(p=>p[1]))|0);rw=Math.min(W,Math.max(...cs.map(p=>p[0]))+1|0)-rx;rh=Math.min(H,Math.max(...cs.map(p=>p[1]))+1|0)-ry}
-  if(FT&&rw>4&&rh>4&&CDm){// igualar el color de tu piel al del muñeco, mirando el borde de cada parche
-    const img=fx.getImageData(rx,ry,rw,rh),d=img.data,g=FT.g;
-    {
-      for(let p=0;p<rw*rh;p++){const i=p*4;if(!d[i+3])continue;for(let j=0;j<3;j++)d[i+j]=Math.min(255,d[i+j]*g[j]);const Y=.3*d[i]+.59*d[i+1]+.11*d[i+2];for(let j=0;j<3;j++)d[i+j]=Y+(d[i+j]-Y)*1.35}
-      fx.putImageData(img,rx,ry)}}
   // reiluminar: quitar la luz de la foto y poner la luz y el volumen del muñeco
-  else if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,n=rw*rh,CD=HO?null:CDm;
+  if(rw>4&&rh>4){const img=fx.getImageData(rx,ry,rw,rh),d=img.data,n=rw*rh,CD=HO?null:CDm;
     const Yf=new Float32Array(n),Af=new Float32Array(n),Yc=new Float32Array(n),Mc=new Float32Array(n);let sF=[0,0,0],wF=0,sC=[0,0,0],wC=0;
     for(let p=0;p<n;p++){const i=p*4,a=d[i+3]/255;Af[p]=a;Yf[p]=(.3*d[i]+.59*d[i+1]+.11*d[i+2])*a;if(a>.6){sF[0]+=d[i]*a;sF[1]+=d[i+1]*a;sF[2]+=d[i+2]*a;wF+=a}
       if(CD){const xx=rx+p%rw,yy=ry+(p/rw|0),q=(yy*W+xx)*4,m=CD.m[yy*W+xx]/255;Mc[p]=m;Yc[p]=(.3*CD.px[q]+.59*CD.px[q+1]+.11*CD.px[q+2])*m;if(m>.6&&a>.3){sC[0]+=CD.px[q]*m;sC[1]+=CD.px[q+1]*m;sC[2]+=CD.px[q+2]*m;wC+=m}}}
