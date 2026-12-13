@@ -452,10 +452,10 @@ function composeChar(meta,charImg,faceImg,out,key,mi){
   const f=composeChar.f||(composeChar.f=document.createElement('canvas'));f.width=W;f.height=H;const fx=f.getContext('2d');
   let rx,ry,rw,rh;const CDm=!HO&&mi&&mi.naturalWidth?charData(key,charImg,mi,W,H):null;
   if(fw0===FCW&&CDm){// la cara ocupa toda la piel del personaje
-    const Ai=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],Sc=apA(Ai,Dc),B=charBound(key,CDm,W,H,Dc,ed),Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN);
+    const Ai=aff(Dp,S),Dc=[(ex+Dp[2][0])/2,(ey+Dp[2][1])/2],Sc=apA(Ai,Dc),B=charBound(key,CDm,W,H,Dc,ed),Rd=polyPolar(B.map(p=>apA(Ai,p)),Sc,WN),Rs=polyPolar(ellPoly(FCC,CRX,CRY),Sc,WN),Re=fitRatio(Rs,Rd);
     let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;B.forEach(p=>{x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1])});
     rx=Math.max(0,(x0|0)-8);ry=Math.max(0,(y0|0)-8);rw=Math.min(W,(x1|0)+9)-rx;rh=Math.min(H,(y1|0)+9)-ry;
-    const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Rs,Rd,1.12);fx.putImageData(img,rx,ry)}
+    const img=fx.createImageData(rw,rh);warpInto(img.data,rw,rh,rx,ry,regionData(faceImg,0,0,fw0,fh0),fw0,fh0,0,0,Ai,Sc,Re,Rd,1.12,Rs);fx.putImageData(img,rx,ry)}
   else{fx.setTransform(T[0],T[1],T[2],T[3],T[4],T[5]);fx.drawImage(featherPts(faceImg,S),0,0);fx.setTransform(1,0,0,1,0,0);
   const cs=[[0,0],[fw0,0],[0,fh0],[fw0,fh0]].map(p=>[T[0]*p[0]+T[2]*p[1]+T[4],T[1]*p[0]+T[3]*p[1]+T[5]]);
   rx=Math.max(0,Math.min(...cs.map(p=>p[0]))|0);ry=Math.max(0,Math.min(...cs.map(p=>p[1]))|0);rw=Math.min(W,Math.max(...cs.map(p=>p[0]))+1|0)-rx;rh=Math.min(H,Math.max(...cs.map(p=>p[1]))+1|0)-ry}
@@ -486,12 +486,16 @@ const apA=(A,p)=>[A[0]*p[0]+A[2]*p[1]+A[4],A[1]*p[0]+A[3]*p[1]+A[5]];
 function polyPolar(poly,c,N){const R=new Float32Array(N),L=poly.length;for(let k=0;k<N;k++){const t=k/N*2*Math.PI,dx=Math.cos(t),dy=Math.sin(t);let b=0;
   for(let i=0;i<L;i++){const a=poly[i],e=poly[(i+1)%L],ex=e[0]-a[0],ey=e[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;const wx=a[0]-c[0],wy=a[1]-c[1],sv=(wx*ey-wy*ex)/den,u=(wx*dy-wy*dx)/den;if(u>=-1e-6&&u<=1+1e-6&&sv>b)b=sv}R[k]=b}
   for(let k=0;k<N;k++)if(!R[k]){let j=1;while(j<N&&!R[(k+j)%N]&&!R[(k-j+N)%N])j++;R[k]=R[(k+j)%N]||R[(k-j+N)%N]||1}return R}
+// cuánto se estira la cara en cada dirección: suave (sin saltos entre rayos) y con tope, para no deformarla
+function fitRatio(Rs,Rd){const N=Rs.length,L=new Float32Array(N);for(let k=0;k<N;k++)L[k]=Math.log(Rs[k]/Rd[k]);
+  const sg=9,W=[];for(let j=-27;j<=27;j++)W.push(Math.exp(-j*j/(2*sg*sg)));const O=new Float32Array(N);
+  for(let k=0;k<N;k++){let a=0,w=0;for(let j=-27;j<=27;j++){a+=L[(k+j+N)%N]*W[j+27];w+=W[j+27]}let v=Math.exp(a/w);v=Math.max(1/1.3,Math.min(1.25,v));O[k]=v*Rd[k]}return O}
 function rAt(R,t){const N=R.length;let f=t/(2*Math.PI)*N;f=((f%N)+N)%N;const i=f|0,u=f-i;return R[i]*(1-u)+R[(i+1)%N]*u}
 const ellPoly=(c,rx,ry,n=72)=>Array.from({length:n},(_,k)=>[c[0]+rx*Math.cos(k/n*2*Math.PI),c[1]+ry*Math.sin(k/n*2*Math.PI)]);
 // rellena out (región ox0,oy0 de tamaño ow×oh) muestreando sd (región sx0,sy0 de tamaño sw×sh); Ai lleva destino->origen
-function warpInto(od,ow,oh,ox0,oy0,sd,sw,sh,sx0,sy0,Ai,Sc,Rs,Rd,hi){
+function warpInto(od,ow,oh,ox0,oy0,sd,sw,sh,sx0,sy0,Ai,Sc,Rs,Rd,hi,Rm){Rm=Rm||Rs;
   for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){const X=ox0+x+.5,Y=oy0+y+.5,ax=Ai[0]*X+Ai[2]*Y+Ai[4]-Sc[0],ay=Ai[1]*X+Ai[3]*Y+Ai[5]-Sc[1],r=Math.hypot(ax,ay),t=Math.atan2(ay,ax),rd=rAt(Rd,t),rs=rAt(Rs,t),q=r/rd,o=(y*ow+x)*4;
-    if(q>hi){od[o+3]=0;continue}let rr;if(q>=.985)rr=.985*rs;else{let u=(q-.5)/.5;u=u<0?0:u*u*(3-2*u);rr=r*(1+(rs/rd-1)*u)}const k=r>1e-6?rr/r:1;
+    if(q>hi){od[o+3]=0;continue}let u=(q-.45)/.55;u=u<0?0:u>1?1:u*u*(3-2*u);let rr=r*(1+(rs/rd-1)*u);const lim=.985*rAt(Rm,t);if(rr>lim)rr=lim;const k=r>1e-6?rr/r:1;
     let px=Sc[0]+ax*k-sx0-.5,py=Sc[1]+ay*k-sy0-.5;px=px<0?0:px>sw-1.001?sw-1.001:px;py=py<0?0:py>sh-1.001?sh-1.001:py;const ix=px|0,iy=py|0,fx=px-ix,fy=py-iy,i0=(iy*sw+ix)*4,i1=i0+sw*4;
     for(let j=0;j<3;j++)od[o+j]=(sd[i0+j]*(1-fx)+sd[i0+4+j]*fx)*(1-fy)+(sd[i1+j]*(1-fx)+sd[i1+4+j]*fx)*fy;od[o+3]=255}}
 function regionData(src,x0,y0,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(src,-x0,-y0);return x.getImageData(0,0,w,h).data}
