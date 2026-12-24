@@ -6,3 +6,4 @@
 - `gshot.js`, `run21.js`: capturas del móvil y de los personajes (necesitan una foto de prueba en /tmp/w/).
 
 Usan playwright-core con Chrome.
+- `broker.js` + `conexion.js mq|nt|mix`: brokers MQTT locales y prueba de unión, corte, voto y foto con la vía principal, solo con la reserva y mezclando (necesita aedes, ws y playwright).
