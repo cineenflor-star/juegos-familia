@@ -211,7 +211,7 @@ body.guest .vote{display:grid;gap:10px}body.guest .vote button{font-size:20px;pa
 <canvas id="fx"></canvas>
 <div id="blk"></div><div id="menu"></div>
 <script src="comun/util.js?v=20261213g"></script><script>
-</script><script src="comun/red.js?v=20261213g"></script><script>
+</script><script src="comun/red.js?v=20261225a"></script><script>
 const guestCount=()=>Object.keys(NET.guests).filter(k=>NET.guests[k].name).length;
 function ringState(){return{n:S.names,h:S.hold,p:S.pile,dir:S.dir,mk:MK,pw:S.power||{}}}
 const hasPhone=i=>i!=null&&!!guestByName()[S.names[i]];
@@ -715,7 +715,7 @@ function setup(){
   '<div class="opts"><label>Duración <select id="speed">'+DUR.map(d=>'<option value="'+d.k+'"'+(d.k===(last.speed||'n')?' selected':'')+'>'+d.t+'</option>').join('')+'</select><span class="note" id="durn"></span></label>'+
   '<label><input type="checkbox" id="tw"'+(last.twists===false?'':' checked')+'> Giros inesperados</label>'+
   '<label><input type="checkbox" id="mi"'+(last.minis===false?'':' checked')+'> Minijuegos (duelos, retos, votaciones)</label></div>'+
-  '<p class="err" id="err"></p><button class="primary" id="start">Empezar la partida</button></div></div>';
+  (Math.min(screen.width,screen.height)<600?'<p class="note"><b>Ojo:</b> estás en un móvil. La partida se abre en el iPad y los móviles entran con su QR. Si la abres aquí, esta será la pantalla principal y no podrás salir de ella.</p>':'')+'<p class="err" id="err"></p><button class="primary" id="start">Empezar la partida</button></div></div>';
   drawNames();{const u=()=>{const d=DUR.find(d=>d.k===$('#speed').value);$('#durn').textContent=d.n};$('#speed').onchange=u;u()}
   on('add',()=>{readNames();draft.push('');drawNames();const ins=document.querySelectorAll('.nm input');ins[ins.length-1].focus()});
   on('start',()=>{readNames();const ns=draft.map(s=>s.trim()).filter(Boolean);
@@ -748,7 +748,7 @@ function hostRoom(){
   }));
   $('#bInv').hidden=false;
 }
-function joinURL(){let u=location.origin+location.pathname+'?sala='+NET.topic;if(QS.get('relay'))u+='&relay='+encodeURIComponent(RELAY);return u+(NET.rawKey?'#k='+NET.rawKey:'')}
+function joinURL(){let u=location.origin+location.pathname+'?sala='+NET.topic;if(QS.get('relay'))u+='&relay='+encodeURIComponent(RELAY)+(QS.get('mq')?'&mq='+encodeURIComponent(QS.get('mq')):'');return u+(NET.rawKey?'#k='+NET.rawKey:'')}
 function updInv(){$('#bInv').textContent='Invitar ('+guestCount()+')';const g=$('#glist');if(g)g.innerHTML=guestHTML()}
 function guestHTML(){const l=Object.keys(NET.guests).map(k=>NET.guests[k].name).filter(Boolean);return l.length?l.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span class="note">Aún no se ha unido nadie</span>'}
 function qrHTML(){return '<div id="qr"></div><div class="guests" id="glist">'+guestHTML()+'</div><details class="note"><summary>Enlace para quien no pueda escanear</summary><div style="overflow-wrap:anywhere" id="jurl">'+esc(joinURL())+'</div></details>'}
@@ -840,7 +840,7 @@ function guestMode(){
   const view=h=>{app.className='setup';app.dataset.mode='g';app.innerHTML=h};
   view('<div class="gwait"><h1>Regalos bajo sospecha</h1><p class="lead">Conectando con la partida…</p></div>');
   setTimeout(()=>faceLM(),2500);// el detector de caras se descarga mientras tanto
-  const hello=()=>send({t:'hi',id:myId,name:me,av:!!AV[me]});
+  const hello=both=>send({t:'hi',id:myId,name:me,av:!!AV[me]},0,both===true);
   const ding=()=>{if(navigator.vibrate)navigator.vibrate([120,60,120]);if(soundOn)sfx.ding()};
   const pick=()=>{mode='pick';const tk=(st&&st.tk)||[];
     view('<div class="gwait"><div class="kicker">Te unes a la partida</div><h1>¿Quién eres?</h1><div class="gpick">'+st.n.map((x,k)=>{const t=tk.indexOf(x)>=0&&x!==me;return '<button class="'+(t?'taken':'gold')+'" data-k="'+k+'">'+esc(x)+(t?'<small>ya conectado</small>':'')+'</button>'}).join('')+'</div><p class="note">Toca tu nombre.</p></div>');
@@ -897,9 +897,13 @@ function guestMode(){
       if(mode==='play'||mode==='wait')render()}
     if(m.t==='ava'&&m.to===myId)setAvatar(m.name,m.img,m.c);
     if(m.t==='mis'&&m.to===myId&&m.x!==mis){mis=m.x;store.set('rbs-mis-'+ROOM,mis);showMis=true;if(soundOn)sfx.gong();if(navigator.vibrate)navigator.vibrate([200,100,200]);if(mode==='play')render()}
-  },hello));
-  const iv=setInterval(()=>{if(st)clearInterval(iv);else hello()},4000);
-  setTimeout(()=>{if(!st)view('<div class="gwait"><h1>Regalos bajo sospecha</h1><p class="lead">Esperando a que la partida empiece en el iPad…</p></div>')},5000);
+  },()=>hello()));
+  // cada vez más espaciado para no saturar; el tercer intento prueba también la vía de reserva
+  let nh=0;const again=()=>setTimeout(()=>{if(st)return;nh++;if(document.visibilityState==='visible')hello(nh===3);again()},Math.min(20000,4000+nh*2500));again();
+  const waiting=()=>{if(st)return;const on=netUp()||(NET.es&&NET.es.readyState===1);
+    view('<div class="gwait"><h1>Regalos bajo sospecha</h1><p class="lead">'+(on?'La pantalla principal no contesta.':'Este móvil no consigue conectarse.')+'</p><p>'+(on?'Mirad que siga abierta y a la vista en el iPad, en la pantalla del QR. Si se ha abierto una partida nueva, escanea el QR otra vez.':'Comprueba que tienes internet. Se conectará solo en cuanto pueda.')+'</p><p class="note" style="margin-top:3em">¿Estás en el iPad que hace de tablero?</p><button class="gold" id="asHost">Usar esta como pantalla principal</button></div>');
+    $('#asHost').onclick=()=>{const u=new URLSearchParams(location.search);u.delete('sala');const q=u.toString();location.href=location.pathname+(q?'?'+q:'')};setTimeout(waiting,5000)};
+  setTimeout(waiting,7000);
 }
 if(QS.get('relay'))window.__t={sec:()=>secretGame(),voto:i=>voto(i),mis:()=>missionTwist(),S:()=>S,G:()=>SECRETS,pan:h=>panel(h),show:(i,o)=>charShow(i,o)};
 if(GUEST)guestMode();else setup();
