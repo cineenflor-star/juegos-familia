@@ -1558,7 +1558,7 @@
    "n": 2,
    "c": 0,
    "es": {
-    "q": "¿Cuántas islas canarias habitadas forman la lista oficial, contando La Graciosa?",
+    "q": "¿Cuántas islas Canarias están habitadas, contando La Graciosa?",
     "o": [
      "Ocho",
      "Seis",
@@ -1750,14 +1750,14 @@
    "n": 1,
    "c": 0,
    "es": {
-    "q": "¿De qué país es la Estatua de la Libertad?",
+    "q": "¿En qué ciudad está la Estatua de la Libertad?",
     "o": [
-     "Estados Unidos",
-     "Francia",
-     "Reino Unido",
-     "Canadá"
+     "Nueva York",
+     "Washington",
+     "Boston",
+     "Los Ángeles"
     ],
-    "d": "Aunque la regaló Francia."
+    "d": "Fue un regalo de Francia."
    }
   },
   {
@@ -1798,7 +1798,7 @@
    "n": 3,
    "c": 0,
    "es": {
-    "q": "¿Qué provincia andaluza no tiene mar?",
+    "q": "¿Cuál de estas provincias andaluzas no tiene mar?",
     "o": [
      "Jaén",
      "Huelva",
@@ -1990,12 +1990,12 @@
    "n": 2,
    "c": 0,
    "es": {
-    "q": "¿Cuántos corazones tiene un pulpo?",
+    "q": "¿Cuántos brazos tiene un pulpo?",
     "o": [
-     "Tres",
-     "Uno",
-     "Dos",
-     "Ocho"
+     "Ocho",
+     "Seis",
+     "Diez",
+     "Doce"
     ],
     "d": ""
    }
@@ -2779,7 +2779,7 @@
      "La lira",
      "El franco",
      "El marco",
-     "El dracma"
+     "La dracma"
     ],
     "d": ""
    }
@@ -3526,7 +3526,7 @@
    "n": 2,
    "c": 0,
    "es": {
-    "q": "¿Cuál está bien escrita?",
+    "q": "¿Cómo se escribe eso naranja que comen los conejos?",
     "o": [
      "Zanahoria",
      "Zanaoria",
@@ -3542,11 +3542,11 @@
    "n": 2,
    "c": 0,
    "es": {
-    "q": "¿Cuál está bien escrita?",
+    "q": "¿Cómo se escribe lo que hace una esponja con el agua?",
     "o": [
      "Absorber",
      "Absorver",
-     "Abosrver",
+     "Asorver",
      "Adsorver"
     ],
     "d": ""
@@ -3622,7 +3622,7 @@
    "n": 3,
    "c": 0,
    "es": {
-    "q": "¿Qué es una «pluviosidad»?",
+    "q": "¿Qué es la «pluviosidad»?",
     "o": [
      "Cantidad de lluvia",
      "Un tipo de pluma",
@@ -3721,7 +3721,7 @@
     "q": "¿Cómo se llama quien nace en Huelva?",
     "o": [
      "Onubense",
-     "Huelveño",
+     "Huelvita",
      "Olvense",
      "Huelvano"
     ],
@@ -4074,7 +4074,7 @@
     "o": [
      "La lluvia",
      "Un vaso",
-     "El abuelo",
+     "Un plato",
      "Un huevo"
     ],
     "d": ""
@@ -4952,21 +4952,6 @@
   },
   {
    "id": "c21",
-   "ti": "La raja de tu falda",
-   "ar": "Estopa",
-   "xa": [
-    "Melendi",
-    "Fito & Fitipaldis",
-    "Jarabe de Palo"
-   ],
-   "xt": [
-    "Tu calorro",
-    "Con la luna llena",
-    "Soldadito marinero"
-   ]
-  },
-  {
-   "id": "c22",
    "ti": "Soldadito marinero",
    "ar": "Fito & Fitipaldis",
    "xa": [
@@ -4976,13 +4961,13 @@
    ],
    "xt": [
     "Por la boca vive el pez",
-    "La raja de tu falda",
+    "La flaca",
     "Sin documentos"
    ]
   },
   {
-   "id": "c23",
-   "ti": "Sufre mamón",
+   "id": "c22",
+   "ti": "Devuélveme a mi chica",
    "ar": "Hombres G",
    "xa": [
     "Los Ronaldos",
@@ -4996,7 +4981,7 @@
    ]
   },
   {
-   "id": "c24",
+   "id": "c23",
    "ti": "Sin documentos",
    "ar": "Los Rodríguez",
    "xa": [
@@ -5011,7 +4996,7 @@
    ]
   },
   {
-   "id": "c25",
+   "id": "c24",
    "ti": "Malamente",
    "ar": "Rosalía",
    "xa": [
@@ -5026,7 +5011,7 @@
    ]
   },
   {
-   "id": "c26",
+   "id": "c25",
    "ti": "Dancing Queen",
    "ar": "ABBA",
    "xa": [
@@ -5041,7 +5026,7 @@
    ]
   },
   {
-   "id": "c27",
+   "id": "c26",
    "ti": "Stayin' Alive",
    "ar": "Bee Gees",
    "xa": [
@@ -5056,7 +5041,7 @@
    ]
   },
   {
-   "id": "c28",
+   "id": "c27",
    "ti": "Y.M.C.A.",
    "ar": "Village People",
    "xa": [
@@ -5071,7 +5056,7 @@
    ]
   },
   {
-   "id": "c29",
+   "id": "c28",
    "ti": "We Will Rock You",
    "ar": "Queen",
    "xa": [
@@ -5086,7 +5071,7 @@
    ]
   },
   {
-   "id": "c30",
+   "id": "c29",
    "ti": "The Final Countdown",
    "ar": "Europe",
    "xa": [
@@ -5101,7 +5086,7 @@
    ]
   },
   {
-   "id": "c31",
+   "id": "c30",
    "ti": "Livin' on a Prayer",
    "ar": "Bon Jovi",
    "xa": [
@@ -5116,7 +5101,7 @@
    ]
   },
   {
-   "id": "c32",
+   "id": "c31",
    "ti": "Eye of the Tiger",
    "ar": "Survivor",
    "xa": [
@@ -5131,7 +5116,7 @@
    ]
   },
   {
-   "id": "c33",
+   "id": "c32",
    "ti": "Billie Jean",
    "ar": "Michael Jackson",
    "xa": [
@@ -5146,22 +5131,7 @@
    ]
   },
   {
-   "id": "c34",
-   "ti": "Like a Virgin",
-   "ar": "Madonna",
-   "xa": [
-    "Cyndi Lauper",
-    "Kylie Minogue",
-    "Whitney Houston"
-   ],
-   "xt": [
-    "Material Girl",
-    "Girls Just Want to Have Fun",
-    "La isla bonita"
-   ]
-  },
-  {
-   "id": "c35",
+   "id": "c33",
    "ti": "Girls Just Want to Have Fun",
    "ar": "Cyndi Lauper",
    "xa": [
@@ -5171,12 +5141,12 @@
    ],
    "xt": [
     "Time After Time",
-    "Like a Virgin",
+    "Material Girl",
     "Call Me"
    ]
   },
   {
-   "id": "c36",
+   "id": "c34",
    "ti": "I Will Always Love You",
    "ar": "Whitney Houston",
    "xa": [
@@ -5191,7 +5161,7 @@
    ]
   },
   {
-   "id": "c37",
+   "id": "c35",
    "ti": "My Heart Will Go On",
    "ar": "Celine Dion",
    "xa": [
@@ -5206,7 +5176,7 @@
    ]
   },
   {
-   "id": "c38",
+   "id": "c36",
    "ti": "All I Want for Christmas Is You",
    "ar": "Mariah Carey",
    "xa": [
@@ -5221,7 +5191,7 @@
    ]
   },
   {
-   "id": "c39",
+   "id": "c37",
    "ti": "Last Christmas",
    "ar": "Wham!",
    "xa": [
@@ -5236,7 +5206,7 @@
    ]
   },
   {
-   "id": "c40",
+   "id": "c38",
    "ti": "Hey Jude",
    "ar": "The Beatles",
    "xa": [
@@ -5251,7 +5221,7 @@
    ]
   },
   {
-   "id": "c41",
+   "id": "c39",
    "ti": "Satisfaction",
    "ar": "The Rolling Stones",
    "xa": [
@@ -5266,7 +5236,7 @@
    ]
   },
   {
-   "id": "c42",
+   "id": "c40",
    "ti": "Rolling in the Deep",
    "ar": "Adele",
    "xa": [
@@ -5281,7 +5251,7 @@
    ]
   },
   {
-   "id": "c43",
+   "id": "c41",
    "ti": "Rehab",
    "ar": "Amy Winehouse",
    "xa": [
@@ -5296,7 +5266,7 @@
    ]
   },
   {
-   "id": "c44",
+   "id": "c42",
    "ti": "Uptown Funk",
    "ar": "Mark Ronson y Bruno Mars",
    "xa": [
@@ -5311,7 +5281,7 @@
    ]
   },
   {
-   "id": "c45",
+   "id": "c43",
    "ti": "Happy",
    "ar": "Pharrell Williams",
    "xa": [
@@ -5326,22 +5296,22 @@
    ]
   },
   {
-   "id": "c46",
-   "ti": "Shape of You",
-   "ar": "Ed Sheeran",
+   "id": "c44",
+   "ti": "Viva la vida",
+   "ar": "Coldplay",
    "xa": [
-    "Justin Bieber",
-    "Shawn Mendes",
-    "Sam Smith"
+    "Maroon 5",
+    "U2",
+    "Keane"
    ],
    "xt": [
-    "Perfect",
-    "Sorry",
-    "Señorita"
+    "Yellow",
+    "With or Without You",
+    "This Love"
    ]
   },
   {
-   "id": "c47",
+   "id": "c45",
    "ti": "Bad Romance",
    "ar": "Lady Gaga",
    "xa": [
@@ -5356,7 +5326,7 @@
    ]
   },
   {
-   "id": "c48",
+   "id": "c46",
    "ti": "Boig per tu",
    "ar": "Sau",
    "xa": [
@@ -5371,7 +5341,7 @@
    ]
   },
   {
-   "id": "c49",
+   "id": "c47",
    "ti": "L'estaca",
    "ar": "Lluís Llach",
    "xa": [
@@ -5383,6 +5353,36 @@
     "Al vent",
     "Paraules d'amor",
     "Boig per tu"
+   ]
+  },
+  {
+   "id": "c48",
+   "ti": "La isla bonita",
+   "ar": "Madonna",
+   "xa": [
+    "Cyndi Lauper",
+    "Kylie Minogue",
+    "Gloria Estefan"
+   ],
+   "xt": [
+    "Material Girl",
+    "Conga",
+    "Time After Time"
+   ]
+  },
+  {
+   "id": "c49",
+   "ti": "Vino tinto",
+   "ar": "Estopa",
+   "xa": [
+    "Melendi",
+    "Fito & Fitipaldis",
+    "Jarabe de Palo"
+   ],
+   "xt": [
+    "La flaca",
+    "Depende",
+    "Soldadito marinero"
    ]
   }
  ]

@@ -3,7 +3,7 @@ hola|¡Buenas noches, buenas tardes, o la hora que sea ahí fuera! Bienvenidos a
 hola|¡Que suene el cencerro! ¡Bienvenidos a un, dos, tres, tot al revés! El concurso donde ganar está bien, pero picarse está mejor.
 hola2|Soy Don Cencerro. Colgué veinte años del cuello de una vaca, Paquita. Ella me dejó por un triángulo. Y ahora me toca aguantaros a vosotros.
 hola2|Soy Don Cencerro. Me dijeron: vas a presentar en la tele. Y yo entendí en una tele grande. En fin. Aquí estamos, en el salón.
-hola3|Las normas son fáciles. Yo pregunto, vosotros pulsáis, y luego le echáis la culpa al móvil. ¡Empezamos!
+hola3|Las normas son fáciles. Yo pregunto, vosotros pulsáis, y el que gane friega los platos. ¿No? Bueno, eso ya lo habláis. ¡Empezamos!
 hola3|Mirad la tele, pulsad en el móvil, y si os equivocáis poned cara de que era una broma. ¡Vamos allá!
 hola_solo|¿Una sola persona? Pues entonces jugaré yo contra ti. Aviso: hago trampas, pero muy mal.
 lobby|Escanead el código, elegid personaje y poneos un nombre. El vuestro, a ser posible.
@@ -68,7 +68,7 @@ todos|¡Pleno! Voy a tener que poner preguntas más difíciles. O cambiaros a vo
 todos|¡Lo ha acertado todo el mundo! Paquita estaría orgullosa. Y era una vaca muy exigente.
 ninguno|¡Nadie! ¡Ni uno! Ni por casualidad, que era una entre cuatro.
 ninguno|Cero aciertos. Apagad la luz, que la vergüenza no se vea desde la calle.
-ninguno|Nadie ha acertado. Voy a hacer como que se ha cortado la conexión.
+ninguno|Nadie ha acertado. Voy a mirar para otro lado, silbando.
 ninguno|Madre mía. Le pregunto a la planta del salón y saca más nota.
 algunos|Unos sí, y otros... qué bien os sientan los personajes.
 algunos|Hay de todo, como en las bandejas de turrón: lo bueno y el de fruta escarchada.
@@ -119,7 +119,7 @@ olla_boom|¡Ha explotado! ¡Cocido para todos!
 olla_boom|¡Pum! Que alguien traiga una fregona. Y un chorizo.
 faena_elige|Tenéis una faena cada uno. ¿A quién se la hacemos?
 faena_elige|¡Hora de portarse mal! Elegid objetivo.
-faena_elige|Otra ronda de maldades. Recordad: donde más duele, sin que se note.
+faena_elige|Otra ronda de maldades. Con una sonrisa, que así parece un accidente.
 faena_mucha|¡Todos contra uno! Qué familia tan unida.
 faena_mucha|¡Se han ensañado! Algo habrá hecho en la cena.
 apuesta_va|Haced vuestras apuestas. Con la cabeza. O con lo que tengáis a mano.
@@ -226,3 +226,32 @@ b_dino|¡Millones de años de experiencia laboral!
 m_dino|¡Esa respuesta se extinguió hace mucho!
 b_presen|¡Toma! ¡Y eso que escribí yo las preguntas y no me acordaba!
 m_presen|¡Fallo yo! Esta parte la cortaremos en la edición.
+# --- más variedad en lo que más suena
+algunos|Unos a la izquierda, otros a la derecha, y el becario debajo de la mesa.
+algunos|¡Así me gusta! Dudando, pero con estilo.
+algunos|Media sala celebra y la otra media mira al techo. Precioso.
+algunos|Esa era la buena. Las otras tres las puse para haceros compañía.
+algunos|Los que han acertado, que no lo cuenten. Bueno, contadlo un poquito.
+algunos|Punto para unos cuantos. A Paquita también le habría costado, y eso que rumiaba mucho las cosas.
+algunos|¡Bien jugado! Y los demás, bien sentados.
+algunos|Se oyen celebraciones y se oyen excusas. Esto ya es una familia.
+algunos|Ni tan mal, ni tan bien. Como la ensaladilla de ayer.
+algunos|¡Vamos! Quien haya fallado, que respire, que quedan preguntas para fallar.
+algunos|Reparto de puntos hecho. Si alguien quiere llorar, el sofá es suyo.
+bien_rapido|¡Eso no es un dedo, es un relámpago!
+bien_rapido|¡Ha contestado antes de que yo cogiera aire!
+bien_rapido|¡Quien más corre! Que alguien compruebe si lleva cafeína.
+bien_rapido|¡Visto y no visto! Bueno, visto. Y anotado.
+bien_rapido|¡Veloz como la abuela cuando oye «hay que recoger»!
+bien_rapido|¡Un cohete! ¡Propina para esa mesa!
+bien_buzz|¡Exacto! Yo también lo sabía. Me lo acababan de decir al oído.
+bien_buzz|¡Correctísimo! ¡Que suene el cencerro!
+bien_buzz|¡Ole! ¡Eso es pulsar con fundamento!
+bien_buzz|¡Era esa! Me has fastidiado un chiste buenísimo sobre fallar.
+bien_buzz|¡Premio! No hay premio. Pero hay puntos.
+bien_buzz|¡Diana! ¡Y sin despeinarse!
+mal_buzz|¡No, no y no! Pero la cara de seguridad, de diez.
+mal_buzz|¡Has corrido mucho para tropezar justo aquí!
+mal_buzz|¡Error! Lo apuntaremos en el álbum familiar.
+mal_buzz|¡Casi! Bueno, casi no. Lejísimos.
+mal_buzz|¡Tampoco! Pero gracias por romper el hielo. Y la racha.

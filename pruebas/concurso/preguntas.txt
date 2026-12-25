@@ -100,7 +100,7 @@ geo|2|¿Qué río pasa por Sevilla?|El Guadalquivir|El Guadiana|El Segura|El Mi�
 geo|2|¿Cuál es el país con más superficie del mundo?|Rusia|Canadá|China|Estados Unidos|
 geo|2|¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Andorra|
 geo|2|¿Cuál es la capital de Portugal?|Lisboa|Oporto|Coímbra|Faro|
-geo|2|¿Cuántas islas canarias habitadas forman la lista oficial, contando La Graciosa?|Ocho|Seis|Siete|Diez|
+geo|2|¿Cuántas islas Canarias están habitadas, contando La Graciosa?|Ocho|Seis|Siete|Diez|
 geo|2|¿En qué ciudad está la Torre de Pisa?|En Pisa|En Roma|En Nápoles|En Turín|Que sí, que era esa.
 geo|2|¿En qué provincia está el acueducto romano más famoso de España?|Segovia|Ávila|Soria|Burgos|
 geo|2|¿Qué ciudad es famosa por sus canales y sus góndolas?|Venecia|Roma|Atenas|Viena|
@@ -112,10 +112,10 @@ geo|2|¿En qué país está Machu Picchu?|Perú|México|Bolivia|Chile|
 geo|2|¿En qué país está el Taj Mahal?|India|Irán|Turquía|Egipto|
 geo|2|¿Qué desierto cubre gran parte del norte de África?|El Sáhara|El Gobi|El Kalahari|El de Atacama|
 geo|2|¿Qué estrecho separa España de Marruecos?|El de Gibraltar|El de Magallanes|El de Bering|El del Bósforo|
-geo|1|¿De qué país es la Estatua de la Libertad?|Estados Unidos|Francia|Reino Unido|Canadá|Aunque la regaló Francia.
+geo|1|¿En qué ciudad está la Estatua de la Libertad?|Nueva York|Washington|Boston|Los Ángeles|Fue un regalo de Francia.
 geo|3|¿En qué país se encuentra casi todo el lago Balaton?|Hungría|Polonia|Austria|Rumanía|
 geo|2|¿Cuál es la capital de Extremadura?|Mérida|Badajoz|Cáceres|Plasencia|
-geo|3|¿Qué provincia andaluza no tiene mar?|Jaén|Huelva|Granada|Almería|
+geo|3|¿Cuál de estas provincias andaluzas no tiene mar?|Jaén|Huelva|Granada|Almería|
 geo|2|¿Qué dos colores tiene la bandera de Polonia?|Blanco y rojo|Azul y amarillo|Verde y blanco|Negro y rojo|
 geo|2|¿En qué isla está Palma?|Mallorca|Menorca|Ibiza|Formentera|
 # --- CIENCIA Y NATURALEZA
@@ -128,7 +128,7 @@ nat|1|¿Cuál es el animal terrestre más alto?|La jirafa|El elefante|El camello
 nat|1|¿En qué se convierte una oruga?|En mariposa|En araña|En lombriz|En libélula|
 nat|1|¿Qué animal duerme colgado boca abajo?|El murciélago|El búho|El erizo|El pingüino|
 nat|1|¿Qué astro nos da luz y calor?|El Sol|La Luna|Venus|Marte|
-nat|2|¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Ocho|
+nat|2|¿Cuántos brazos tiene un pulpo?|Ocho|Seis|Diez|Doce|
 nat|2|¿Cuál es el animal terrestre más rápido?|El guepardo|El león|El caballo|El galgo|
 nat|2|¿Cuántos huesos tiene, más o menos, un adulto?|206|106|306|406|Los bebés nacen con más y luego se van soldando.
 nat|2|¿Qué órgano bombea la sangre?|El corazón|El hígado|El pulmón|El riñón|
@@ -178,7 +178,7 @@ his|2|¿Qué número romano es la «L»?|50|100|500|10|
 his|1|¿Qué número romano es la «X»?|10|5|50|100|
 his|2|¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Toledo|
 his|2|¿En qué ciudad está la Mezquita con cientos de arcos rojos y blancos?|Córdoba|Granada|Jaén|Málaga|
-his|3|¿Qué moneda se usaba en Italia antes del euro?|La lira|El franco|El marco|El dracma|
+his|3|¿Qué moneda se usaba en Italia antes del euro?|La lira|El franco|El marco|La dracma|
 his|2|¿Qué moneda usábamos en España antes del euro?|La peseta|El escudo|La lira|El duro belga|
 his|2|¿Cuántos años tiene un siglo?|Cien|Mil|Diez|Cincuenta|
 his|3|¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez|Mario Vargas Llosa|Julio Cortázar|Pablo Neruda|
@@ -227,19 +227,19 @@ len|2|¿Qué significa «ser pan comido»?|Ser muy fácil|Tener hambre|Estar cad
 len|2|¿Qué significa «tomar el pelo»?|Burlarse de alguien|Ir a la peluquería|Quedarse calvo|Robar algo|
 len|2|¿Qué palabra se lee igual al derecho y al revés?|Reconocer|Caracol|Ventana|Tortilla|
 len|2|¿Cuál es lo contrario de «efímero»?|Duradero|Rápido|Pequeño|Bonito|
-len|2|¿Cuál está bien escrita?|Zanahoria|Zanaoria|Sanahoria|Zanahorria|
-len|2|¿Cuál está bien escrita?|Absorber|Absorver|Abosrver|Adsorver|
+len|2|¿Cómo se escribe eso naranja que comen los conejos?|Zanahoria|Zanaoria|Sanahoria|Zanahorria|
+len|2|¿Cómo se escribe lo que hace una esponja con el agua?|Absorber|Absorver|Asorver|Adsorver|
 len|2|¿Cómo se dice «mariposa» en inglés?|Butterfly|Dragonfly|Ladybug|Beetle|
 len|2|¿Cómo se dice «gracias» en italiano?|Grazie|Merci|Danke|Obrigado|
 len|2|¿Cómo se dice «gracias» en japonés?|Arigato|Sayonara|Konnichiwa|Sushi|
 len|2|¿En qué idioma «bom dia» significa «buenos días»?|Portugués|Italiano|Rumano|Francés|
-len|3|¿Qué es una «pluviosidad»?|Cantidad de lluvia|Un tipo de pluma|Una enfermedad|Una danza|
+len|3|¿Qué es la «pluviosidad»?|Cantidad de lluvia|Un tipo de pluma|Una enfermedad|Una danza|
 len|2|¿Cómo se llama el grupo de ovejas que va junto?|Rebaño|Jauría|Bandada|Enjambre|
 len|2|¿Cómo se llama un grupo de peces?|Banco|Manada|Piara|Rebaño|Y no cobra comisiones.
 len|2|¿Cómo se llama un grupo de lobos?|Manada|Enjambre|Banco|Bandada|
 len|2|Si alguien es «zurdo», ¿qué mano usa más?|La izquierda|La derecha|Las dos por igual|Ninguna|
 len|3|¿Cómo se llama quien nace en Cádiz?|Gaditano|Cadicense|Cadeño|Cadizano|
-len|3|¿Cómo se llama quien nace en Huelva?|Onubense|Huelveño|Olvense|Huelvano|
+len|3|¿Cómo se llama quien nace en Huelva?|Onubense|Huelvita|Olvense|Huelvano|
 len|2|¿Cómo se llama quien nace en Madrid?|Madrileño|Madridista|Madrigueño|Madridense|
 # --- DE TODO UN POCO
 gen|1|¿Cuántos días tiene un año bisiesto?|366|365|364|367|
@@ -262,7 +262,7 @@ gen|2|¿Cuántas casillas tiene un tablero de ajedrez?|64|100|49|81|
 gen|2|¿Cuál es el único mes que puede tener 28 días justos?|Febrero|Enero|Abril|Noviembre|
 gen|2|¿De qué color es la caja negra de un avión?|Naranja|Negra|Blanca|Amarilla|Así se encuentra mejor.
 gen|2|¿Qué número de emergencias sirve en toda la Unión Europea?|112|911|091|061|
-gen|2|¿Qué cae siempre pero nunca se hace daño?|La lluvia|Un vaso|El abuelo|Un huevo|
+gen|2|¿Qué cae siempre pero nunca se hace daño?|La lluvia|Un vaso|Un plato|Un huevo|
 gen|2|¿Qué se moja mientras seca?|La toalla|El sol|El secador|El jabón|
 gen|2|¿Cuántas caras tiene un dado normal?|Seis|Cuatro|Ocho|Doce|
 gen|3|En un dado normal, ¿cuánto suman siempre dos caras opuestas?|Siete|Seis|Ocho|Cinco|

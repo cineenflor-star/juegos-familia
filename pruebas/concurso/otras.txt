@@ -79,9 +79,8 @@ ca|A quién le importa|Alaska y Dinarama|Mecano;Olé Olé;Radio Futura|Ni tú ni
 ca|La chica de ayer|Nacha Pop|Los Secretos;Radio Futura;Los Ronaldos|Déjame;Escuela de calor;Cien gaviotas
 ca|Rosas|La Oreja de Van Gogh|Amaral;Ella Baila Sola;El Sueño de Morfeo|Sin ti no soy nada;La playa;Lo echamos a suertes
 ca|La flaca|Jarabe de Palo|Los Rodríguez;Estopa;Hombres G|Depende;Sin documentos;Agua
-ca|La raja de tu falda|Estopa|Melendi;Fito & Fitipaldis;Jarabe de Palo|Tu calorro;Con la luna llena;Soldadito marinero
-ca|Soldadito marinero|Fito & Fitipaldis|Extremoduro;Estopa;Los Rodríguez|Por la boca vive el pez;La raja de tu falda;Sin documentos
-ca|Sufre mamón|Hombres G|Los Ronaldos;Duncan Dhu;Los Inhumanos|Venezia;Cien gaviotas;Adiós papá
+ca|Soldadito marinero|Fito & Fitipaldis|Extremoduro;Estopa;Los Rodríguez|Por la boca vive el pez;La flaca;Sin documentos
+ca|Devuélveme a mi chica|Hombres G|Los Ronaldos;Duncan Dhu;Los Inhumanos|Venezia;Cien gaviotas;Adiós papá
 ca|Sin documentos|Los Rodríguez|Los Secretos;Hombres G;Nacha Pop|La flaca;Déjame;Salud, dinero y amor
 ca|Malamente|Rosalía|Aitana;Lola Índigo;Nathy Peluso|Con altura;Vas a quedarte;Pienso en tu mirá
 ca|Dancing Queen|ABBA|Boney M.;Bee Gees;Donna Summer|Mamma Mia;Daddy Cool;Stayin' Alive
@@ -92,8 +91,7 @@ ca|The Final Countdown|Europe|Bon Jovi;Queen;Scorpions|Livin' on a Prayer;Eye of
 ca|Livin' on a Prayer|Bon Jovi|Guns N' Roses;Aerosmith;Europe|It's My Life;Jump;The Final Countdown
 ca|Eye of the Tiger|Survivor|Europe;Journey;Foreigner|Jump;Don't Stop Believin';The Final Countdown
 ca|Billie Jean|Michael Jackson|Prince;Stevie Wonder;Lionel Richie|Beat It;Thriller;Purple Rain
-ca|Like a Virgin|Madonna|Cyndi Lauper;Kylie Minogue;Whitney Houston|Material Girl;Girls Just Want to Have Fun;La isla bonita
-ca|Girls Just Want to Have Fun|Cyndi Lauper|Madonna;Tina Turner;Blondie|Time After Time;Like a Virgin;Call Me
+ca|Girls Just Want to Have Fun|Cyndi Lauper|Madonna;Tina Turner;Blondie|Time After Time;Material Girl;Call Me
 ca|I Will Always Love You|Whitney Houston|Celine Dion;Mariah Carey;Tina Turner|My Heart Will Go On;Hero;Greatest Love of All
 ca|My Heart Will Go On|Celine Dion|Whitney Houston;Mariah Carey;Shania Twain|I Will Always Love You;Hero;The Power of Love
 ca|All I Want for Christmas Is You|Mariah Carey|Celine Dion;Whitney Houston;Ariana Grande|Last Christmas;Santa Baby;Let It Snow
@@ -104,7 +102,9 @@ ca|Rolling in the Deep|Adele|Amy Winehouse;Duffy;Dua Lipa|Someone Like You;Rehab
 ca|Rehab|Amy Winehouse|Adele;Duffy;Lily Allen|Back to Black;Rolling in the Deep;Mercy
 ca|Uptown Funk|Mark Ronson y Bruno Mars|Pharrell Williams;Justin Timberlake;Daft Punk|Happy;24K Magic;Get Lucky
 ca|Happy|Pharrell Williams|Bruno Mars;Justin Timberlake;Mika|Uptown Funk;Get Lucky;Relax, Take It Easy
-ca|Shape of You|Ed Sheeran|Justin Bieber;Shawn Mendes;Sam Smith|Perfect;Sorry;Señorita
+ca|Viva la vida|Coldplay|Maroon 5;U2;Keane|Yellow;With or Without You;This Love
 ca|Bad Romance|Lady Gaga|Katy Perry;Rihanna;Kesha|Poker Face;Firework;Umbrella
 ca|Boig per tu|Sau|Sopa de Cabra;Els Pets;Lax'n'Busto|L'Empordà;Bon dia;Llença't
 ca|L'estaca|Lluís Llach|Joan Manuel Serrat;Raimon;Maria del Mar Bonet|Al vent;Paraules d'amor;Boig per tu
+ca|La isla bonita|Madonna|Cyndi Lauper;Kylie Minogue;Gloria Estefan|Material Girl;Conga;Time After Time
+ca|Vino tinto|Estopa|Melendi;Fito & Fitipaldis;Jarabe de Palo|La flaca;Depende;Soldadito marinero
