@@ -7,3 +7,4 @@
 - Código QR: qrcode-generator, de Kazuhiko Arase (MIT).
 - Personajes: generados con AI Horde.
 - Preguntas, guion, música y efectos: propios de este juego. No incluye canciones ni audio de terceros.
+- Música de la versión nueva: composiciones propias, interpretadas con el banco de sonidos FluidR3 GM (Frank Wen, licencia MIT).
