@@ -69,6 +69,6 @@ function abre(p){pan=p;cut();sonando=null;music('off');document.querySelectorAll
 document.querySelectorAll('#nav [data-p]').forEach(b=>b.onclick=()=>abre(b.dataset.p));
 $('#lg').innerHTML=LOGO;
 $('#ya').onclick=async()=>{try{navigator.audioSession.type='playback'}catch(e){}// en iPhone suena aunque esté en silencio
-  audioInit();$('#tapa').remove();S=nuevaS({room:'ver',key:null});S.us=[];await conecta();gente();abre('pre');const G=GL();dice('hola_0',G.hola[0],()=>dice('hola2_0',G.hola2[0]))};
+  audioInit();$('#tapa').remove();S=nuevaS({room:'ver',key:null});S.us=[];await conecta();gente();abre('pre');const G=GL(),i=hay('hola')[0],j=hay('hola2')[0];dice('hola_'+i,G.hola[i],()=>dice('hola2_'+j,G.hola2[j]))};
 // al salir se corta lo que estuviera diciendo; al volver, el sonido lo recupera js/sonido.js
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S&&pan!=='ron'){cut();sonando=null;marcaF()}});
