@@ -21,15 +21,15 @@ async function dice(k,t,fin){cut();sonando=k;marcaF();if(pan==='pre'){$('#boca')
 const marcaF=()=>document.querySelectorAll('#frases button').forEach(b=>b.classList.toggle('on',b.dataset.k===sonando));
 function frases(){const G=GL(),q=DATOS.q.filter((_,i)=>i%44===7).map(x=>[x.id,(x[LG.l]||x.es).q]);
   const bl=(t,l)=>'<h3>'+esc(t)+'</h3>'+l.map(([k,x])=>'<button data-k="'+esc(k)+'">'+esc(x)+'</button>').join('');
-  $('#frases').innerHTML=LINEAS.map(([t,ks])=>bl(t,ks.flatMap(k=>(G[k]||[]).map((x,i)=>[k+'_'+i,x])))).join('')+bl('Leyendo preguntas',q);
+  $('#frases').innerHTML=LINEAS.map(([t,ks])=>bl(t,ks.flatMap(k=>(G[k]||[]).map((x,i)=>[k+'_'+i,x]).filter(x=>!FALTAN.includes(x[0]))))).join('')+bl('Leyendo preguntas',q);
   $('#frases').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(sonando===b.dataset.k){cut();sonando=null;marcaF();return}dice(b.dataset.k,b.textContent)})}
 (function mueve(){const lv=A.ctx?vLevel():0,t=Date.now();const i=$('#ficha img');if(i&&i.offsetParent)i.style.transform='rotate('+(Math.sin(t/500)*2).toFixed(2)+'deg) translateY('+(-lv*14).toFixed(1)+'px)';requestAnimationFrame(mueve)})();
 /* ---------- personajes ---------- */
 function personajes(){const G=GL();$('#todos').innerHTML=CH.map(c=>'<button data-c="'+c+'"'+(c===verPj?' class="on"':'')+'><img src="img/s/'+c+'.webp" alt="">'+esc(cn(c))+'</button>').join('');$('#todos').querySelectorAll('button').forEach(b=>b.onclick=()=>{ficha(b.dataset.c);dice('n_'+b.dataset.c+'_0',G['n_'+b.dataset.c][0])});ficha(verPj)}
-const giro={};
+const giro={},hay=k=>{const l=GL()[k].map((_,i)=>i).filter(i=>!FALTAN.includes(k+'_'+i));return l.length?l:[0]};
 function ficha(c){const G=GL();verPj=window.verPj=c;document.querySelectorAll('#todos button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
   $('#ficha').innerHTML='<img src="img/c/'+c+'.webp" alt=""><div><h2>'+esc(cn(c))+'</h2><p id="fd"></p><button data-l="p_">Presentación</button><button data-l="b_">Si acierta</button><button data-l="m_">Si falla</button></div>';
-  $('#ficha').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.l+c,i=giro[k]=((giro[k]??-1)+1)%G[k].length,t=G[k][i];$('#fd').textContent=t;dice(k+'_'+i,t)})}
+  $('#ficha').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.l+c,h=hay(k),i=h[giro[k]=((giro[k]??-1)+1)%h.length],t=G[k][i];$('#fd').textContent=t;dice(k+'_'+i,t)})}
 /* ---------- rondas, con la tele y el pulsador de verdad ---------- */
 const jugador=(u,n,c,i)=>({u,n,c,p:0,tm:i%2,ok:0,ra:0,rm:0});
 function gente(mas){const l=shuffle(CH.filter(c=>c!==verPj)),n=NOM.concat(mas?EXTRA:[]);S.pl=[jugador(YO,LG.l==='ca'?'Tu':'Tú',verPj,0)].concat(n.map((x,i)=>jugador('v'+i,x,l[i],i+1)));late()}

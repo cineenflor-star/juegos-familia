@@ -40,14 +40,14 @@ if __name__=='__main__':
             h+=len(b);print(h,'/',len(L),round(sum(len(y) for y in w)/sr),'s de voz en',round(time.time()-a),'s, decodificar',round(TD[0]),flush=True)
         print('FIN'+str(len(L)-h),flush=True)
     if m=='acaba':
-        import librosa;n=sys.argv[3];import ceta as CE;ceta=CE.ceta;import torch;torch.set_num_threads(2);oye=oidor('es',2);O=f'/tmp/w/raw_{n}';S=f'{R}/voz2/es';os.makedirs(S,exist_ok=True);E=f'/tmp/w/est_{n}.json';est=json.load(open(E)) if os.path.exists(E) else {};c=0
-        for k,t,h in lista('es'):
+        import librosa;n=sys.argv[3];import ceta as CE;ceta=CE.ceta;import torch;torch.set_num_threads(2);oye=oidor('es',1);O=f'/tmp/w/raw_{n}';S=f'{R}/voz2/es';os.makedirs(S,exist_ok=True);PP,NP=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (0,1);torch.set_num_threads(max(1,4//NP));E=f'/tmp/w/est_{n}_{PP}.json';est=json.load(open(E)) if os.path.exists(E) else {};c=0
+        for k,t,h in lista('es')[PP::NP]:
             f=f'{O}/{h}.wav'
             if not os.path.exists(f):continue
             v=est.get(k,{})
             if v.get('h')==h and v.get('mt')==os.path.getmtime(f):continue
             x,r=librosa.load(f,sr=None);x=recorta(x,r);y,z=ceta(x,r,t);o=CE.OIDO;nota=difflib.SequenceMatcher(None,nz(t),nz(o)).ratio()
-            if nota<.9:
+            if nota<.9 and not os.environ.get('RAPIDO'):
                 n2,o2=oye(x,r,t)
                 if n2>nota:nota,o=n2,o2
             d=len(x)/r;cps=len(t)/d;mt=os.path.getmtime(f)
@@ -56,7 +56,7 @@ if __name__=='__main__':
             if nota>v.get('nota',-1) or v.get('h')!=h:
                 mp3(y,r,f'{S}/{k}.mp3');v=dict(nota=round(nota,3),o=o,t=t,cps=round(cps,1),z=z)
             v.update(h=h,mt=mt,tr=tr);est[k]=v;c+=1
-            if raro and tr<3:os.remove(f)
+            if raro and tr<3 and not os.environ.get('RAPIDO'):os.remove(f)
             json.dump(est,open(E,'w'),ensure_ascii=False)
         l=[(v['nota'],k,v['t'],v['o']) for k,v in est.items() if v['nota']<.86];print('hechas',c,'total',len(est),'flojas',len(l))
         for z in sorted(l)[:25]:print(z)
