@@ -1,0 +1,3 @@
+/* La marioneta ocupa más que su hueco para poder levantar los brazos */
+.mari{display:block;pointer-events:none}#pres.viva img{display:none}#pres .mari{position:absolute;left:-78px;bottom:-23px;width:486px;height:565px}
+body.mudo::after{content:'🔇 Toca la pantalla para recuperar el sonido';position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;background:var(--crema);color:var(--tinta);font:700 18px Figtree;padding:12px 20px;border-radius:999px;white-space:nowrap;pointer-events:none}html[lang=ca] body.mudo::after{content:'🔇 Toca la pantalla per recuperar el so'}

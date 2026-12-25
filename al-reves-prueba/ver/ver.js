@@ -15,6 +15,7 @@ $('#grande').onclick=e=>{e.stopPropagation();$('#grande').textContent=document.b
 // lo que dice el presentador, también en letra grande debajo de la tele
 new MutationObserver(()=>{const t=globoE.classList.contains('on')?globoE.textContent:'';if($('#sub').textContent!==t)$('#sub').textContent=t}).observe(globoE,{childList:true,characterData:true,subtree:true,attributes:true});
 /* ---------- presentador ---------- */
+presenPon($('#gran'));
 const GL=()=>GUION[LG.l]||GUION.es;
 async function dice(k,t,fin){cut();sonando=k;marcaF();if(pan==='pre')$('#boca').textContent=t;await habla(k,t);if(sonando===k){sonando=null;marcaF();if(fin)fin()}}
 const marcaF=()=>document.querySelectorAll('#frases button').forEach(b=>b.classList.toggle('on',b.dataset.k===sonando));
@@ -22,7 +23,7 @@ function frases(){const G=GL(),q=DATOS.q.filter((_,i)=>i%44===7).map(x=>[x.id,(x
   const bl=(t,l)=>'<h3>'+esc(t)+'</h3>'+l.map(([k,x])=>'<button data-k="'+esc(k)+'">'+esc(x)+'</button>').join('');
   $('#frases').innerHTML=LINEAS.map(([t,ks])=>bl(t,ks.flatMap(k=>(G[k]||[]).map((x,i)=>[k+'_'+i,x])))).join('')+bl('Leyendo preguntas',q);
   $('#frases').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(sonando===b.dataset.k){cut();sonando=null;marcaF();return}dice(b.dataset.k,b.textContent)})}
-(function mueve(){const lv=A.ctx?vLevel():0,t=Date.now();['#gran','#ficha img'].forEach((s,n)=>{const i=$(s);if(i&&i.offsetParent)i.style.transform=n?'rotate('+(Math.sin(t/500)*2).toFixed(2)+'deg) translateY('+(-lv*14).toFixed(1)+'px)':'scale('+(1-lv*.1).toFixed(3)+','+(1+lv*.17).toFixed(3)+') rotate('+(lv?Math.sin(t/130)*3:Math.sin(t/900)*1.5).toFixed(2)+'deg)'});requestAnimationFrame(mueve)})();
+(function mueve(){const lv=A.ctx?vLevel():0,t=Date.now();const i=$('#ficha img');if(i&&i.offsetParent)i.style.transform='rotate('+(Math.sin(t/500)*2).toFixed(2)+'deg) translateY('+(-lv*14).toFixed(1)+'px)';requestAnimationFrame(mueve)})();
 /* ---------- personajes ---------- */
 function personajes(){const G=GL();$('#todos').innerHTML=CH.map(c=>'<button data-c="'+c+'"'+(c===verPj?' class="on"':'')+'><img src="img/s/'+c+'.webp" alt="">'+esc(cn(c))+'</button>').join('');$('#todos').querySelectorAll('button').forEach(b=>b.onclick=()=>{ficha(b.dataset.c);dice('n_'+b.dataset.c+'_0',G['n_'+b.dataset.c][0])});ficha(verPj)}
 function ficha(c){const G=GL();verPj=window.verPj=c;document.querySelectorAll('#todos button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
@@ -68,5 +69,5 @@ $('#len').onclick=()=>{LG.l=S.lang=LG.l==='es'?'ca':'es';document.documentElemen
 $('#lg').innerHTML=LOGO;
 $('#ya').onclick=async()=>{try{navigator.audioSession.type='playback'}catch(e){}// en iPhone suena aunque esté en silencio
   audioInit();$('#tapa').remove();S=nuevaS({room:'ver',key:null});S.us=[];await conecta();gente();abre('pre');const G=GL();dice('hola_0',G.hola[0],()=>dice('hola2_0',G.hola2[0]))};
-// al volver de Spotify o de otra pantalla, iPhone deja el sonido parado hasta el siguiente toque
-['touchend','click'].forEach(e=>document.addEventListener(e,()=>{if(A.ctx&&A.ctx.state!=='running')A.ctx.resume()},true));
+// al salir se corta lo que estuviera diciendo; al volver, el sonido lo recupera js/sonido.js
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&S&&pan!=='ron'){cut();sonando=null;marcaF()}});
