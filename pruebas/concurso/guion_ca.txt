@@ -17,8 +17,10 @@ r_dedo|Dit veloç! El primer que premi el botó vermell, contesta. Si falla, per
 r_dedo|Dit veloç! Premeu el vermell abans que ningú. Compte: prémer sense saber la resposta és de valents. O del meu cosí, la campana de Vic.
 r_robo|Mans llargues! Contesteu tots, i el més ràpid a encertar roba punts a qui vulgui. És legal. Ho ha dit el becari.
 r_robo|Ronda de mans llargues! El més ràpid roba punts a un altre. Mireu la persona del costat. Exacte. Aquesta.
-r_dj|Dona-li al play! Qui porta la música posa una cançó, i els altres l'endevineu. Està prohibit cantar. Bé, està desaconsellat.
-r_dj|Dona-li al play! Sona una cançó i vosaltres la reconeixeu. Jo no canto. L'última vegada, la Paquita va deixar de fer llet.
+r_robo2|Tornen les mans llargues! Qui es pensava que estava salvat, que amagui els punts sota el coixí.
+r_robo2|Mans llargues, segona part! És l'hora de la venjança. En família, que és on surt millor.
+r_dj|Prem el play! Qui porta la música posa una cançó, i els altres l'endevineu. Està prohibit cantar. Bé, està desaconsellat.
+r_dj|Prem el play! Sona una cançó i vosaltres la reconeixeu. Jo no canto. L'última vegada, la Paquita va deixar de fer llet.
 r_dj_no|Avui no tenim ningú que posi música, així que canvi de plans. El becari està plorant, però ja li passarà.
 r_reves|Un, dos, tres, tot al revés! En aquesta ronda res no funciona com hauria. Llegiu bé la norma abans de cada pregunta. O no, i riem!
 r_reves|Tot al revés! De vegades s'ha de fallar, de vegades guanya el lent, i de vegades soc jo qui està cap per avall. Atents a la norma.
@@ -138,7 +140,7 @@ dj_fin|Ja podeu aturar la música! O ballar. Jo no jutjo. Bé, sí.
 tabla|A veure com va la cosa!
 tabla|Classificació! Respireu fondo.
 tabla|Redoble... bé, no hi ha pressupost. La classificació!
-lider|va al capdavant. A per aquest primer lloc, sense pietat!
+lider|va al capdavant. Anem per aquest primer lloc, sense pietat!
 lider|mana a la classificació. Ja se li han pujat els fums, i això que és bona gent.
 lider|va primer. Gaudeix-ne, que aquí dalt fa molt de vent.
 ultimo|tanca la classificació. Algú l'ha d'aguantar per baix.
@@ -226,7 +228,7 @@ algunos|Vinga! Qui hagi fallat, que respiri, que queden preguntes per fallar.
 algunos|Repartiment de punts fet. Si algú vol plorar, el sofà és seu.
 bien_rapido|Això no és un dit, és un llampec!
 bien_rapido|Ha contestat abans que jo agafés aire!
-bien_rapido|Qui més corre! Que algú comprovi si porta cafeïna.
+bien_rapido|Com corre! Que algú comprovi si porta cafeïna.
 bien_rapido|Vist i no vist! Bé, vist. I apuntat.
 bien_rapido|Veloç com l'àvia quan sent «hem de desparar»!
 bien_rapido|Un coet! Propina per a aquesta taula!

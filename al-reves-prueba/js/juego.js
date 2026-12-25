@@ -224,8 +224,8 @@ async function victima(u,ti,secs,frase,mecha){let o=cont().filter(v=>rival(u,v))
   tvElige(u,ti);if(frase)di(nomv(u),frase);const a=await ask({k:'pick',who:[u],ti:tr(ti),o,secs,mecha,max:1e9});if(a[u])return a[u].v;const mx=rank().find(p=>o.includes(p.u));return mecha?rnd(o):mx?mx.u:o[0]}
 /* ---------- plan de la noche: [ronda, segundos de juego] ---------- */
 const PLAN={5:[['calenta',45],['robo',45],['dj',50],['faenas',50],['final',75]],
- 30:[['calenta',165],['robo',170],['dedo',175],['dj',220],['reves',210],['mayoria',100],['olla',110],['faenas',200],['final',250]],
- 50:[['calenta',200],['robo',210],['dedo',210],['vf',160],['dj',320],['temas',220],['reves',240],['mayoria',150],['olla',170],['apuesta',200],['faenas',240],['final',290]]};
+ 30:[['calenta',145],['robo',150],['dedo',160],['dj',200],['reves',190],['mayoria',95],['olla',105],['robo',110],['faenas',185],['final',250]],
+ 50:[['calenta',200],['robo',210],['dedo',210],['vf',140],['dj',290],['temas',190],['reves',220],['mayoria',140],['olla',160],['robo',150],['apuesta',180],['faenas',230],['final',290]]};
 function hazPlan(){const n=S.pl.filter(p=>p.u!==BOT).length;let l=PLAN[S.dur].map(([r,s])=>({r,s}));
   const otra=()=>['vf','temas','apuesta'].find(r=>!l.some(x=>x.r===r))||'calenta';
   l.forEach(x=>{if((x.r==='mayoria'&&jug().length<3)||(x.r==='dj'&&n<2))x.r=otra()});S.plan=l}
@@ -237,7 +237,7 @@ async function run(){const f=FLOW;deshaz();try{
   if(!S.hola){S.hola=1;save();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await di('hola3')}
   while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
     if(!S.ini){if(r.listo&&!await r.listo()){await di('r_dj_no');p.r=S.plan.some(x=>x.r==='vf')?'temas':'vf';save();continue}
-      S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('tabla');tvRonda(p.r);fx.zas();await sleep(500);await di('r_'+p.r);await sleep(900);S.ini=1;S.rs=0;S.msg=null;save()}
+      S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('tabla');tvRonda(p.r);fx.zas();await sleep(500);await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(900);S.ini=1;S.rs=0;S.msg=null;save()}
     // siempre al menos una pregunta; luego, mientras quede tiempo para otra
     const med=()=>S.qi?S.rs/S.qi:0;
     while(p.r==='final'?!S.finfin:(!S.qi||S.rs+med()*.55<p.s)){foto();await r.q()}

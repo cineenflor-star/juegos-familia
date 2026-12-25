@@ -43,7 +43,7 @@ function tvSol(q,r,d,o){o=o||{};$('#stage').classList.remove('boca');if(o.dj||o.
 const ban=(t,s)=>'<div class="ban"><h1 class="'+(t.length>22?'la':'')+'">'+esc(t)+'</h1>'+(s?'<p>'+esc(s)+'</p>':'')+'</div>';
 function tvMsg(t,s,px){limpiaJ();cabeza();pone(ban(t,s)+(px?'':'')+'<div class="tpo" style="width:600px;margin:20px auto"><b></b></div>')}
 function tvPortada(){pone('<div class="ban"><div class="logo" style="font-size:120px">'+LOGO+'</div></div>',{claro:1})}
-function tvRonda(r){limpiaJ();$('#rot').textContent=tr('ronda',{a:S.ri+1,b:S.plan.length});const k=r==='dedo'&&S.puls==='color'?'dedo_color':r;pone(ban(tr('r')[r],tr('rr')[k]),{claro:1})}
+function tvRonda(r){limpiaJ();$('#rot').textContent=tr('ronda',{a:S.ri+1,b:S.plan.length});const k=r==='dedo'&&S.puls==='color'?'dedo_color':r;pone(ban(r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?tr('robo2'):tr('r')[r],tr('rr')[k]),{claro:1})}
 function tv123(k){pone('<div class="ban"><div class="g">'+{uno:1,dos:2,tres:3}[k]+'</div></div>')}
 function tvNorma(m){const v=tr('v')[m];pone(ban(v[0],v[1]))}
 function tvElige(u,ti){pone('<div class="quien">'+av(u)+esc(ti==='mroba'?tr('roba',{a:P(u).n}):tr('tiene',{a:P(u).n}))+'</div><div class="tpo"><b></b></div>')}
@@ -71,10 +71,10 @@ const urlM=()=>{const b=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'m.h
 function qrSvg(){const q=qrcode(0,'M');q.addData(urlM());q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})}
 function tvLobby(){$('#pres').classList.add('no');$('#rot').textContent='';$('#tira').innerHTML='';sigJ='';
   const g=(k,l)=>'<div><label>'+esc(tr(k==='lang'?'idioma':k==='modo'?'modo':k==='dur'?'dur':k==='puls'?'puls':'neq'))+'</label>'+l.map(([v,t])=>'<button data-k="'+k+'" data-v="'+v+'" class="'+(String(S[k])===String(v)?'on':'')+'" aria-pressed="'+(String(S[k])===String(v))+'">'+esc(t)+'</button>').join('')+'</div>';
-  cen.className='ancho';cen.style.height='';$('#fondo').classList.add('suave');
+  cen.className='ancho';$('#fondo').classList.add('suave');
   cen.innerHTML='<div class="lob"><div class="qr">'+qrSvg()+'<p><b>'+esc(tr('escanea'))+'</b></p></div><div><div class="js"></div><div class="cfg">'+(TXT.ca?g('lang',[['es','Castellano'],['ca','Català']]):'')+g('dur',[[30,tr('d30')],[50,tr('d50')],[5,tr('d5')]])+g('modo',[['ind',tr('ind')],['eq',tr('eq')]].concat())+(S.modo==='eq'?g('neq',[[2,'2'],[3,'3'],[4,'4']]):'')+g('puls',[['todo',tr('p_todo')],['color',tr('p_color')],['rojo',tr('p_rojo')]])+'<p>'+esc(tr('pd_'+S.puls))+'</p></div><div style="margin-top:14px;display:flex;align-items:center;gap:24px"><button class="gordo" id="emp">'+esc(tr('empezar'))+'</button><span id="solo" style="font-size:22px;flex:1"></span></div></div></div>';
-  cen.style.height='780px';cen.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=['dur','neq'].includes(k)?+b.dataset.v:b.dataset.v;if(k==='neq'||k==='modo')S.pl.forEach((p,i)=>p.tm=i%S.neq);LG.l=S.lang;document.documentElement.lang=S.lang;save();pushState(1);tvLobby()});
-  $('#emp').onclick=()=>{cen.style.height='';empieza()};tvLobbyJ()}
+  $('#stage').classList.add('sala');cen.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=['dur','neq'].includes(k)?+b.dataset.v:b.dataset.v;if(k==='neq'||k==='modo')S.pl.forEach((p,i)=>p.tm=i%S.neq);LG.l=S.lang;document.documentElement.lang=S.lang;save();pushState(1);tvLobby()});
+  $('#emp').onclick=()=>{$('#stage').classList.remove('sala');globo('');empieza()};tvLobbyJ()}
 function tvLobbyJ(){const e=cen.querySelector('.js');if(!e)return;const l=S.pl;e.innerHTML=l.map(p=>'<div class="x'+eqc(p)+'" style="'+(alive(p.u)?'':'opacity:.45')+'">'+av(p.u)+'<span>'+(p.dj?'🎧 ':'')+esc(p.n)+'</span></div>').join('')||'<p style="grid-column:1/-1;font-size:32px;padding:40px 0">'+esc(tr('faltan'))+'</p>';$('#emp').disabled=!l.length;$('#solo').textContent=l.length===1?tr('contra'):l.length?l.length+' '+tr('jugadores'):''}
 /* ---------- pausa y menú ---------- */
 function tvPausa(){$('#velo').classList.toggle('on',paused);$('#velo').textContent=tr('pausa')}

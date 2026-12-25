@@ -18,6 +18,8 @@ r_dedo|¡Dedo veloz! El primero que pulse el botón rojo, contesta. Si falla, pi
 r_dedo|¡Dedo veloz! Pulsad el rojo antes que nadie. Ojo: pulsar sin saber la respuesta es de valientes. O de mi primo, la campana de Murcia.
 r_robo|¡Manos largas! Contestáis todos, y el más rápido en acertar le roba puntos a quien quiera. Es legal. Lo ha dicho el becario.
 r_robo|Ronda de ¡manos largas! El más rápido roba puntos a otro. Mirad a la persona de al lado. Exacto. A esa.
+r_robo2|¡Vuelven las manos largas! Quien se creía a salvo, que esconda los puntos debajo del cojín.
+r_robo2|¡Manos largas, segunda parte! Es la hora de la venganza. En familia, que es donde mejor sale.
 r_dj|¡Dale al play! Quien lleva la música pone una canción, y los demás adivináis. Está prohibido cantar. Bueno, está desaconsejado.
 r_dj|¡Dale al play! Suena una canción y vosotros la reconocéis. Yo no canto. La última vez, Paquita dejó de dar leche.
 r_dj_no|Hoy no tenemos a nadie poniendo música, así que cambio de planes. El becario está llorando, pero se le pasará.
@@ -240,7 +242,7 @@ algunos|¡Vamos! Quien haya fallado, que respire, que quedan preguntas para fall
 algunos|Reparto de puntos hecho. Si alguien quiere llorar, el sofá es suyo.
 bien_rapido|¡Eso no es un dedo, es un relámpago!
 bien_rapido|¡Ha contestado antes de que yo cogiera aire!
-bien_rapido|¡Quien más corre! Que alguien compruebe si lleva cafeína.
+bien_rapido|¡Cómo corre! Que alguien compruebe si lleva cafeína.
 bien_rapido|¡Visto y no visto! Bueno, visto. Y anotado.
 bien_rapido|¡Veloz como la abuela cuando oye «hay que recoger»!
 bien_rapido|¡Un cohete! ¡Propina para esa mesa!

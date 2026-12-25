@@ -57,9 +57,9 @@ function form(){const T=mando(),mio=T.find(x=>x.u===yo.u),ocup=new Set(T.filter(
 function lobby(p,T){const otro=T.find(x=>x.dj&&x.u!==p.u);app.innerHTML='<div class="cent">'+img(p.c,'g')+'<h1>'+esc(tr('mespera'))+'</h1><p>'+esc(tr('mespera2'))+'</p>'+(st.eq?'<div class="eqb">'+Array.from({length:st.eq},(_,i)=>'<button class="eq'+i+(p.tm===i?' on':'')+'" data-t="'+i+'">'+esc(tr('equipos')[i])+'</button>').join('')+'</div>':'')+(otro?'':'<button class="tog'+(p.dj?' on':'')+'" id="dj"><span>🎧 '+esc(tr('mdj'))+'<small>'+esc(tr('mdj2'))+'</small></span><i></i></button>')+'<button class="gordo g" id="ed">'+esc(tr('mcambiar'))+'</button></div>';
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{yo.tm=+b.dataset.t;hola()});if($('#dj'))$('#dj').onclick=()=>{yo.dj=!p.dj;guarda();yo.tm=p.tm;hola()};$('#ed').onclick=()=>{edita=true;yo.tm=p.tm;pinta()}}
 const tBar='<div class="tpo"><b></b></div>';
-function barra(q){const b=app.querySelector('.tpo b');clearInterval(tm);const f=()=>{if(b)b.style.transform='scaleX('+Math.max(0,Math.min(1,(q.t1-ahora())/(q.t1-q.t0)))+')';luzt(q)};f();tm=setInterval(f,80)}
+function barra(q){const b=app.querySelector('.tpo b');clearInterval(tm);const f=()=>{if(st&&st.q&&st.q.id===q.id)q=st.q;if(b)b.style.transform='scaleX('+Math.max(0,Math.min(1,(q.t1-ahora())/(q.t1-q.t0)))+')';luzt(q)};f();tm=setInterval(f,80)}
 const luz=(sp,t)=>t<sp.t0?null:sp.ord[Math.floor((t-sp.t0)/sp.st)%sp.ord.length];let luzN=null;
-function luzt(q){if(!q.sp)return;const e=$('#luz');if(!e)return;let l=luz(q.sp,ahora());if(q.hide&&q.hide[yo.u]===l)l=null;if(l===luzN&&e.dataset.k)return;luzN=l;e.dataset.k=1;e.className='luzt '+(l==null?'':'o'+l);e.textContent=l==null?'…':'ABCD'[l]+'. '+txo(q,l)}
+function luzt(q){if(!q.sp)return;const e=$('#luz');if(!e)return;let l=luz(q.sp,ahora());if(q.hide&&q.hide[yo.u]===l)l=null;if(l===luzN&&e.dataset.k)return;luzN=l;e.dataset.k=1;e.className='luzt '+(l==null?'':'o'+l);e.textContent=l==null?'…':'ABCD'[l]+'. '+txo(q,l);const b=$('#bz');if(b){b.disabled=l==null;b.firstChild.textContent=l==null?tr('mverdespulsa'):tr('mpulsa')}}
 const txo=(q,i)=>{const f=(q.fx&&q.fx[yo.u])||[];return f.includes('vocales')?q.o[i].replace(/[aeiouáéíóúàèòïü]/gi,'·'):q.o[i]};
 const pulsa=(e,f)=>{e.onpointerdown=ev=>{if(ev.button)return;ev.preventDefault();f()};e.onclick=f};
 function control(q,p,T){const cab=(t,s)=>'<div class="pre">'+(s?'<small>'+esc(s)+'</small>':'')+esc(t)+'</div>',f=(q.fx&&q.fx[p.u])||[];luzN=null;
@@ -71,7 +71,7 @@ function control(q,p,T){const cab=(t,s)=>'<div class="pre">'+(s?'<small>'+esc(s)
     else{app.innerHTML='<div class="cent">'+img(p.c,'g')+'<h1>'+esc(tr('buscadj'))+'</h1><button class="gordo g" id="oi">'+esc(tr('moigo'))+'</button></div>';$('#oi').onclick=()=>manda(1)}return}
   // cuatro colores, o el botón rojo con las respuestas que se van encendiendo
   const md=q.md==='falla'?tr('mfalla'):q.md==='lento'?tr('mlento'):q.ti,h=q.hide&&q.hide[p.u];
-  if(q.sp){app.innerHTML=cab(q.tx,md)+'<div id="luz"></div><div class="ops uno"><button class="rojo" id="bz"><span>'+esc(tr('mpulsa'))+'</span></button></div>'+tBar;pulsa($('#bz'),()=>{const l=luz(q.sp,ahora());if(l==null||luzN==null)return;manda(luzN)})}
+  if(q.sp){app.innerHTML=cab(q.tx,md)+'<div id="luz"></div><div class="ops uno"><button class="rojo" id="bz"><span>'+esc(tr('mpulsa'))+'</span></button></div>'+tBar;pulsa($('#bz'),()=>{if(luzN!=null)manda(luzN)})}
   else{app.innerHTML=cab(q.tx,md)+'<div class="ops'+(q.o.length<3?' uno':'')+'">'+q.o.map((t,i)=>'<button class="op o'+i+(h===i?' hid':'')+'" data-i="'+i+'"><u>'+'ABCD'[i]+'</u>'+esc(txo(q,i))+'</button>').join('')+'</div>'+tBar;const t0=Date.now(),guarda=st.puls==='todo'&&q.w&&q.w.length===1?280:0;app.querySelectorAll('[data-i]').forEach(b=>pulsa(b,()=>{if(Date.now()-t0>=guarda)manda(+b.dataset.i)}))}
   barra(q);const O=app.querySelector('.ops');
   if(f.includes('terremoto')&&!q.sp){const l=[...O.children];const mv=()=>{shuffle([0,1,2,3]).forEach((o,i)=>{if(l[i])l[i].style.order=o})};mv();let k=0;const t=setInterval(()=>{if(++k>5||!O.isConnected)clearInterval(t);else mv()},1300)}

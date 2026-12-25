@@ -83,7 +83,7 @@ dep|2|Quin corredor jamaicà té el rècord dels cent metres?|Usain Bolt|Carl Le
 dep|3|Quina selecció va guanyar el primer Mundial de futbol, el 1930?|Uruguai|Brasil|Argentina|Itàlia|
 dep|3|En quin esport destaca Carolina Marín?|Bàdminton|Esgrima|Natació|Judo|
 dep|2|Quin esport es practica a Wimbledon?|Tennis|Criquet|Rugbi|Polo|
-dep|1|Què s'ha de fer caure amb la bola al joc de les bitlles?|Les bitlles|Els bolis|Les porteries|Els dards|
+dep|1|Què s'ha de fer caure amb la bola a la bolera?|Les bitlles|Els bolis|Les porteries|Els dards|
 dep|3|Quants punts val un assaig al rugbi a quinze?|Cinc|Tres|Set|Sis|
 dep|2|Com es diu l'estadi de l'Athletic Club de Bilbao?|San Mamés|Anoeta|Mendizorroza|El Sadar|
 # --- GEOGRAFÍA
@@ -226,7 +226,7 @@ len|2|Què vol dir «ser bufar i fer ampolles»?|Ser molt fàcil|Tenir set|Estar
 len|2|Què vol dir «prendre el pèl»?|Burlar-se d'algú|Anar a la perruqueria|Quedar-se calb|Robar alguna cosa|
 len|2|Quina paraula es llegeix igual al dret i al revés?|Anna|Cargol|Finestra|Truita|
 len|2|Quin és el contrari d'«efímer»?|Durador|Ràpid|Petit|Bonic|
-len|2|Com s'escriu això taronja que mengen els conills?|Pastanaga|Pastenaga|Pestanaga|Pastanagga|
+len|2|Com s'escriu això taronja que mengen els conills?|Pastanaga|Pastanagua|Pestanaga|Pastanagga|
 len|2|Com s'escriu el que fa una esponja amb l'aigua?|Absorbir|Absorvir|Apsorbir|Assorvir|
 len|2|Com es diu «papallona» en anglès?|Butterfly|Dragonfly|Ladybug|Beetle|
 len|2|Com es diu «gràcies» en italià?|Grazie|Merci|Danke|Obrigado|
