@@ -4,8 +4,8 @@ const {chromium}=require('playwright');const [N=3,DUR=5,PU='todo',MO='ind',VEL=6
 const B='http://localhost:8100/al-reves-prueba/'+(process.env.PAG||'')+'?pc=0&vel='+VEL+'&relay='+encodeURIComponent('http://localhost:8100/relay')+'&mq='+encodeURIComponent('ws://localhost:9101,ws://localhost:9102');
 (async()=>{const b=await chromium.launch(),err=[],t0=Date.now();const ctx=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<500});const p=await c.newPage();p.on('pageerror',e=>err.push((w>500?'tele: ':'móvil: ')+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))err.push('consola: '+m.text())});return p};
 const H=await ctx(1600,900);await H.goto(B);H.setDefaultTimeout(8000);await H.click('#go');for(const [k,v] of [['dur',DUR],['modo',MO],['puls',PU]].concat(LANG==='ca'?[['lang','ca']]:[]))await H.click(`[data-k="${k}"][data-v="${v}"]`);
-const url=await H.evaluate(()=>urlM()),G=[];
-for(let i=0;i<+N;i++){const g=await ctx(390,844);await g.goto(url);await g.waitForSelector('#nom');await g.fill('#nom','Jug '+(i+1));if(i===2)await g.click('#pk');await g.click('#ent');await g.waitForSelector('#ed',{timeout:9000});if(i===0&&+N>1)await g.click('#dj');G.push(g)}
+const url=await H.evaluate(()=>window.urlMando?urlMando():urlM()),G=[];
+for(let i=0;i<+N;i++){const g=await ctx(390,844);await g.goto(url);await g.waitForSelector('#nom');await g.fill('#nom','Jug '+(i+1));if(i===2)await g.click('#pk');await g.click('#ent');await g.waitForSelector('#ed',{timeout:9000});if(i===0&&+N>1&&!process.env.PAG)await g.click('#dj');G.push(g)}
 if(CAP)await H.screenshot({path:CAP+'/00-sala.png'});await H.waitForTimeout(400);await H.click('#emp');
 const vist={},uso={},reg=[];let fin=false;
 const bucle=async(g,i)=>{while(!fin){try{const r=await g.evaluate(async i=>{const q=st&&st.q;if(!q)return null;const s=document.querySelector('.siesta');if(s){s.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));return null}

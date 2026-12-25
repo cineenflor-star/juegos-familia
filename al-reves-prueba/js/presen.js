@@ -6,8 +6,8 @@ PRE.carga=Promise.all(Object.keys(PIEZAS).map(n=>new Promise((ok,no)=>{const i=n
 (()=>{'use strict';
 const ENC={x:-110,y:-100,w:860,h:1000};// trozo del dibujo original que cabe en el lienzo, con sitio para levantar los brazos
 /* ---------- qué cara y qué gesto pide cada frase ---------- */
-const HUMOR=[[/^(hola_|adios|seguimos|lobby)/,'saludo'],[/^(chiste|algunos)/,'guasa'],[/^(olla_boom|error|prisa|final_doble)/,'susto'],[/^(mal_|m_|ninguno|tarde|ultimo|racha_mala|apuesta_ruina|nadie|r_dj_no|vf_mentira|robo_nadie|uno_falla|rebote)/,'pena'],
-  [/^(bien_|b_|todos|racha|robado|gana|lider|sube|mayoria_gana|meta|uno_solo|apuesta_gorda|pulsa|n_|vf_verdad|empate|olla_pasa)/,'fiesta'],[/^(olla_|roba_|faena_|apuesta_|dj_|pausa)/,'pillo'],[/^(r_|v_|hola2|hola3|temas|tabla)/,'explica'],[/^[qvm]\d/,'lee']];
+const HUMOR=[[/^(hola_|adios|seguimos|lobby|desfile)/,'saludo'],[/^(chiste|algunos|p_)/,'guasa'],[/^(olla_boom|error|prisa|final_doble)/,'susto'],[/^(mal_|m_|ninguno|tarde|ultimo|racha_mala|apuesta_ruina|nadie|r_dj_no|vf_mentira|robo_nadie|uno_falla|rebote)/,'pena'],
+  [/^(bien_|b_|dificil_bien|todos|racha|robado|gana|lider|sube|mayoria_gana|meta|uno_solo|apuesta_gorda|pulsa|n_|vf_verdad|empate|olla_pasa)/,'fiesta'],[/^(dificil|olla_|roba_|faena_|apuesta_|dj_|pausa)/,'pillo'],[/^(r_|v_|hola2|hola3|temas|tabla)/,'explica'],[/^[qvm]\d/,'lee']];
 const humor=k=>(HUMOR.find(x=>x[0].test(k))||[0,'normal'])[1];
 function presenDice(k){const h=humor(k);PRE.clave=k;PRE.emo=h;PRE.emoFin=Date.now()+20000;
   presenGesto({saludo:/^hola_/.test(k)?'entra':'sombrero',fiesta:rnd(['salto','brazos','sombrero']),pena:rnd(['no','hombros','no']),susto:'susto',guasa:rnd(['hombros','inclina']),pillo:'inclina',explica:'senala',lee:'lee'}[h]||'hombros')}

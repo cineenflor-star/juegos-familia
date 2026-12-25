@@ -4,7 +4,7 @@ Se puede cortar y repetir: solo hace lo que falta.
   voz2.py acaba es VOZ       ce y zeta, comprobación con Whisper, mp3 en voz2/es; borra las tomas malas para repetirlas"""
 import sys,os,json,re,time,hashlib,difflib,subprocess,numpy as np
 sys.path.insert(0,'/tmp/w');A=os.path.dirname(os.path.abspath(__file__));R=A+'/../../al-reves-prueba'
-def js(f,p):return json.loads(open(f'{R}/datos/{f}',encoding='utf8').read()[len(p):].rstrip().rstrip(';'))
+def js(f,p):return json.loads(open(f'{R}/datos/nueva/{f}',encoding='utf8').read()[len(p):].rstrip().rstrip(';'))
 D,G=js('preguntas.js','const DATOS='),js('guion.js','const GUION=')
 SUB={'es':[(r'«|»',''),(r'\bE\.T\.','i ti'),(r'C-3PO','ce tres pe o'),(r"Hips Don't Lie",'jips dont lai'),(r'\bQueen\b','Cuin'),(r'\bShrek\b','Shrec'),(r'\bFe\b','efe e'),(r'\bScala\b','Escala')],'ca':[(r'«|»',''),(r'\bE\.T\.','i ti'),(r'C-3PO','ce tres pe o'),(r'\bFe\b','efa e')]}
 def lista(L):
@@ -28,21 +28,21 @@ if __name__=='__main__':
     m=sys.argv[1]
     if m=='crea':
         import soundfile as sf;n=sys.argv[3];PP,NP=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (0,1);sys.argv=['x'];exec(open('/tmp/w/qb.py').read().split("if __name__")[0]);O=f'/tmp/w/raw_{n}';os.makedirs(O,exist_ok=True);torch.set_num_threads(4//NP);mod=globals()['m'];p=voz(n)
-        L=[x for x in lista('es')[PP::NP] if not os.path.exists(f'{O}/{x[0]}.{x[2]}.wav')];g=[x for x in L if not re.match(r'(q|v|m)\d',x[0])];q=[x for x in L if x not in g]
+        L=[x for x in lista('es')[PP::NP] if not os.path.exists(f'{O}/{x[2]}.wav')];g=[x for x in L if not re.match(r'(q|v|m)\d',x[0])];q=[x for x in L if x not in g]
         B=[]
         for l in (g,q):
-            for i in range(0,len(l),48):
-                s=sorted(l[i:i+48],key=lambda x:len(x[1]));B+=[s[j:j+8] for j in range(0,len(s),8)]
+            for i in range(0,len(l),64):
+                s=sorted(l[i:i+64],key=lambda x:len(x[1]));B+=[s[j:j+8] for j in range(0,len(s),8)]
         B=B[:int(os.environ.get('TANDAS',999))];a=time.time();h=0
         for b in B:
             w,sr=mod.generate_voice_clone(text=[x[1] for x in b],language=['Spanish']*len(b),voice_clone_prompt=p*len(b),max_new_tokens=int(24+max(len(x[1]) for x in b)*1.2))
-            for x,y in zip(b,w):sf.write(f'{O}/{x[0]}.{x[2]}.wav',y,sr)
-            h+=len(b);print(h,'/',len(L),round(sum(len(y) for y in w)/sr),'s de voz en',round(time.time()-a),'s',flush=True)
+            for x,y in zip(b,w):sf.write(f'{O}/{x[2]}.wav',y,sr)
+            h+=len(b);print(h,'/',len(L),round(sum(len(y) for y in w)/sr),'s de voz en',round(time.time()-a),'s, decodificar',round(TD[0]),flush=True)
         print('FIN'+str(len(L)-h),flush=True)
     if m=='acaba':
         import librosa;n=sys.argv[3];import ceta as CE;ceta=CE.ceta;import torch;torch.set_num_threads(2);oye=oidor('es',2);O=f'/tmp/w/raw_{n}';S=f'{R}/voz2/es';os.makedirs(S,exist_ok=True);E=f'/tmp/w/est_{n}.json';est=json.load(open(E)) if os.path.exists(E) else {};c=0
         for k,t,h in lista('es'):
-            f=f'{O}/{k}.{h}.wav'
+            f=f'{O}/{h}.wav'
             if not os.path.exists(f):continue
             v=est.get(k,{})
             if v.get('h')==h and v.get('mt')==os.path.getmtime(f):continue
