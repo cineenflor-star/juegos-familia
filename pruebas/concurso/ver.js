@@ -2,7 +2,7 @@
 const {chromium,devices}=require('playwright');const [L='es',PU='todo',V=6]=process.argv.slice(2);
 (async()=>{const b=await chromium.launch(),c=await b.newContext({...devices['iPhone 13']}),p=await c.newPage(),err=[];p.on('pageerror',e=>err.push(e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>m.type()==='error'&&err.push('consola '+m.text()));
 let fuera=[];p.on('request',r=>{if(!/localhost|^blob|^data/.test(r.url()))fuera.push(r.url())});p.on('websocket',w=>fuera.push(w.url()));
-await p.goto('http://localhost:8100/al-reves-prueba/ver.html?vel='+V);await p.tap('#ya');if(L==='ca')await p.tap('#len');await p.tap('[data-p=ron]');for(let i=0;i<['todo','color','rojo'].indexOf(PU);i++)await p.tap('#pul');
+await p.goto('http://localhost:8100/al-reves-prueba/ver.html?vel='+V);await p.tap('#ya');await p.tap('[data-p=ron]');for(let i=0;i<['todo','color','rojo'].indexOf(PU);i++)await p.tap('#pul');
 const g=()=>p.frames().find(x=>x.url().includes('movil.html'));let n=0,ok=0;const out=[];
 for(const r of await p.evaluate(()=>RON)){await p.tap(`[data-r=${r}]`);const t=Date.now();let fin=false;while(Date.now()-t<60000){
   fin=await p.evaluate(()=>S.sc==='fin'&&!!document.querySelector('#otra')||/Fin de la muestra/.test(cen.textContent));if(fin)break;

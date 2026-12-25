@@ -1,0 +1,200 @@
+# tema|nivel|pregunta|correcta|mal|mal|mal|dato opcional   (se suman a preguntas.txt)
+# --- MÚSICA
+mus|2|¿Qué grupo británico publicó el disco «The Dark Side of the Moon»?|Pink Floyd|Led Zeppelin|Genesis|Deep Purple|
+mus|3|¿Quién compuso «El lago de los cisnes»?|Chaikovski|Rajmáninov|Stravinski|Dvořák|
+mus|3|¿Quién compuso la ópera «La flauta mágica»?|Mozart|Rossini|Verdi|Haydn|
+mus|2|¿Qué cantante británica publicó los discos «19», «21» y «25»?|Adele|Dua Lipa|Amy Winehouse|Ellie Goulding|Son las edades que tenía al escribirlos.
+mus|2|¿De qué país es la música reggae?|Jamaica|Cuba|Brasil|Trinidad y Tobago|
+mus|2|¿Cómo se llamaba el grupo de Alaska que cantaba «A quién le importa»?|Dinarama|Mecano|Radio Futura|Golpes Bajos|
+mus|3|¿Qué músico de jazz era conocido como «Satchmo»?|Louis Armstrong|Duke Ellington|Charlie Parker|Dizzy Gillespie|
+mus|3|¿Cuántas sinfonías numeradas compuso Beethoven?|Nueve|Cinco|Doce|Siete|
+mus|2|¿Qué voz es la más grave en un coro?|El bajo|El tenor|El barítono|El contralto|
+mus|2|¿Qué cantante escribió «Mediterráneo»?|Joan Manuel Serrat|Joaquín Sabina|Víctor Manuel|Lluís Llach|
+mus|3|¿Qué grupo cantaba «Losing My Religion»?|R.E.M.|U2|The Cure|Oasis|
+mus|3|¿Qué instrumento tocaba Andrés Segovia?|La guitarra|El violonchelo|El piano|La trompa|
+mus|2|¿Qué país celebra el festival de San Remo?|Italia|Francia|Portugal|Suiza|
+mus|3|¿Qué significa «piano» en una partitura?|Suave|Rápido|Alegre|Fuerte|
+mus|2|¿Qué grupo formaban los hermanos Gallagher?|Oasis|Blur|Coldplay|The Verve|Con «formaban» y «hermanos» en la misma frase, mal rollo asegurado.
+mus|3|¿Qué ciudad es la cuna del fado?|Lisboa|Sevilla|Nápoles|Río de Janeiro|
+mus|2|¿Quién canta «Thriller»?|Michael Jackson|Prince|Stevie Wonder|Lionel Richie|
+mus|3|¿Qué compositor húngaro escribió las famosas «Rapsodias húngaras»?|Franz Liszt|Béla Bartók|Frédéric Chopin|Johannes Brahms|
+# --- CINE
+cin|2|¿Quién dirigió «Titanic» y «Avatar»?|James Cameron|Steven Spielberg|Ridley Scott|Peter Jackson|
+cin|2|¿Qué actor interpreta a Forrest Gump?|Tom Hanks|Tom Cruise|Kevin Costner|Robin Williams|
+cin|3|¿Quién dirigió «El padrino»?|Francis Ford Coppola|Martin Scorsese|Brian De Palma|Sergio Leone|
+cin|3|¿Quién dirigió «Pulp Fiction»?|Quentin Tarantino|Martin Scorsese|David Fincher|Guy Ritchie|
+cin|3|¿Qué película ganó once Óscar en 2004?|El retorno del rey|Gladiator|Titanic|Master and Commander|
+cin|2|¿Cómo se llama la rata cocinera de «Ratatouille»?|Remy|Linguini|Gusteau|Emile|
+cin|3|¿Quién interpretó al Joker en «El caballero oscuro»?|Heath Ledger|Joaquin Phoenix|Jack Nicholson|Jared Leto|
+cin|2|¿En qué película dicen «Hakuna matata»?|El rey león|Madagascar|Tarzán|El libro de la selva|
+cin|3|¿Qué director español ganó el Óscar con «Belle Époque»?|Fernando Trueba|José Luis Garci|Pedro Almodóvar|Luis Buñuel|
+cin|2|¿Qué actriz española ganó el Óscar por «Vicky Cristina Barcelona»?|Penélope Cruz|Maribel Verdú|Paz Vega|Carmen Maura|
+cin|3|¿Quién dirigió «Ladrón de bicicletas»?|Vittorio De Sica|Federico Fellini|Roberto Rossellini|Luchino Visconti|
+cin|2|¿Cómo se llama el dragón de «Cómo entrenar a tu dragón»?|Desdentao|Smaug|Mushu|Elliot|
+cin|3|¿Cuántos Óscar ganó «Titanic»?|Once|Siete|Nueve|Catorce|
+cin|3|¿Qué actor hizo de «El gran dictador»?|Charles Chaplin|Buster Keaton|Groucho Marx|Peter Sellers|
+cin|2|¿Qué color de piel tienen los habitantes de Pandora en «Avatar»?|Azul|Verde|Rojo|Violeta|
+cin|3|¿En qué ciudad se celebra el festival de cine que entrega la Concha de Oro?|San Sebastián|Málaga|Valladolid|Sitges|
+cin|3|¿Qué película de 2019 fue la primera en lengua no inglesa en ganar el Óscar a mejor película?|Parásitos|Roma|Dolor y gloria|La vida es bella|
+# --- SERIES
+ser|2|¿En qué serie se atraca la Fábrica Nacional de Moneda y Timbre con máscaras de Dalí?|La casa de papel|Vis a vis|El embarcadero|Los Serrano|
+ser|2|¿Cómo se llama la cafetería de «Friends»?|Central Perk|Monk's|Café Nervosa|MacLaren's|
+ser|2|¿Qué apellido tiene la familia protagonista de «Cuéntame cómo pasó»?|Alcántara|Serrano|Recio|Cuesta|
+ser|3|¿Qué asignatura enseñaba Walter White en «Breaking Bad»?|Química|Física|Biología|Matemáticas|
+ser|3|¿Cómo se llama el pueblo de «Stranger Things»?|Hawkins|Riverdale|Twin Peaks|Springfield|
+ser|3|¿Qué lema tiene la casa Stark en «Juego de tronos»?|Se acerca el invierno|Fuego y sangre|Oye mi rugido|Nuestra es la furia|
+ser|2|¿En qué calle está la comunidad de «Aquí no hay quien viva»?|Desengaño|Mayor|Embajadores|La Esperanza|Desengaño, 21. Existe de verdad y está en Madrid.
+ser|2|¿Qué juego infantil es el primero de «El juego del calamar»?|Luz roja, luz verde|La cuerda|Las canicas|El pañuelo|
+ser|2|¿Cómo se llama el dueño del bar de «Los Simpson»?|Moe|Barney|Apu|Lenny|
+ser|3|¿Qué doctor cojea y siempre acierta el diagnóstico raro?|House|Shepherd|Vilches|Ross|
+ser|2|¿Qué bebida toma sin parar Homer Simpson?|Cerveza Duff|Batido de fresa|Zumo de naranja|Café helado|
+ser|3|¿Qué actor da vida al Profesor en «La casa de papel»?|Álvaro Morte|Pedro Alonso|Miguel Herrán|Jaime Lorente|
+ser|3|¿Cuántas temporadas tiene «Friends»?|Diez|Siete|Ocho|Doce|
+ser|2|¿Qué familia de la tele tiene una mano suelta llamada Cosa?|Los Addams|Los Monster|Los Picapiedra|Los Jetson|
+ser|2|¿Dónde trabaja Pedro Picapiedra?|En una cantera|En un banco|En una granja|En una escuela|
+ser|3|¿Qué ciudad es el escenario principal de «Peaky Blinders»?|Birmingham|Londres|Liverpool|Glasgow|
+ser|2|¿Qué superhéroe torpe decía «no contaban con mi astucia»?|El Chapulín Colorado|El Chavo del Ocho|El Hombre Hormiga|El Zorro|
+ser|3|¿En qué serie sale el Ministerio donde trabajan Amelia, Alonso y Julián?|El Ministerio del Tiempo|Águila Roja|Isabel|Las chicas del cable|
+# --- DEPORTES
+dep|3|¿En qué ciudad se celebraron los Juegos Olímpicos del año 2000?|Sídney|Atlanta|Atenas|Pekín|
+dep|3|¿Cuántos puntos vale un «touchdown» en fútbol americano?|Seis|Siete|Tres|Cinco|El séptimo se gana aparte, con la patada.
+dep|2|¿En qué deporte se usa una red, una pala y se saca por debajo?|Pádel|Tenis|Frontón|Bádminton|
+dep|3|¿Qué ciclista belga era «el Caníbal»?|Eddy Merckx|Jacques Anquetil|Bernard Hinault|Fausto Coppi|
+dep|2|¿Qué selección ganó el Mundial de fútbol de 2022?|Argentina|Francia|Croacia|Brasil|
+dep|3|¿Qué nadador ha ganado más medallas olímpicas?|Michael Phelps|Mark Spitz|Ian Thorpe|Caeleb Dressel|Veintiocho. Se le doblará la estantería.
+dep|2|¿Cuántos hoyos tiene un campo de golf completo?|Dieciocho|Doce|Nueve|Veinte|
+dep|3|¿Qué tenista española ganó tres veces Roland Garros?|Arantxa Sánchez Vicario|Conchita Martínez|Garbiñe Muguruza|Carla Suárez|En 1989, 1994 y 1998.
+dep|3|¿En qué deporte se compite por la Ryder Cup?|Golf|Vela|Polo|Tenis|
+dep|2|¿Cómo se llama el golpe de tenis en el que la pelota pasa muy alta por encima del rival?|Globo|Dejada|Revés|Volea|
+dep|3|¿Qué futbolista marcó «la mano de Dios»?|Maradona|Pelé|Messi|Kempes|Contra Inglaterra, en 1986.
+dep|3|¿Cuántos metros mide de largo una piscina olímpica?|Cincuenta|Veinticinco|Cien|Setenta y cinco|
+dep|2|¿Qué español ganó Wimbledon en 2023?|Carlos Alcaraz|Rafa Nadal|Pablo Carreño|Roberto Bautista|
+dep|3|¿En qué arte marcial se usa una espada de bambú?|Kendo|Aikido|Judo|Karate|
+dep|2|¿Qué equipo juega en el Camp Nou?|Barcelona|Espanyol|Valencia|Girona|
+dep|3|¿Quién fue el primer español en ganar el Tour de Francia?|Federico Martín Bahamontes|Luis Ocaña|Miguel Induráin|Pedro Delgado|En 1959. Le llamaban «el Águila de Toledo».
+dep|3|¿Cuántas pruebas tiene un decatlón?|Diez|Siete|Doce|Cinco|
+# --- GEOGRAFÍA
+geo|3|¿Cuál es la capital de Nueva Zelanda?|Wellington|Auckland|Christchurch|Sídney|
+geo|3|¿Cuál es la capital de Marruecos?|Rabat|Casablanca|Marrakech|Fez|
+geo|3|¿Cuál es la capital de Brasil?|Brasilia|Río de Janeiro|São Paulo|Salvador|
+geo|3|¿Cuál es el lago más profundo del mundo?|Baikal|Victoria|Titicaca|Superior|Está en Siberia. No es de darse un chapuzón.
+geo|3|¿Qué país de África tiene más habitantes?|Nigeria|Egipto|Etiopía|Sudáfrica|
+geo|2|¿Cuál es la montaña más alta del mundo?|El Everest|El K2|El Aconcagua|El Kilimanjaro|
+geo|2|¿En qué océano están las islas Canarias?|Atlántico|Índico|Pacífico|Ártico|
+geo|3|¿Qué dos países comparten la isla de La Española?|Haití y República Dominicana|Cuba y Jamaica|Puerto Rico y Haití|Cuba y República Dominicana|
+geo|3|¿Cuál es el río más largo de la península ibérica?|El Tajo|El Ebro|El Duero|El Guadiana|
+geo|2|¿Qué país tiene una hoja de arce en la bandera?|Canadá|Finlandia|Suiza|Irlanda|
+geo|3|¿En qué país está la región de Transilvania?|Rumanía|Hungría|Bulgaria|Serbia|
+geo|2|¿Cuál es la capital de Grecia?|Atenas|Tesalónica|Esparta|Corinto|
+geo|3|¿Qué ciudad fue antes Constantinopla y Bizancio?|Estambul|Atenas|Ankara|El Cairo|
+geo|3|¿Cuál es la capital de Noruega?|Oslo|Bergen|Estocolmo|Copenhague|
+geo|2|¿Qué cordillera separa España de Francia?|Los Pirineos|Los Alpes|Los Picos de Europa|El Sistema Ibérico|
+geo|3|¿En cuántos continentes tiene territorio Turquía?|En dos|En uno|En tres|En cuatro|En Europa y en Asia.
+geo|3|¿Cuál es el desierto cálido más grande del mundo?|El Sáhara|El Gobi|El Kalahari|El de Atacama|
+geo|3|¿Qué provincia española tiene más municipios?|Burgos|Barcelona|Salamanca|Madrid|Trescientos setenta y uno.
+# --- CIENCIA Y NATURALEZA
+nat|3|¿Qué gas es el más abundante en el aire que respiramos?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón|El setenta y ocho por ciento.
+nat|3|¿Cuál es el único mamífero que puede volar de verdad?|El murciélago|La ardilla voladora|El colugo|El petauro|Los demás planean y presumen.
+nat|3|¿Qué científica descubrió el radio y el polonio?|Marie Curie|Rosalind Franklin|Ada Lovelace|Lise Meitner|Junto a su marido, Pierre.
+nat|3|¿Cuál es el metal líquido a temperatura ambiente?|El mercurio|El plomo|El estaño|El litio|
+nat|3|¿Cuántos cromosomas tiene normalmente una persona?|Cuarenta y seis|Veintitrés|Treinta y dos|Sesenta y cuatro|
+nat|2|¿Qué planeta tiene los anillos más famosos?|Saturno|Marte|Venus|Mercurio|
+nat|3|¿Quién descubrió la penicilina?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner|
+nat|3|¿Qué parte del ojo le da el color?|El iris|La córnea|La retina|El cristalino|
+nat|3|¿Cuál es el elemento químico número uno?|El hidrógeno|El helio|El oxígeno|El carbono|
+nat|2|¿Qué animal cambia de color y mueve los ojos por separado?|El camaleón|La iguana|El tucán|La salamandra|
+nat|3|¿Qué científico español ganó el Nobel por estudiar las neuronas?|Santiago Ramón y Cajal|Severo Ochoa|Gregorio Marañón|Isaac Peral|
+nat|3|¿Cuál es el hueso más pequeño del cuerpo?|El estribo|El yunque|El martillo|El radio|Está dentro del oído.
+nat|2|¿Qué tipo de animal es una salamandra?|Un anfibio|Un reptil|Un pez|Un insecto|
+nat|3|¿Qué órgano produce la insulina?|El páncreas|El hígado|El riñón|El bazo|
+nat|3|¿Cuánto tarda, más o menos, la luz del Sol en llegar a la Tierra?|Ocho minutos|Ocho segundos|Ocho horas|Un día|
+nat|2|¿Cómo se llama el científico que estudia los volcanes?|Vulcanólogo|Meteorólogo|Astrónomo|Botánico|
+nat|3|¿Qué mamífero pone huevos?|El ornitorrinco|El canguro|El koala|El murciélago|
+nat|3|¿Cuál es la fórmula de la sal de mesa?|NaCl|H2O|CO2|KCl|
+nat|3|¿Qué planeta es el más caliente del sistema solar?|Venus|Mercurio|Marte|Júpiter|Mercurio está más cerca, pero Venus se abriga más.
+# --- HISTORIA
+his|3|¿Quién fue el primer emperador romano?|Augusto|Julio César|Nerón|Trajano|
+his|3|¿Qué presidente de Estados Unidos firmó la Proclamación de Emancipación de los esclavos?|Abraham Lincoln|George Washington|Thomas Jefferson|Ulysses Grant|
+his|2|¿En qué ciudad cayó la primera bomba atómica lanzada en una guerra?|Hiroshima|Nagasaki|Tokio|Osaka|
+his|3|¿Qué marinero terminó la primera vuelta al mundo que empezó Magallanes?|Juan Sebastián Elcano|Vasco de Gama|Américo Vespucio|Cristóbal Colón|
+his|3|¿En qué año se aprobó la Constitución española actual?|1978|1975|1982|1969|
+his|3|¿Qué ciudad quedó enterrada por el Vesubio?|Pompeya|Siracusa|Cartago|Rávena|
+his|3|¿Quién lideró la independencia de la India con protestas pacíficas?|Mahatma Gandhi|Nelson Mandela|Martin Luther King|Dalái Lama|
+his|2|¿Qué reina egipcia tuvo un romance con Marco Antonio?|Cleopatra|Nefertiti|Hatshepsut|Isis|
+his|3|¿Qué pueblo nórdico llegó a América antes que Colón?|Los vikingos|Los hunos|Los visigodos|Los fenicios|
+his|3|¿Quién inventó la imprenta de tipos móviles en Europa?|Gutenberg|Leonardo da Vinci|Galileo|Copérnico|
+his|3|¿Cuál fue la capital del reino visigodo en Hispania?|Toledo|Córdoba|León|Mérida|
+his|3|¿En qué siglo fue la Revolución francesa?|En el dieciocho|En el diecisiete|En el diecinueve|En el dieciséis|
+his|3|¿Qué país regaló la Estatua de la Libertad a Estados Unidos?|Francia|Reino Unido|Italia|Países Bajos|
+his|2|¿Qué barco no era de Colón en su primer viaje?|El Titanic|La Pinta|La Niña|La Santa María|Alguien lo habrá dudado. Y está en esta sala.
+his|3|¿Quién fue la primera mujer en viajar al espacio?|Valentina Tereshkova|Sally Ride|Laika|Svetlana Savítskaya|Laika fue antes, pero no contestaba a la radio.
+# --- ARTE Y LIBROS
+art|2|¿Quién pintó «La noche estrellada»?|Van Gogh|Monet|Picasso|Cézanne|
+art|3|¿Quién pintó «El grito»?|Edvard Munch|Gustav Klimt|Vincent van Gogh|Paul Gauguin|
+art|3|¿Quién pintó «Los fusilamientos del 3 de mayo»?|Goya|Velázquez|El Greco|Sorolla|
+art|3|¿En qué ciudad está el museo Guggenheim más famoso de España?|Bilbao|Madrid|Valencia|Santander|
+art|2|¿Quién escribió «Harry Potter»?|J. K. Rowling|Agatha Christie|Suzanne Collins|Roald Dahl|
+art|3|¿Quién creó al detective Hércules Poirot?|Agatha Christie|Arthur Conan Doyle|Edgar Allan Poe|Georges Simenon|
+art|3|¿Quién escribió «Rimas y leyendas»?|Bécquer|Espronceda|Machado|Zorrilla|
+art|3|¿Quién esculpió el «David» de mármol que está en Florencia?|Miguel Ángel|Donatello|Bernini|Rafael|Sí, los cuatro suenan a tortuga. Bueno, tres.
+art|2|¿Cómo se llama la novia imaginaria de don Quijote?|Dulcinea|Melibea|Julieta|Doña Inés|
+art|3|¿Quién pintó relojes que se derriten?|Dalí|Miró|Picasso|Magritte|
+art|3|¿Quién escribió «El principito»?|Antoine de Saint-Exupéry|Julio Verne|Victor Hugo|Alejandro Dumas|
+art|3|¿En qué país vivía Ana Frank cuando escribió su diario?|Países Bajos|Alemania|Bélgica|Polonia|
+art|2|¿Quién escribió «La vuelta al mundo en ochenta días»?|Julio Verne|Mark Twain|H. G. Wells|Robert Louis Stevenson|
+art|3|¿Qué pintor llenó sus cuadros de playas valencianas y luz?|Joaquín Sorolla|José de Ribera|Francisco de Zurbarán|Ramón Casas|
+art|3|¿Qué novela empieza en un lugar de la Mancha?|Don Quijote|La Celestina|El Lazarillo|La Regenta|
+art|3|¿Quién escribió «La metamorfosis», donde un hombre despierta convertido en bicho?|Franz Kafka|Hermann Hesse|Thomas Mann|Albert Camus|El lunes de cualquiera.
+# --- TECNOLOGÍA E INVENTOS
+tec|2|¿Qué empresa fabrica el iPhone?|Apple|Samsung|Google|Nokia|
+tec|3|¿Quién fundó Microsoft junto a Paul Allen?|Bill Gates|Steve Jobs|Mark Zuckerberg|Elon Musk|
+tec|2|¿Qué significa la «w» repetida tres veces al empezar una web?|World Wide Web|World Web Work|Wide Web Wire|Web World Window|
+tec|3|¿Quién patentó el teléfono en 1876?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse|Meucci tuvo la idea antes. Pero no tuvo el dinero.
+tec|3|¿Cuántos bits tiene un byte?|Ocho|Diez|Cuatro|Dieciséis|
+tec|2|¿Qué fontanero con bigote es la estrella de Nintendo?|Mario|Sonic|Link|Pac-Man|
+tec|3|¿Qué español inventó el autogiro?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol|
+tec|3|¿Qué invento español consiste en un palo y un caramelo?|El Chupa Chups|El Magnum|El Calippo|El algodón de azúcar|Y el logotipo lo dibujó Dalí.
+tec|2|¿Qué videojuego consiste en encajar piezas que caen?|Tetris|Pac-Man|Pong|Space Invaders|
+tec|3|¿Qué hermanos volaron en el primer avión con motor?|Wright|Lumière|Montgolfier|Grimm|
+tec|3|¿Qué inventaron los hermanos Lumière?|El cinematógrafo|La bombilla|El fonógrafo|El globo|
+tec|2|¿Qué red social tenía un pajarito azul?|Twitter|Facebook|TikTok|Instagram|
+tec|3|¿En qué año salió el primer iPhone?|2007|2001|2004|2010|
+# --- COMIDA
+com|3|¿De qué está hecho el tofu?|De soja|De arroz|De leche de cabra|De trigo|
+com|3|¿Qué especia es la más cara del mundo?|El azafrán|La vainilla|La canela|El cardamomo|
+com|3|¿De qué país es la «feijoada»?|Brasil|Portugal|Italia|México|También hay una versión portuguesa, pero el plato nacional es el brasileño.
+com|2|¿De qué país es el «kimchi»?|Corea|Japón|Tailandia|Vietnam|
+com|3|¿De qué pescado son los huevos del caviar auténtico?|Esturión|Salmón|Trucha|Atún|
+com|1|¿Qué fruta era una pasa antes de arrugarse?|La uva|La ciruela|El higo|El albaricoque|
+com|3|¿Con qué se hace el auténtico «calçot» que se moja en salsa?|Con cebolla tierna|Con puerro|Con espárrago|Con apio|
+com|3|¿Qué queso italiano lleva el tiramisú?|Mascarpone|Ricotta|Mozzarella|Parmesano|
+com|2|¿Qué bebida se hace con uvas y burbujas en el Penedès?|Cava|Sidra|Champán|Lambrusco|
+com|3|¿De qué ciudad es típico el pan llamado «mollete», famoso en Málaga?|Antequera|Ronda|Marbella|Nerja|
+# --- PALABRAS
+len|3|¿Qué significa «procrastinar»?|Dejarlo para luego|Hablar demasiado|Comer deprisa|Mentir un poco|Esta la explico mañana.
+len|3|¿Qué palabra significa casi lo mismo que «perspicaz»?|Agudo|Torpe|Lento|Callado|
+len|3|¿Cuál de estas palabras viene del árabe?|Almohada|Ventana|Mesa|Puerta|
+len|3|¿Cuál de estas palabras lleva tilde?|Difícil|Examen|Joven|Imagen|
+len|3|¿Qué es un «hapax»?|Una palabra que aparece una sola vez|Un pescado de roca|Un error de imprenta|Un tipo de sombrero|
+len|3|¿Qué figura literaria hay en «tus dientes son perlas»?|Metáfora|Hipérbole|Onomatopeya|Ironía|
+len|2|¿Cómo se dice «queso» en francés?|Fromage|Formaggio|Käse|Queijo|
+len|3|¿Qué lengua se habla en Brasil?|Portugués|Español|Brasileño|Francés|
+len|3|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Hidrofobia|
+len|3|¿Cuál es el plural correcto de «régimen»?|Regímenes|Régimenes|Regimenes|Régimens|
+len|2|¿Cómo sigue? «De tal palo...»|Tal astilla|Tal tortilla|Tal cepillo|Tal hoguera|
+len|2|¿Cómo sigue? «A río revuelto...»|Ganancia de pescadores|Zapatos mojados|Patos contentos|Barca en la orilla|
+len|3|¿Cómo se llama quien nace en Badajoz?|Pacense|Badajocense|Bajadense|Pajareño|
+# --- UN POCO DE TODO
+gen|3|¿Cuánto es el quince por ciento de doscientos?|Treinta|Quince|Veinticinco|Cuarenta|
+gen|3|¿Cuál es el siguiente número? Uno, uno, dos, tres, cinco, ocho...|Trece|Diez|Once|Dieciséis|Cada número es la suma de los dos anteriores.
+gen|3|¿Cuántos grados suman los ángulos de un triángulo?|Ciento ochenta|Noventa|Trescientos sesenta|Doscientos|
+gen|3|¿Qué piedra preciosa es verde?|La esmeralda|El rubí|El zafiro|El topacio|
+gen|2|¿Cuántos ceros tiene un millón?|Seis|Cinco|Siete|Nueve|
+gen|3|¿Cuál es el número primo más pequeño?|Dos|Uno|Tres|Cero|El uno no cuenta. Está muy dolido.
+gen|3|Si un reloj marca las tres en punto, ¿qué ángulo forman las agujas?|Noventa grados|Cuarenta y cinco grados|Ciento veinte grados|Sesenta grados|
+gen|3|¿Qué moneda se usa en Japón?|El yen|El yuan|El won|El baht|
+gen|3|¿Cuántas estrellas tiene la bandera de la Unión Europea?|Doce|Quince|Veintisiete|Diez|No van con el número de países. Es un círculo perfecto.
+gen|3|¿Cuántos años son un lustro?|Cinco|Diez|Veinte|Cincuenta|
+gen|2|¿Qué piedra empieza siendo carbono y acaba en un anillo?|El diamante|La perla|El ámbar|El jade|
+gen|3|Tres gatos cazan tres ratones en tres minutos. ¿Cuántos gatos cazan cien ratones en cien minutos?|Tres|Cien|Treinta y tres|Diez|Los mismos tres, y sin horas extra.
+gen|3|¿Qué instrumento mide los terremotos?|El sismógrafo|El barómetro|El anemómetro|El altímetro|

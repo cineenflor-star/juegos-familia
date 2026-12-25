@@ -1,0 +1,76 @@
+/* Realización de la versión nueva: cabecera, desfile, cortinillas, focos, tensión y marcadores. Se carga después de tele.js.
+   Cambia cómo se cuenta la partida, no las reglas: puntos, turnos y respuestas siguen en juego.js. */
+{const st=$('#stage'),clase=(c,on)=>st.classList.toggle(c,!!on);
+/* ---------- decorado ---------- */
+$('#fondo').insertAdjacentHTML('beforeend','<div id="focos"><i></i><i></i><i></i><i></i><i></i></div><div id="suelo"></div>');
+st.insertAdjacentHTML('beforeend','<div id="destello"></div><div id="cortina">'+'<i></i>'.repeat(7)+'<div class="logo">'+LOGO+'</div></div>');
+$('#der').insertAdjacentHTML('beforebegin','<div id="dire"><i></i>'+esc(tr('directo'))+'</div>');
+const amb=c=>document.body.dataset.luz=c;amb('oro');
+const reanima=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
+const destello=c=>{const e=$('#destello');e.style.setProperty('--c',c);reanima(e,'ya')};
+function chispas(n,x,y,cs){if(document.hidden)return;const f=document.createDocumentFragment(),l=[];for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.28,r=160+Math.random()*420;e.className='chis';e.style.cssText='left:'+x+'px;top:'+y+'px;background:'+rnd(cs)+';--x:'+Math.cos(a)*r+'px;--y:'+(Math.sin(a)*r-120)+'px;animation-duration:'+(.7+Math.random()*.7)+'s';f.append(e);l.push(e)}st.append(f);setTimeout(()=>l.forEach(e=>e.remove()),1500)}
+const ORO=['#ffd45e','#fff3dc','#ff8a3c'],VERDE=['#7dffb0','#fff3dc','#ffd45e'];
+// cortinilla: tapa la pantalla, se cambia el contenido debajo y se abre
+async function cortina(){const e=$('#cortina');fx.barre();reanima(e,'pasa');setTimeout(()=>e.classList.remove('pasa'),1500);await sleep(620)}
+/* ---------- cada pantalla ---------- */
+const envuelve=(n,f)=>{const g=window[n];window[n]=function(...a){const r=g.apply(this,a);try{f(...a)}catch(e){console.error(e)}return r}};
+const DIF=new Set(DATOS.q.filter(q=>q.n===3).map(q=>q.id));
+envuelve('tvQ',(q,o)=>{const p=cen.querySelector('.pq');if(!p)return;p.insertAdjacentHTML('beforeend','<div class="reloj"><b></b></div>');if(DIF.has(q.id)&&!o.falla&&!o.doble){p.classList.add('dif');p.querySelector('small').insertAdjacentHTML('beforeend',' <em>'+esc(tr('dificil'))+'</em>')}
+  if(TVQ!==q.id){TVQ=q.id;cen.classList.remove('visto');clase('sus',0);amb(o.falla?'rojo':'azul')}else cen.classList.add('visto');
+  if(o.quien){amb('rojo');destello('#ff5a3c');const e=cen.querySelector('.dato');e.innerHTML='<div class="mando">'+av(o.quien)+'<b>'+esc(P(o.quien).n)+'</b></div>'}});
+let TVQ='';
+envuelve('tvTick',()=>{const c=cur,b=cen.querySelector('.reloj');if(!b)return;if(!c||c.fin||c.k==='dj'){b.classList.remove('on');return}if(paused)return;const s=Math.max(0,Math.ceil((c.t1-Date.now())/1000*VEL)),q=Math.max(0,Math.min(1,(c.t1-Date.now())/c.dur));
+  b.classList.add('on');if(b.dataset.s!==String(s)){b.dataset.s=s;b.firstChild.textContent=s;b.classList.toggle('ay',s<=5);if(s===5&&c.k==='op')aprieta(1.07)}b.style.setProperty('--q',q)});
+envuelve('tvFinPregunta',()=>aprieta(1));
+{const g=fx.redoble;fx.redoble=()=>{if(cen.querySelector('.op,.pq')){clase('sus',1);amb('negro')}g()}}
+envuelve('tvSol',(q,r)=>{clase('sus',0);const n=r.ok.length,t=n+r.ko.length+r.no.length;amb(n?'verde':'rojo');destello(n?'#5dff9f':'#ff3b2a');const e=cen.querySelector('.op.ok');if(e&&n){const x=e.offsetLeft+e.offsetWidth/2+cen.offsetLeft,y=e.offsetTop+e.offsetHeight/2+cen.offsetTop;chispas(26,x,y,VERDE)}
+  if(n&&n>=t/2)setTimeout(()=>fx.aplauso(),350)});
+// el marcador sube contando
+envuelve('deltas',(r,d)=>{Object.keys(d).forEach(u=>{const e=jE(u),p=P(u);if(!e||!p||!d[u])return;const b=e.querySelector('.pp'),fin=p.p,ini=fin-d[u],t0=Date.now();if(!b||ini<0)return;(function va(){const k=Math.min(1,(Date.now()-t0)/900);b.textContent=Math.round((ini+(fin-ini)*(1-(1-k)**3))/5)*5;if(k<1&&b.isConnected)requestAnimationFrame(va);else b.textContent=fin})()})});
+envuelve('tvRobo',(a,b)=>{amb('rojo');fx.robo();destello('#ffb02e');const h=cen.querySelector('.quien');if(h&&b)h.innerHTML=av(a)+'<div class="monedas">'+'<i></i>'.repeat(8)+'</div>'+av(b)});
+envuelve('tvBoom',()=>{destello('#fff');amb('rojo');chispas(60,950,330,['#ff8a3c','#e4432d','#ffd45e','#e8c48a'])});
+envuelve('cut',()=>{clase('cine',0);clase('sus',0)});envuelve('tvOlla',()=>amb('rojo'));envuelve('tvTabla',()=>amb('oro'));envuelve('tvCarrera',()=>amb('oro'));envuelve('tvMsg',()=>amb('azul'));envuelve('tvNorma',()=>{amb('rojo');destello('#ff5a3c')});envuelve('tv123',()=>destello('#ffd45e'));envuelve('tvLobby',()=>amb('oro'));
+const ICO={calenta:'🔥',dedo:'⚡',robo:'💰',reves:'🙃',mayoria:'🗳️',olla:'🍲',faenas:'😈',apuesta:'🎲',temas:'📜',vf:'🤥',final:'🏁'};
+envuelve('tvRonda',r=>{amb('oro');destello('#ffd45e');const b=cen.querySelector('.ban');b.classList.add('rda');b.insertAdjacentHTML('afterbegin','<div class="nr"><span>'+ICO[r]+'</span></div>');chispas(40,950,250,ORO)});
+envuelve('tvPodio',()=>{amb('oro');cen.querySelector('.pod').classList.add('sale');const g=$('#rot').textContent;$('#rot').textContent='';setTimeout(()=>{if(S&&S.sc==='fin'&&cen.querySelector('.pod'))$('#rot').textContent=g},3300/VEL);document.querySelectorAll('.conf').forEach(e=>e.remove());setTimeout(()=>{if(S&&S.sc==='fin'){confeti(130);destello('#ffd45e');chispas(60,950,260,ORO)}},3300/VEL)});
+/* ---------- cabecera y desfile ---------- */
+function tvCabecera(){amb('negro');const l=shuffle(CH);pone('<div class="cabe"><div class="nums"><b>1</b><b>2</b><b>3</b></div><div class="fila1">'+l.slice(0,8).map(img).join('')+'</div><div class="fila2">'+l.slice(8,16).map(img).join('')+'</div><div class="logo gr">'+LOGO+'</div></div>',{ancho:1,claro:1})}
+async function cabecera(){music('off');globo('');clase('cine',1);tvCabecera();fx.cabecera();for(let i=0;i<3;i++){await sleep(i?300:40);destello('#ffd45e')}
+  await sleep(330);amb('oro');destello('#fff');chispas(50,800,420,ORO);await sleep(8950);destello('#fff');chispas(70,800,430,ORO);confeti(50);fx.ovacion();await sleep(1900);clase('cine',0)}
+fx.ovacion=()=>rafaga('ovacion',.75);
+function tvPresenta(p,i,n){amb(['azul','oro','rojo','verde'][i%4]);destello('#fff3dc');limpiaJ();const e=jE(p.u);if(e)e.classList.add('foco');$('#rot').textContent=tr('concursante',{a:i+1,b:n});pone('<div class="desf'+eqc(p)+'"><div class="cono"></div>'+img(p.c)+'<div class="cart"><b>'+esc(p.n)+'</b><span>'+esc(cn(p.c))+'</span></div></div>',{claro:1})}
+async function desfile(){const l=jug(),n=l.length;music('tabla');await cortina();tvPortada();await di('desfile');for(let i=0;i<n;i++){const p=l[i];if(!P(p.u))continue;fx.barre();tvPresenta(p,i,n);fx.pum();await sleep(250);await di((n<=5?'p_':'n_')+p.c);await sleep(n<=5?500:350)}
+  limpiaJ();await cortina();tvPortada();fx.aplauso();await di('desfile2')}
+/* ---------- la noche entera (sustituye a run, tabla y finPartida de juego.js con más puesta en escena) ---------- */
+run=async function(){const f=FLOW;deshaz();clase('cine',0);try{
+  if(!S.hola){await cabecera();S.hola=1;save();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await desfile();await di('hola3')}
+  while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
+    if(!S.ini){S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('off');await cortina();tvRonda(p.r);fx.ronda();await sleep(2300);music('tabla');await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(700);await cortina();S.ini=1;S.rs=0;S.msg=null;reparte();save()}
+    const med=()=>S.qi?S.rs/S.qi:0;
+    while(p.r==='final'?!S.finfin:(!S.qi||S.rs+med()*.55<p.s)){foto();await r.q()}
+    if(p.r!=='final')await tabla();
+    S.ri++;S.ini=0;S.qi=0;S.rs=0;save()}
+  await finPartida()
+ }catch(e){console.error(e);if(f!==FLOW)return;cut();S.err=(S.err||0)+1;deshaz();S.qi++;save();globo(GUION.es.error[0]);setTimeout(()=>{if(S.sc==='juego')run()},1500)}};
+{const g=tabla;tabla=async function(){await cortina();return g()}}
+finPartida=async function(){S.sc='fin';S.msg=null;save();const m=meta();music('off');fx.ovacion();tvCarrera(null,true);await di('meta');await cortina();S.gan=m;save();pushState(1);tvPodio();fx.zas();await sleep(2300);clase('sus',0);fx.redoble();await sleep(950);amb('oro');fx.gana();await sleep(2600);
+  if(S.modo==='eq')await di('gana_equipo');else await di(nomv(m[0].u),'gana');music('tabla');await di('adios')};
+/* ---------- preguntas: más nivel según avanza la noche, y se avisa cuando viene una difícil ---------- */
+pickQ=function(o){o=o||{};const pr=S.ri/Math.max(1,S.plan.length-1),r=Math.random(),n=o.n||(r<.32-pr*.16?1:r<.85-pr*.13?2:3);
+  const q=toma(DATOS.q,q=>(!o.t||q.t===o.t)&&(!o.f||o.f(q))&&(o.t||q.t!==S.lt)&&q.n===n)||0;S.lt=q.t;
+  const t=tx(q),ix=shuffle([0,1,2,3]),ok=ix.indexOf(q.c),hide={};jug().forEach(p=>{if(p.pk)hide[p.u]=rnd([0,1,2,3].filter(i=>i!==ok))});
+  return{id:q.id,t:q.t,n:q.n,q:t.q,o:ix.map(i=>t.o[i]),ok,d:t.d,hide}};
+{const g=pregunta;pregunta=async function(q,o){if(q.n===3&&!(o&&(o.md||o.sub||o.doble||o.fx))&&Math.random()<.38){amb('rojo');tvMsg('¡Pregunta difícil!',tr('t')[q.t]);const b=cen.querySelector('.tpo');if(b)b.remove();destello('#ff5a3c');fx.pum();await di('dificil')}fx.barre();return g(q,o)}}
+{const g=comenta;comenta=function(r,q){if(q&&q.n===3&&r.ok.length&&(r.ok.length===1||r.ok.length<=(r.ko.length+r.no.length)/2)&&Math.random()<.5){tvFoco(r.ok[0]);return di(nomv(r.ok[0]),'dificil_bien')}return g(r,q)}}
+// de cada clave solo se turnan las frases que ya tienen voz
+if(typeof FALTAN!=='undefined'){const f=new Set(FALTAN),g=GUION.es;linea=function(k){const l=g[k];if(!l)return null;let b=bolsa[k];if(!b||!b.length){const o=l.map((_,i)=>i),v=o.filter(i=>!f.has(k+'_'+i));b=bolsa[k]=shuffle(v.length?v:o)}const i=b.pop();return[k+'_'+i,l[i]]}}
+TEMAS.push('ser','art','tec');
+/* ---------- plan de la noche sin ronda de canciones ---------- */
+Object.assign(PLAN,{5:[['calenta',45],['robo',45],['dedo',50],['faenas',50],['final',75]],
+ 30:[['calenta',140],['dedo',160],['robo',150],['vf',105],['reves',185],['mayoria',90],['olla',105],['temas',145],['robo',105],['faenas',180],['final',245]],
+ 50:[['calenta',210],['robo',210],['dedo',220],['vf',150],['temas',210],['reves',240],['mayoria',150],['olla',170],['robo',170],['dedo',170],['apuesta',200],['faenas',240],['final',290]]});
+// el mando nuevo no ofrece poner canciones
+const urlMando=window.urlMando=()=>{const b=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'mando.html?sala='+S.room+['relay','mq'].map(k=>QS.has(k)?'&'+k+'='+encodeURIComponent(QS.get(k)):'').join('');return b+'#k='+S.key};
+qrSvg=function(){const q=qrcode(0,'M');q.addData(urlMando());q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})};
+Object.assign(window,{platoCabecera:cabecera,platoDesfile:desfile,platoCortina:cortina});
+}

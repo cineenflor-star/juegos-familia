@@ -1,0 +1,19 @@
+vf|El wombat hace cacas con forma de cubo.|V|Y no usa molde.
+vf|El Everest es la montaña más alta y crece cada año.|V|Unos milímetros. Más que algunos en esta sala.
+vf|Los humanos solo usamos el diez por ciento del cerebro.|F|Lo usamos entero. Aunque a veces no lo parezca.
+vf|Cleopatra vivió más cerca de la llegada a la Luna que de la construcción de la Gran Pirámide.|V|Por más de cuatrocientos años.
+vf|Los vikingos llevaban cascos con cuernos en las batallas.|F|Se lo inventaron en el siglo diecinueve para el teatro.
+vf|Un pulpo puede abrir un tarro desde dentro.|V|Hay quien no puede ni desde fuera.
+vf|El inventor de las Pringles pidió que guardaran parte de sus cenizas en un bote de Pringles.|V|Y sus hijos le hicieron caso.
+vf|El sonido viaja más rápido que la luz.|F|Por eso ves el rayo antes de oír el trueno.
+vf|Hay más formas de barajar una baraja de póker que átomos en la Tierra.|V|Muchísimas más. Aunque siempre te toquen malas cartas.
+vf|El primer ratón de ordenador era de madera.|V|De 1964. Y no comía queso.
+vf|Los koalas son osos.|F|Son marsupiales, como los canguros.
+ma|¿Quién finge saber de vinos sin tener ni idea?
+ma|¿Quién contesta los mensajes tres días después?
+ma|¿Quién discutiría con el árbitro viendo el partido en casa?
+ma|¿Quién se haría famoso por accidente?
+ma|¿Quién dice «ya estoy saliendo» y sigue en pijama?
+ma|¿Quién mandaría más en una isla desierta?
+ma|¿Quién pide postre «para compartir» y no comparte?
+ma|¿Quién aguantaría menos en una casa encantada?
