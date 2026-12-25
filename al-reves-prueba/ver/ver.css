@@ -1,0 +1,25 @@
+/* Vista previa en el móvil: la tele de verdad, en pequeño, y debajo el pulsador */
+body{font-size:17px;display:flex;flex-direction:column;height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+#nav{display:flex;gap:4px;padding:8px;background:#082229;flex:none}#nav button{flex:1 1 auto;padding:11px 6px;border-radius:12px;background:none;font-size:15px;white-space:nowrap}#nav button.on{background:var(--petrol)}#nav #len{flex:none;border:2px solid var(--mostaza);color:var(--mostaza);padding:9px 10px}
+.pan{display:none;flex:1;min-height:0;flex-direction:column}.pan.on{display:flex}
+#esce{flex:none;height:38%;display:flex;align-items:flex-end;gap:12px;padding:8px 14px 0;background:linear-gradient(#0b2f3611,#0b2f3677),url(../img/fondo.webp) center 35%/cover}
+#gran{height:88%;max-width:44%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;filter:drop-shadow(0 6px 6px #0007)}
+#boca{align-self:center;background:var(--crema);color:var(--tinta);border-radius:18px 18px 18px 3px;padding:12px 14px;line-height:1.25;flex:1;max-height:92%;overflow:auto}#boca:empty{visibility:hidden}
+.lis{flex:1;overflow:auto;padding:0 12px 24px}.lis h3{font:400 19px Titan;color:var(--mostaza);margin:20px 2px 8px}
+.lis button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#082229;border-radius:12px;padding:12px;margin-bottom:6px;font-size:16px;font-weight:600;line-height:1.3}.lis button::before{content:'▶';color:var(--mostaza);font-size:14px;flex:none}.lis button.on{background:var(--petrol)}
+#ficha{flex:none;height:44%;display:flex;gap:14px;padding:12px 14px;align-items:center;background:linear-gradient(#0b2f3611,#0b2f3677),url(../img/fondo.webp) center 35%/cover}#ficha img{height:100%;max-width:48%;object-fit:contain}#ficha div{flex:1;display:grid;gap:8px}#ficha h2{font-size:25px;text-shadow:0 2px 6px #000a}#ficha button{background:var(--petrol);border-radius:12px;padding:12px;font-size:16px}#ficha p{font-size:16px;min-height:3.9em;text-shadow:0 1px 5px #000}
+#todos{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:max-content;gap:8px;padding:12px}#todos button{background:#082229;border-radius:12px;padding:8px 2px;font-size:13px;line-height:1.1}#todos button.on{outline:3px solid var(--mostaza)}#todos img{display:block;height:74px;margin:0 auto 4px}
+#hueco{flex:none;width:100%;aspect-ratio:16/9;max-height:62dvh}#caja{position:relative;width:100%;height:100%;overflow:hidden;transform:translateZ(0)}
+#caja #esc{position:absolute;left:50%;top:50%}#caja #fondo{position:absolute}
+#grande{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:10px;background:#082229cc;font-size:20px;z-index:30}
+#sub{flex:none;height:64px;overflow:auto;padding:4px 12px;font-size:15px;line-height:1.2;display:grid;align-content:center;text-align:center;color:var(--crema);background:#082229}
+#chips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:none}#chips button{flex:none;background:var(--petrol);border-radius:999px;padding:9px 14px;font-size:15px}#chips button.on{background:var(--crema);color:var(--tinta)}
+#cm{flex:1;min-height:0;position:relative;overflow:hidden;border-top:3px solid #082229}#mov{position:absolute;left:0;top:0;border:0;width:166.67%;height:166.67%;transform:scale(.6);transform-origin:0 0}
+body.gr #caja{position:fixed;left:50%;top:50%;width:100dvw;height:100dvh;transform:translate(-50%,-50%);z-index:50;background:var(--noche)}
+@media (orientation:portrait){body.gr #caja{width:100dvh;height:100dvw;transform:translate(-50%,-50%) rotate(90deg)}}
+#tapa{position:fixed;inset:0;z-index:60;background:linear-gradient(#0b2f3688,#0b2f36ee),url(../img/fondo.webp) center/cover;display:grid;place-content:center;justify-items:center;gap:26px;text-align:center;font-size:20px;padding:20px}#tapa .logo{font-size:9.4vw}
+.gordo{font-size:24px}#stage .gordo{font-size:inherit}
+@media (orientation:landscape){#nav button{padding:6px}#ron.on{display:grid;grid-template:1fr 42px 46px/minmax(0,1.7fr) minmax(0,1fr)}#hueco{grid-column:1;max-height:none;height:100%;aspect-ratio:auto}#sub{grid-column:1;height:42px}#chips{grid-column:1/3;grid-row:3;padding:4px}#cm{grid-column:2;grid-row:1/3}#esce,#ficha{height:52%}#tapa .logo{font-size:60px}}
+[hidden]{display:none!important}
+@media (max-width:360px){#nav{padding:6px 4px;gap:0}#nav button{font-size:13px;padding:10px 4px}#nav #len{font-size:13px;padding:8px 6px}#sub{font-size:14px;height:62px}}
+#grande{width:34px;height:34px;font-size:17px;right:3px;top:3px}
