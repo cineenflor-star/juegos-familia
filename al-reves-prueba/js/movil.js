@@ -3,7 +3,7 @@ const app=$('#app'),SALA=(QS.get('sala')||'').replace(/[^a-z0-9]/gi,''),CLAVE=(l
 let yo=store.get('tar-yo')||{};if(yo.sala!==SALA)yo={...yo,sala:SALA,u:rid(10),dj:false,dentro:false};
 let st=null,stAt=0,sig='',edita=false,env=null,off=0,muestras=[],arranque=Date.now(),conQ={},tm;
 const guarda=()=>store.set('tar-yo',yo);guarda();
-const img=(c,k)=>'<img '+(k?'class="'+k+'" ':'')+'src="img/s/'+esc(c)+'.webp" alt="">',LOGO='<div class="logo">1, 2, 3 <i>tot</i> al <b>revés!</b></div>';
+const img=(c,k)=>'<img '+(k?'class="'+k+'" ':'')+'src="img/s/'+esc(c)+'.webp" alt="" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'fal '+(k||'')+'\',textContent:\''+esc(c)[0].toUpperCase()+'\'}))">',LOGO='<div class="logo">1, 2, 3 <i>tot</i> al <b>revés!</b></div>';
 const ahora=()=>Date.now()+off,mando=()=>st&&st.pl.map(a=>({u:a[0],n:a[1],c:a[2],tm:a[3],p:a[4],on:a[5],dj:a[6],pk:a[7]}));
 const vibra=x=>{try{navigator.vibrate&&navigator.vibrate(x)}catch(e){}};
 /* ---------- red ---------- */
