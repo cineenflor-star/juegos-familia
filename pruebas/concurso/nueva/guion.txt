@@ -1,7 +1,7 @@
 # Guion de la versión nueva. clave|texto. Mezcla de tonos: agudo, cínico, punzante y gamberro blanco. Se turnan sin repetir.
 hola|¡Señoras, señores, y los de la mesa de los niños! ¡Bienvenidos a... un, dos, tres, tot al revés!
 hola|¡Apaguen los móviles! No, perdón, enciéndanlos. ¡Bienvenidos a un, dos, tres, tot al revés! El único concurso donde el premio es tener razón.
-hola|¡Buenas noches! Esta noche alguien saldrá de aquí siendo más listo. Los demás saldrán siendo los de siempre. ¡Un, dos, tres, tot al revés!
+hola|¡Buenas a todos! Hoy alguien saldrá de aquí siendo más listo. Los demás saldrán siendo los de siempre. ¡Un, dos, tres, tot al revés!
 hola2|Soy Don Cencerro. Colgué veinte años del cuello de una vaca, Paquita. Ella me dejó por un triángulo. Y ahora me toca aguantaros a vosotros.
 hola2|Soy Don Cencerro. Estudié arte dramático, y acabé en un prado. Como todos los que estudiaron arte dramático.
 hola2|Soy Don Cencerro. Me prometieron una gran cadena. Y era verdad: la llevaba al cuello.
@@ -151,7 +151,7 @@ racha|¡Está en racha! Investigadlo. Y de paso, preguntadle por la lotería.
 racha|¡Otra más! Disfrutad de su humildad mientras le quede.
 racha_mala|Tranquilidad, que aquí lo importante es... no, espera. Lo importante es ganar. Lo siento.
 racha_mala|¿Cómo vas por ahí abajo? Te mando un bocadillo.
-racha_mala|Cuatro fallos seguidos. Contestando al azar te iría mejor. No es un insulto, es estadística.
+racha_mala|Cuatro fallos seguidos. No es mala suerte, es constancia. Y la constancia, al final, tiene premio.
 # --- robos
 roba_elige|¡A robar! ¿A quién le vaciamos los bolsillos?
 roba_elige|¡Elige víctima! Sin rencor. Bueno, con el justo.
@@ -235,8 +235,8 @@ gana|¡es quien gana hoy! ¡Ya no habrá quien aguante eso hasta Reyes!
 gana|¡se lleva la victoria! El premio es la gloria. La gloria no se puede devolver.
 gana_equipo|¡Tenemos equipo ganador! Los demás, a recoger la mesa.
 adios|Ha sido un placer. Mentira, ha sido un caos. ¡Pero qué caos más bonito! ¡Hasta la próxima, y que suene el cencerro!
-adios|Me voy, que Paquita me ha escrito. Bueno, ha mugido. ¡Gracias por jugar! ¡Buenas noches!
-adios|Habéis reído, habéis fallado, y seguís hablándoos. Eso sí que es un premio. ¡Buenas noches!
+adios|Me voy, que Paquita me ha escrito. Bueno, ha mugido. ¡Gracias por jugar!
+adios|Habéis reído, habéis fallado, y seguís hablándoos. Eso sí que es un premio. ¡Hasta la próxima!
 error|Uy. Esto no estaba en el guion. Dadme un segundo, que riño al becario.
 # --- personajes: n_ nombre, p_ presentación, b_ acierta, m_ falla
 n_croqueta|¡Croqueta Cañera!
