@@ -1,0 +1,273 @@
+# --- MÚSICA
+mus|1|Quantes cordes té una guitarra espanyola clàssica?|Sis|Quatre|Vuit|Deu|
+mus|1|Quin instrument es toca amb un arquet?|El violí|La trompeta|El piano|El tambor|
+mus|1|De quina ciutat anglesa eren els Beatles?|Liverpool|Londres|Manchester|Birmingham|
+mus|2|Quin instrument tocava Paco de Lucía?|La guitarra|El violí|El piano|La trompeta|
+mus|1|Quina cantant colombiana va néixer a Barranquilla i canta «Hips Don't Lie»?|Shakira|Karol G|Thalía|Paulina Rubio|
+mus|2|Quin compositor va continuar escrivint música quan ja era sord?|Beethoven|Vivaldi|Bach|Chopin|La Novena simfonia la va estrenar ja sord.
+mus|2|Qui va compondre «Les quatre estacions»?|Vivaldi|Mozart|Verdi|Beethoven|
+mus|2|Quantes tecles té un piano normal?|88|66|100|72|52 de blanques i 36 de negres.
+mus|1|De quina família d'instruments és la trompeta?|Vent|Corda|Percussió|Teclat|
+mus|2|Quin grup suec va guanyar Eurovisió amb «Waterloo»?|ABBA|Roxette|Europe|Ace of Base|Va ser l'any 1974.
+mus|2|Quin grup cantava «Hijo de la luna»?|Mecano|La Oreja de Van Gogh|Presuntos Implicados|Olé Olé|
+mus|2|Qui era el cantant de Queen?|Freddie Mercury|Mick Jagger|David Bowie|Elton John|
+mus|1|Quin instrument de corda és enorme i el toquen els àngels als dibuixos?|L'arpa|La bateria|L'acordió|La flauta|
+mus|2|Com es diu la cantant de «Malamente»?|Rosalía|Aitana|Lola Índigo|Ana Mena|
+mus|3|Qui va compondre el «Concierto de Aranjuez»?|Joaquín Rodrigo|Manuel de Falla|Isaac Albéniz|Enric Granados|
+mus|3|Qui va compondre l'òpera «Carmen»?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Richard Wagner|Un francès que no va trepitjar mai Espanya.
+mus|2|Quin país va guanyar Eurovisió el 1968 i el 1969 amb Massiel i Salomé?|Espanya|Itàlia|França|Portugal|El 1969 hi va haver empat entre quatre països.
+mus|1|Quina nota ve just després de «fa»?|Sol|Mi|La|Do|
+mus|2|A qui anomenaven «el rei del pop»?|Michael Jackson|Elvis Presley|Prince|George Michael|
+mus|2|De quin país és el tango?|Argentina|Cuba|Mèxic|Brasil|Bé, i de l'Uruguai, que si no s'enfaden.
+mus|3|Quin instrument tocava Miles Davis?|La trompeta|El saxòfon|El piano|El contrabaix|
+mus|2|Com es deia el líder de Nirvana?|Kurt Cobain|Eddie Vedder|Bono|Axl Rose|
+mus|1|Quin instrument té tecles, manxa i es penja del pit?|L'acordió|L'orgue|La gaita|El xilòfon|
+mus|2|Quin cantant és conegut com «The Boss»?|Bruce Springsteen|Bob Dylan|Phil Collins|Rod Stewart|
+mus|3|Quina cantaora era coneguda com «La Faraona»?|Lola Flores|Rocío Jurado|Isabel Pantoja|Marifé de Triana|
+mus|1|Quants músics formen un quartet?|Quatre|Tres|Cinc|Catorze|
+mus|2|Què es fa servir per marcar el ritme als músics mentre assagen?|Un metrònom|Un termòmetre|Un diapasó|Un megàfon|
+mus|3|A quina ciutat hi ha el teatre d'òpera La Scala?|Milà|Roma|Venècia|Nàpols|
+# --- CINE Y TELE
+cin|1|Com es diu el ninot de neu de «Frozen»?|Olaf|Sven|Kristoff|Hans|
+cin|1|Quin animal és en Nemo?|Un peix pallasso|Un dofí|Un tauró|Un pop|
+cin|1|De quin color és Shrek?|Verd|Blau|Lila|Taronja|
+cin|1|Com es diu el vaquer de «Toy Story»?|Woody|Buzz|Rex|Andy|
+cin|1|Quina fruita enverinada donen a la Blancaneu?|Una poma|Una pera|Un plàtan|Una pruna|
+cin|1|On viu en Bob Esponja?|En una pinya|En una carbassa|En un cargol de mar|En un barret|
+cin|2|Qui va dirigir «Parc Juràssic»?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|
+cin|2|Quin vaixell s'enfonsa a la famosa pel·lícula del 1997?|El Titanic|El Lusitania|El Bismarck|El Queen Mary|
+cin|2|Qui va dirigir «Volver» i «Todo sobre mi madre»?|Pedro Almodóvar|Alejandro Amenábar|Álex de la Iglesia|Fernando Trueba|
+cin|2|Quin actor de Màlaga va posar veu al Gat amb Botes?|Antonio Banderas|Javier Bardem|Mario Casas|Antonio de la Torre|
+cin|1|Com es diu l'escola de Harry Potter?|Hogwarts|Nàrnia|Gondor|Beauxbatons|
+cin|2|Qui és el pare de Luke Skywalker?|Darth Vader|Han Solo|Obi-Wan Kenobi|Yoda|
+cin|1|Quin superheroi és en realitat Peter Parker?|Spider-Man|Batman|Superman|Iron Man|
+cin|1|A quina ciutat viu Batman?|Gotham|Metròpolis|Nova York|Chicago|
+cin|2|Com es diu el lleó protagonista d'«El rei lleó»?|Simba|Scar|Pumba|Zazu|
+cin|2|A «Els Simpson», quin instrument toca la Lisa?|El saxòfon|El violí|La guitarra|La trompeta|
+cin|2|Quants nans viuen amb la Blancaneu?|Set|Sis|Vuit|Nou|
+cin|2|Quina estatueta es dona als premis del cinema espanyol?|El Goya|L'Oscar|El Lleó d'Or|L'Os d'Or|
+cin|3|Qui va dirigir «Psicosi»?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder|
+cin|3|Qui va dirigir «Bienvenido, Míster Marshall»?|Luis García Berlanga|Luis Buñuel|Juan Antonio Bardem|Carlos Saura|
+cin|2|Quina professió té Indiana Jones?|Arqueòleg|Advocat|Metge|Pilot|
+cin|2|De quin color és la pastilla que es pren Neo a «Matrix»?|Vermella|Blava|Verda|Groga|
+cin|1|Què menja sense parar el Monstre de les Galetes?|Galetes|Croquetes|Llenties|Iogurts|Aquesta no la falleu, que us miro.
+cin|2|Quin actor interpreta Jack Sparrow?|Johnny Depp|Orlando Bloom|Brad Pitt|Tom Cruise|
+cin|2|En quin país es va rodar gairebé tota la trilogia d'«El senyor dels anells»?|Nova Zelanda|Irlanda|Canadà|Islàndia|
+cin|2|Com es diu l'extraterrestre que vol trucar a casa?|E.T.|Alf|Chewbacca|Stitch|
+cin|3|Quina pel·lícula d'Amenábar va guanyar l'Oscar a la millor pel·lícula de parla no anglesa?|Mar adentro|Los otros|Tesis|Ágora|
+cin|2|Quin animal és Rocinante, el company de Don Quixot?|Un cavall|Un ruc|Un gos|Una mula|El ruc és d'en Sancho.
+cin|1|Què fa servir Mary Poppins per volar?|Un paraigua|Una escombra|Una catifa|Un globus|
+cin|2|Com es diu el robot daurat i poruc de «La guerra de les galàxies»?|C-3PO|R2-D2|BB-8|WALL-E|
+# --- DEPORTES
+dep|1|Quants jugadors té al camp un equip de futbol quan comença el partit?|Onze|Deu|Dotze|Nou|
+dep|1|Amb què es juga a tennis, a més de la pilota?|Una raqueta|Un bat|Un pal de golf|Un tac|
+dep|1|Quants punts val una cistella des de darrere de la línia de triple?|Tres|Dos|Un|Quatre|
+dep|1|Cada quants anys se celebren els Jocs Olímpics d'estiu?|Quatre|Dos|Cinc|Tres|
+dep|1|Quantes anelles té la bandera olímpica?|Cinc|Quatre|Sis|Set|
+dep|2|A quina ciutat es van celebrar els Jocs Olímpics del 1992?|Barcelona|Madrid|Sevilla|València|Sevilla va tenir l'Expo aquell mateix any.
+dep|2|Qui va marcar el gol d'Espanya a la final del Mundial del 2010?|Andrés Iniesta|David Villa|Fernando Torres|Xavi Hernández|
+dep|2|Quin torneig ha guanyat Rafa Nadal catorze vegades?|Roland Garros|Wimbledon|L'Obert d'Austràlia|L'US Open|
+dep|2|De quin color és el mallot del líder del Tour de França?|Groc|Vermell|Rosa|Verd|
+dep|2|De quin color és el mallot del líder de la Vuelta a Espanya des del 2010?|Vermell|Groc|Rosa|Blau|
+dep|2|Quants quilòmetres té, més o menys, una marató?|42|32|50|21|42 quilòmetres i 195 metres, per ser exactes.
+dep|1|En quin esport es fan «forats»?|Golf|Tennis|Hoquei|Voleibol|
+dep|2|Quants jugadors té a la pista un equip de bàsquet?|Cinc|Sis|Set|Quatre|
+dep|2|Quants jugadors té a la pista un equip de voleibol?|Sis|Cinc|Set|Vuit|
+dep|2|De quin país ve el judo?|Japó|Xina|Corea del Sud|Tailàndia|
+dep|2|Quin ciclista navarrès va guanyar cinc Tours seguits?|Miguel Induráin|Perico Delgado|Alberto Contador|Federico Bahamontes|
+dep|2|Amb quin número de moto es va fer famós Marc Márquez?|93|46|99|27|
+dep|2|Quin pilot asturià va guanyar dos mundials de Fórmula 1?|Fernando Alonso|Carlos Sainz|Pedro de la Rosa|Jaume Alguersuari|
+dep|1|Quina targeta ensenya l'àrbitre per expulsar un futbolista?|La vermella|La groga|La verda|La del súper|
+dep|2|A quina ciutat juga el Betis?|Sevilla|Màlaga|Còrdova|Cadis|
+dep|2|Quin corredor jamaicà té el rècord dels cent metres?|Usain Bolt|Carl Lewis|Asafa Powell|Yohan Blake|9,58 segons. Jo trigo això a aixecar-me del sofà.
+dep|3|Quina selecció va guanyar el primer Mundial de futbol, el 1930?|Uruguai|Brasil|Argentina|Itàlia|
+dep|3|En quin esport destaca Carolina Marín?|Bàdminton|Esgrima|Natació|Judo|
+dep|2|Quin esport es practica a Wimbledon?|Tennis|Criquet|Rugbi|Polo|
+dep|1|Què s'ha de fer caure amb la bola a la bolera?|Les bitlles|Els bolis|Les porteries|Els dards|
+dep|3|Quants punts val un assaig al rugbi a quinze?|Cinc|Tres|Set|Sis|
+dep|2|Com es diu l'estadi de l'Athletic Club de Bilbao?|San Mamés|Anoeta|Mendizorroza|El Sadar|
+# --- GEOGRAFÍA
+geo|1|Quina és la capital de França?|París|Lió|Marsella|Bordeus|
+geo|1|Quina és la capital d'Itàlia?|Roma|Milà|Venècia|Florència|
+geo|1|Quin país té forma de bota?|Itàlia|Grècia|Portugal|Croàcia|
+geo|1|En quin continent hi ha Kenya?|Àfrica|Àsia|Europa|Amèrica|
+geo|2|Quin és l'oceà més gran?|El Pacífic|L'Atlàntic|L'Índic|L'Àrtic|
+geo|2|Quina és la capital d'Austràlia?|Canberra|Sydney|Melbourne|Perth|Gairebé tothom diu Sydney. Gairebé tothom falla.
+geo|2|Quin és el pic més alt d'Espanya?|El Teide|El Mulhacén|L'Aneto|Peñalara|3.715 metres. A la península guanya el Mulhacén.
+geo|2|Quin riu passa per Saragossa?|L'Ebre|El Tajo|El Duero|El Xúquer|
+geo|2|Quin riu passa per Sevilla?|El Guadalquivir|El Guadiana|El Segura|El Miño|
+geo|2|Quin és el país amb més superfície del món?|Rússia|Canadà|Xina|Estats Units|
+geo|2|Quin és el país més petit del món?|Ciutat del Vaticà|Mònaco|San Marino|Andorra|
+geo|2|Quina és la capital de Portugal?|Lisboa|Porto|Coïmbra|Faro|
+geo|2|Quantes illes Canàries estan habitades, comptant-hi La Graciosa?|Vuit|Sis|Set|Deu|
+geo|2|A quina ciutat hi ha la Torre de Pisa?|A Pisa|A Roma|A Nàpols|A Torí|Que sí, que era aquesta.
+geo|2|A quina província hi ha l'aqüeducte romà més famós d'Espanya?|Segòvia|Àvila|Sòria|Burgos|
+geo|2|Quina ciutat és famosa pels canals i les gòndoles?|Venècia|Roma|Atenes|Viena|
+geo|2|Quina és la capital d'Alemanya?|Berlín|Munic|Hamburg|Frankfurt|
+geo|3|Quina és la capital del Canadà?|Ottawa|Toronto|Mont-real|Vancouver|
+geo|3|Quina és la capital de Turquia?|Ankara|Istanbul|Esmirna|Antalya|
+geo|3|Quin mar banya les costes de Croàcia?|L'Adriàtic|El Negre|El Bàltic|L'Egeu|
+geo|2|En quin país hi ha el Machu Picchu?|Perú|Mèxic|Bolívia|Xile|
+geo|2|En quin país hi ha el Taj Mahal?|Índia|Iran|Turquia|Egipte|
+geo|2|Quin desert cobreix gran part del nord d'Àfrica?|El Sàhara|El Gobi|El Kalahari|El d'Atacama|
+geo|2|Quin estret separa Espanya del Marroc?|El de Gibraltar|El de Magallanes|El de Bering|El del Bòsfor|
+geo|1|A quina ciutat hi ha l'Estàtua de la Llibertat?|Nova York|Washington|Boston|Los Angeles|Va ser un regal de França.
+geo|3|En quin país hi ha el llac Balaton?|Hongria|Polònia|Àustria|Romania|
+geo|2|Quina és la capital d'Extremadura?|Mèrida|Badajoz|Càceres|Plasència|
+geo|3|Quina d'aquestes províncies andaluses no té mar?|Jaén|Huelva|Granada|Almeria|
+geo|2|Quins dos colors té la bandera de Polònia?|Blanc i vermell|Blau i groc|Verd i blanc|Negre i vermell|
+geo|2|En quina illa hi ha Palma?|Mallorca|Menorca|Eivissa|Formentera|
+# --- CIENCIA Y NATURALEZA
+nat|1|Quantes potes té una aranya?|Vuit|Sis|Deu|Quatre|I a sobre no paga calefacció.
+nat|1|Quin és el planeta més gran del sistema solar?|Júpiter|Saturn|La Terra|Mart|
+nat|1|Quin planeta anomenem «el planeta vermell»?|Mart|Venus|Júpiter|Mercuri|
+nat|1|Quin és l'animal més gran del món?|La balena blava|L'elefant africà|La girafa|El tauró balena|
+nat|1|Què produeixen les abelles?|Mel|Llet|Seda|Llana|
+nat|1|Quin és l'animal terrestre més alt?|La girafa|L'elefant|El camell|L'os polar|
+nat|1|En què es converteix una eruga?|En papallona|En aranya|En cuc de terra|En libèl·lula|
+nat|1|Quin animal dorm penjat cap per avall?|El ratpenat|El mussol|L'eriçó|El pingüí|
+nat|1|Quin astre ens dona llum i escalfor?|El Sol|La Lluna|Venus|Mart|
+nat|2|Quants braços té un pop?|Vuit|Sis|Deu|Dotze|
+nat|2|Quin és l'animal terrestre més ràpid?|El guepard|El lleó|El cavall|El llebrer|
+nat|2|Quants ossos té, més o menys, un adult?|206|106|306|406|Els nadons en tenen més i després es van soldant.
+nat|2|Quin òrgan bombeja la sang?|El cor|El fetge|El pulmó|El ronyó|
+nat|2|Quin és l'òrgan més gran del cos humà?|La pell|El fetge|El cervell|L'estómac|
+nat|2|Quin gas necessitem respirar per viure?|Oxigen|Heli|Metà|Neó|
+nat|2|A quants graus bull l'aigua al nivell del mar?|A 100|A 90|A 80|A 120|
+nat|2|Quin és el metall que té per símbol «Fe»?|Ferro|Fluor|Fòsfor|Plom|
+nat|2|Quin és el planeta més proper al Sol?|Mercuri|Venus|Mart|La Terra|
+nat|2|Quantes dents sol tenir un adult amb els queixals del seny?|32|28|36|24|
+nat|2|Quin animal és una orca?|Un dofí|Un peix|Un tauró|Una foca|És el membre més gros de la família dels dofins.
+nat|3|Quin és el símbol químic de l'or?|Au|Ag|Or|O|
+nat|3|Quin és l'os més llarg del cos?|El fèmur|La tíbia|L'húmer|El radi|
+nat|2|Quin ocell no vola però corre moltíssim?|L'estruç|L'àguila|La cigonya|El flamenc|
+nat|2|De quin color és la sang d'un pop?|Blava|Vermella|Verda|Groga|Pel coure que porta.
+nat|2|Quin animal té unes empremtes digitals molt semblants a les nostres?|El coala|El gos|El gat|El conill|
+nat|1|Com es diu la cria de la vaca?|Vedell|Poltre|Xai|Garrí|
+nat|1|Com es diu la cria del cavall?|Poltre|Vedell|Cadell|Cabrit|
+nat|2|Quant triga la Terra a fer una volta al Sol?|Un any|Un dia|Un mes|Deu anys|
+nat|3|Qui va proposar la teoria de la relativitat?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|
+nat|2|Qui va guanyar dos premis Nobel investigant la radioactivitat i la química?|Marie Curie|Rosalind Franklin|Ada Lovelace|Jane Goodall|
+nat|2|Amb quina part del cos tasten les papallones?|Les potes|Les ales|Els ulls|La panxa|Imagineu-vos tastar l'escudella amb els peus.
+nat|2|De què s'alimenta sobretot un os panda?|Bambú|Peix|Formigues|Mel|
+nat|3|Com es diu el procés amb què les plantes fabriquen el seu aliment amb la llum?|Fotosíntesi|Fermentació|Digestió|Evaporació|
+# --- HISTORIA Y CULTURA
+his|1|Qui va escriure «Don Quixot de la Manxa»?|Miguel de Cervantes|Lope de Vega|Quevedo|García Lorca|
+his|1|Quin any va arribar Colom a Amèrica?|1492|1512|1392|1592|
+his|1|Què van construir els faraons d'Egipte?|Les piràmides|La Torre Eiffel|El Colosseu|La Gran Muralla|
+his|1|Qui va pintar «La Gioconda», també anomenada Mona Lisa?|Leonardo da Vinci|Picasso|Velázquez|Miquel Àngel|
+his|2|Qui va pintar el «Guernica»?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya|
+his|2|Qui va pintar «Las meninas»?|Diego Velázquez|El Greco|Murillo|Zurbarán|
+his|2|A quin museu hi ha «Las meninas»?|El Prado|El Reina Sofía|El Louvre|El Thyssen|
+his|2|Quin arquitecte va dissenyar la Sagrada Família que coneixem?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Juan de Herrera|
+his|2|Qui va ser la primera persona a trepitjar la Lluna?|Neil Armstrong|Buzz Aldrin|Iuri Gagarin|Michael Collins|Va ser el juliol del 1969.
+his|2|Quin any va caure el Mur de Berlín?|1989|1979|1999|1969|
+his|2|Qui va escriure «Romeu i Julieta»?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière|
+his|2|Quina civilització va construir el Machu Picchu?|Els inques|Els maies|Els asteques|Els romans|
+his|2|Quantes lletres té l'abecedari català?|26|27|29|24|La ce trencada és una variant de la ce, i no compta.
+his|2|Qui va escriure «La casa de Bernarda Alba»?|Federico García Lorca|Antonio Machado|Rafael Alberti|Miguel Hernández|
+his|2|Quin emperador francès va perdre a Waterloo?|Napoleó Bonaparte|Lluís XIV|Carlemany|Juli Cèsar|
+his|2|Com es deia el cavall de fusta que va enganyar tota una ciutat?|El cavall de Troia|Babieca|Rocinante|Pegàs|
+his|2|Com es deia el cavall del Cid?|Babieca|Rocinante|Bucèfal|Platero|
+his|3|Quina és l'obra més coneguda de Juan Ramón Jiménez, protagonitzada per un ruc?|Platero y yo|Campos de Castilla|Marinero en tierra|Rimas y leyendas|
+his|2|De quin país va sortir la Revolució que va començar el 1789?|França|Rússia|Anglaterra|Alemanya|
+his|2|Quina reina es va casar amb Ferran d'Aragó, el Catòlic?|Isabel de Castella|Joana la Boja|Isabel II|Urraca|
+his|2|Com es deia el déu grec del llamp?|Zeus|Posidó|Apol·lo|Hades|
+his|2|Quin número romà és la «L»?|50|100|500|10|
+his|1|Quin número romà és la «X»?|10|5|50|100|
+his|2|A quina ciutat hi ha l'Alhambra?|Granada|Còrdova|Sevilla|Toledo|
+his|2|A quina ciutat hi ha la Mesquita amb centenars d'arcs vermells i blancs?|Còrdova|Granada|Jaén|Màlaga|
+his|3|Quina moneda es feia servir a Itàlia abans de l'euro?|La lira|El franc|El marc|La dracma|
+his|2|Quina moneda fèiem servir abans de l'euro?|La pesseta|L'escut|La lira|El duro belga|
+his|2|Quants anys té un segle?|Cent|Mil|Deu|Cinquanta|
+his|3|Qui va escriure «Cent anys de solitud»?|Gabriel García Márquez|Mario Vargas Llosa|Julio Cortázar|Pablo Neruda|
+his|2|Què se celebra a Espanya el 6 de desembre?|El Dia de la Constitució|La Immaculada|El Dia de la Hispanitat|Tots Sants|
+# --- COMIDA
+com|1|Quina hortalissa et fa plorar quan la talles?|La ceba|El carbassó|La pastanaga|El cogombre|
+com|1|Quin ingredient NO pot faltar en una truita de patates, a més de les patates?|L'ou|El tomàquet|L'arròs|El formatge|De la ceba no en parlo, que acabarem malament.
+com|1|De quina fruita surt el vi?|El raïm|La poma|La cirera|La pruna|
+com|1|Amb què es fa el pa?|Amb farina|Amb sorra|Amb sucre de llustre|Amb gelatina|
+com|1|De quin fruit surt l'oli més típic d'aquí?|L'oliva|L'ametlla|El raïm|L'avellana|
+com|1|Què es menja per Cap d'Any amb les campanades?|Dotze grans de raïm|Dotze xurros|Dotze croquetes|Dotze olives|
+com|2|De quina regió és típica la fabada?|Astúries|Múrcia|Andalusia|Extremadura|
+com|2|De quina comunitat és típic el salmorejo?|Andalusia|Galícia|Cantàbria|Navarra|
+com|2|De quin país és típic el sushi?|Japó|Xina|Tailàndia|Vietnam|
+com|2|De quin país ve el guacamole?|Mèxic|Argentina|Espanya|Itàlia|
+com|2|Amb quina fruita es fa el guacamole?|Alvocat|Kiwi|Mango|Llima|
+com|2|Quina espècia dona color groc a la paella?|El safrà|La canyella|El comí|L'orenga|
+com|2|Quin d'aquests formatges és espanyol?|Cabrales|Gouda|Brie|Gorgonzola|
+com|2|De què està fet l'hummus?|De cigrons|De llenties|De patata|D'arròs|
+com|2|Amb quina llet es fa el formatge manxego?|D'ovella|De vaca|De búfala|De burra|
+com|2|Quina fruita seca porta el torró de Xixona?|Ametlla|Pistatxo|Nou|Anacard|
+com|2|Què s'amaga dins del tortell de Reis, a més de la figureta?|Una fava|Un cigró|Una oliva|Una clau|I a qui li toca, paga.
+com|2|De quina planta surt la xocolata?|Del cacau|Del cafè|De la vainilla|Del blat|
+com|2|De quina ciutat són típics els michirones i el pastís de carn?|Múrcia|Bilbao|Lleó|Oviedo|
+com|2|Què es posa per sobre del pop «a la gallega»?|Pebre vermell i oli|Quètxup|Xocolata|Maionesa i pinya|
+com|3|Quin ingredient principal té la salsa pesto genovesa?|Alfàbrega|Julivert|Espinac|Menta|
+com|2|De què està feta l'orxata valenciana?|De xufa|D'ametlla|D'arròs|De civada|
+com|2|Quin tipus d'aliment són els «rigatoni»?|Pasta|Formatge|Peix|Embotit|
+com|2|Quin d'aquests és un embotit mallorquí?|La sobrassada|La botifarra dolça|El botillo|El morcón|
+com|1|Quina d'aquestes fruites té les llavors per fora?|La maduixa|La síndria|La pera|El meló|
+com|2|Amb quin llegum es fa el cocido madrileny?|Cigrons|Llenties|Mongetes pintes|Pèsols|
+# --- LENGUA, REFRANES Y PALABRAS
+len|1|Com continua? «Qui matina...»|fa farina|té mal d'esquena|menja xurros|no veu ningú|El mal d'esquena també és veritat.
+len|1|Com continua? «Més val un ocell a la mà...»|que cent volant|que un gat a la teulada|que un pollastre rostit|que tres a la branca|
+len|1|Com continua? «A casa del ferrer...»|cullera de fusta|martell d'or|molt soroll|ningú no escombra|
+len|1|Com continua? «A cavall regalat...»|no li miris el dentat|posa-li una sella|dona-li pastanagues|demana el tiquet|
+len|1|Com continua? «Gos que lladra...»|no mossega|no neda|no dorm|té gana|
+len|2|Com continua? «Tal faràs...»|tal trobaràs|tal menjaràs|tal ballaràs|tal pagaràs|
+len|2|Com continua? «Digue'm amb qui vas...»|i et diré qui ets|i et diré on vas|i no m'ho crec|i quines sabates portes|
+len|2|Com continua? «Qui no vulgui pols...»|que no vagi a l'era|que passi l'aspiradora|que porti mocador|que tanqui la porta|Tot i que l'aspiradora també hi ajuda.
+len|2|Com continua? «Qui dia passa...»|any empeny|nit descansa|tard sopa|poc treballa|
+len|2|Com continua? «De mica en mica...»|s'omple la pica|puja la formiga|es fa la migdiada|s'acaba la pila|
+len|2|Què vol dir «estar als núvols»?|Estar distret|Anar en avió|Tenir molta sort|Ser molt alt|
+len|2|Què vol dir «ficar la pota»?|Equivocar-se|Ballar malament|Córrer molt|Fer una puntada de peu|
+len|2|Què vol dir «ser bufar i fer ampolles»?|Ser molt fàcil|Tenir set|Estar caducat|Ser molt pesat|
+len|2|Què vol dir «prendre el pèl»?|Burlar-se d'algú|Anar a la perruqueria|Quedar-se calb|Robar alguna cosa|
+len|2|Quina paraula es llegeix igual al dret i al revés?|Anna|Cargol|Finestra|Truita|
+len|2|Quin és el contrari d'«efímer»?|Durador|Ràpid|Petit|Bonic|
+len|2|Com s'escriu això taronja que mengen els conills?|Pastanaga|Pastanagua|Pestanaga|Pastanagga|
+len|2|Com s'escriu el que fa una esponja amb l'aigua?|Absorbir|Absorvir|Apsorbir|Assorvir|
+len|2|Com es diu «papallona» en anglès?|Butterfly|Dragonfly|Ladybug|Beetle|
+len|2|Com es diu «gràcies» en italià?|Grazie|Merci|Danke|Obrigado|
+len|2|Com es diu «gràcies» en japonès?|Arigato|Sayonara|Konnichiwa|Sushi|
+len|2|En quin idioma «bom dia» vol dir «bon dia»?|Portuguès|Italià|Romanès|Francès|
+len|3|Què és la «pluviositat»?|La quantitat de pluja|Un tipus de ploma|Una malaltia|Una dansa|
+len|2|Com es diu el grup d'ovelles que van juntes?|Ramat|Canilla|Estol|Eixam|
+len|2|Com es diu un grup de peixos?|Banc|Ramat|Canilla|Eixam|I no cobra comissions.
+len|2|Com es diu un grup de llops?|Llopada|Eixam|Banc|Estol|
+len|2|Si algú és «esquerrà» d'escriure, quina mà fa servir més?|L'esquerra|La dreta|Totes dues igual|Cap|
+len|3|Com es diu qui neix a Cadis?|Gadità|Cadissenc|Cadisià|Cadisenc|
+len|3|Com es diu qui neix a Vic?|Vigatà|Viquès|Vicenc|Viquenc|
+len|2|Com es diu qui neix a Madrid?|Madrileny|Madridista|Madrilès|Madridenc|
+# --- DE TODO UN POCO
+gen|1|Quants dies té un any de traspàs?|366|365|364|367|
+gen|1|Quants minuts té una hora?|60|100|50|90|
+gen|1|Quants colors es compten normalment a l'arc de Sant Martí?|Set|Cinc|Deu|Quatre|
+gen|1|Si barreges blau i groc, quin color surt?|Verd|Taronja|Lila|Marró|
+gen|1|Si barreges vermell i groc, quin color surt?|Taronja|Verd|Lila|Rosa|
+gen|1|Quants costats té un triangle?|Tres|Quatre|Cinc|Sis|
+gen|1|Quants costats té un hexàgon?|Sis|Cinc|Vuit|Set|
+gen|2|Quant és la meitat de la meitat de cent?|25|50|20|10|
+gen|2|Quants segons hi ha en cinc minuts?|300|500|250|360|
+gen|2|Un tren elèctric va cap al nord. Cap on va el fum?|No treu fum|Al sud|Al nord|Cap amunt|És elèctric, criatura.
+gen|2|Què pesa més: un quilo de plom o un quilo de plomes?|Pesen igual|El plom|Les plomes|Depèn del dia|
+gen|2|Quants mesos tenen almenys 28 dies?|Tots dotze|Un|Sis|Onze|
+gen|2|Quantes cartes té la baralla espanyola completa, amb vuits i nous?|48|40|52|50|Sense comptar-hi els comodins.
+gen|2|Quin d'aquests NO és un coll de la baralla espanyola?|Trèvols|Copes|Oros|Bastos|
+gen|2|Quin coll falta a la baralla de pòquer? Piques, trèvols, diamants i...|Cors|Espases|Estrelles|Sols|
+gen|2|Als escacs, quina peça es mou en forma de L?|El cavall|L'alfil|La torre|La reina|
+gen|2|Quantes caselles té un tauler d'escacs?|64|100|49|81|
+gen|2|Quin és l'únic mes que pot tenir 28 dies justos?|Febrer|Gener|Abril|Novembre|
+gen|2|De quin color és la caixa negra d'un avió?|Taronja|Negra|Blanca|Groga|Així es troba millor.
+gen|2|Quin número d'emergències serveix a tota la Unió Europea?|112|911|091|061|
+gen|2|Què cau sempre però no es fa mai mal?|La pluja|Un got|Un plat|Un ou|
+gen|2|Què es mulla mentre eixuga?|La tovallola|El sol|L'assecador|El sabó|
+gen|2|Quantes cares té un dau normal?|Sis|Quatre|Vuit|Dotze|
+gen|3|En un dau normal, quant sumen sempre dues cares oposades?|Set|Sis|Vuit|Cinc|
+gen|2|Quin signe del zodíac es representa amb un cranc?|Càncer|Escorpí|Peixos|Taure|
+gen|2|Quin d'aquests invents és més antic?|La roda|La bicicleta|La impremta|La bombeta|
+gen|2|Quin rei mag porta l'encens, segons la tradició més estesa?|Gaspar|Melcior|Baltasar|El Pare Noel|
+gen|1|Quin dia és la Nit de Nadal?|24 de desembre|25 de desembre|31 de desembre|6 de gener|
+gen|1|Quants rens tiren del trineu del Pare Noel comptant-hi en Rudolph?|Nou|Sis|Dotze|Tres|
+gen|1|Quin dia venen els Reis Mags?|La nit del 5 al 6 de gener|La nit del 24 de desembre|L'1 de gener|El 14 de febrer|

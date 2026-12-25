@@ -1,0 +1,108 @@
+# mismo orden que otras.txt; las canciones no se traducen
+vf|Els flamencs són roses pel que mengen.|V|Pels pigments de les algues i els crustacis.
+vf|El cor d'una gamba és a la zona del cap.|V|El cap i el tòrax van junts. Allà el porta.
+vf|La mel ben guardada pot durar milers d'anys.|V|Se n'ha trobat en tombes egípcies.
+vf|Els plàtans creixen en arbres de fusta.|F|La platanera és una herba gegant.
+vf|Els pops tenen tres cors.|V|I tot i així s'enamoren poc.
+vf|La Gran Muralla xinesa es veu a ull nu des de la Lluna.|F|És un mite. Des de la Lluna no es distingeix.
+vf|El tomàquet és una fruita, botànicament parlant.|V|Però no el posis a la macedònia.
+vf|Els ratpenats són cecs.|F|Hi veuen. Alguns, força bé.
+vf|Escòcia té l'unicorn com a animal nacional.|V|De debò. L'unicorn.
+vf|Una girafa té més vèrtebres al coll que una persona.|F|Totes dues en tenim set.
+vf|Venus gira sobre si mateix en sentit contrari al de la Terra.|V|El planeta que va al revés.
+vf|Les vaques fan llet amb xocolata si són marrons.|F|S'ha preguntat en enquestes. De debò.
+vf|Oxford ja tenia universitat abans que existís l'Imperi asteca.|V|Ja s'hi feien classes al segle onze.
+vf|Les llúdrigues de vegades es donen la mà per dormir.|V|Així no se separen a l'aigua.
+vf|El sol surt per l'oest.|F|Surt per l'est. Avui també.
+vf|Els cargols poden dormir durant mesos.|V|Hi ha migdiades i migdiades.
+vf|Napoleó feia menys de metre i mig.|F|Feia prop de metre setanta.
+vf|L'aigua calenta i la freda sonen diferent quan cauen.|V|Pareu l'orella la propera vegada.
+vf|Els elefants adults salten molt bé.|F|No salten. I sort en tenim.
+vf|Hi ha més estrelles a l'univers que dies ha viscut un humà de cent anys.|V|Cent anys són uns 36.500 dies.
+vf|Les zebres són blanques i negres.|V|Aquesta era de regal.
+vf|Un dia a Venus dura més que un any a Venus.|V|Gira lentíssim sobre si mateix.
+vf|Els camells guarden aigua al gep.|F|Hi guarden greix.
+vf|El xiclet triga set anys a digerir-se si te l'empasses.|F|Surt al cap d'uns dies, com la resta.
+vf|Les formigues tenen pulmons diminuts.|F|Respiren per foradets del cos.
+vf|A Suïssa està prohibit tenir un sol conill porquí.|V|Se senten sols, així que mínim dos.
+vf|La Torre Eiffel creix una mica a l'estiu.|V|El ferro es dilata amb la calor.
+vf|El cos humà adult té més aigua que cap altra cosa.|V|Més o menys el seixanta per cent.
+vf|Els pingüins viuen al Pol Nord.|F|Viuen a l'hemisferi sud.
+vf|L'arc de Sant Martí es pot veure de nit.|V|Es diu arc lunar i és molt rar.
+vf|Les empremtes del nas de cada gos són úniques.|V|Com les nostres empremtes digitals.
+vf|Els toros s'enfaden perquè veuen el color vermell.|F|No distingeixen el vermell. Els provoca el moviment.
+vf|La llengua és l'os més fort del cos.|F|La llengua no té cap os.
+vf|Un llamp és més calent que la superfície del Sol.|V|Unes cinc vegades més.
+vf|La patata va arribar a Europa des d'Amèrica.|V|Abans, la truita era molt trista.
+vf|Els peixos de colors només tenen tres segons de memòria.|F|Recorden coses durant mesos.
+ma|Qui s'adormiria abans al cinema?
+ma|Qui triga més a estar a punt per sortir?
+ma|Qui sobreviuria menys temps sense mòbil?
+ma|Qui es menja l'últim tros sense preguntar?
+ma|Qui arribaria tard a la seva pròpia festa?
+ma|Qui explicaria el final d'una pel·lícula sense voler?
+ma|Qui faria millor de president de l'escala?
+ma|Qui es perdria encara que portés el GPS?
+ma|Qui cuinaria per a vint sense despentinar-se?
+ma|Qui guanyaria un concurs de ball?
+ma|Qui fa trampes als jocs i ho nega?
+ma|Qui sobreviuria millor en una illa deserta?
+ma|Qui adoptaria tots els gossos del carrer?
+ma|Qui riuria en el pitjor moment possible?
+ma|Qui explica els millors acudits dolents?
+ma|Qui parlaria amb un extraterrestre com si res?
+ma|Qui es presentaria a un concurs de la tele?
+ma|Qui s'apunta a tots els plans?
+ma|Qui guarda bosses dins d'una altra bossa?
+ma|Qui seria més perillós amb un karaoke?
+ma|Qui cridaria més en unes muntanyes russes?
+ma|Qui oblidaria per què ha anat a la cuina?
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=
+ca|=

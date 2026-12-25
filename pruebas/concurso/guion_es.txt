@@ -1,0 +1,259 @@
+# clave|texto que se oye y se subtitula. Las claves con varias líneas se van turnando sin repetir.
+hola|¡Buenas noches, buenas tardes, o la hora que sea ahí fuera! Bienvenidos a... ¡un, dos, tres, tot al revés!
+hola|¡Que suene el cencerro! ¡Bienvenidos a un, dos, tres, tot al revés! El concurso donde ganar está bien, pero picarse está mejor.
+hola2|Soy Don Cencerro. Colgué veinte años del cuello de una vaca, Paquita. Ella me dejó por un triángulo. Y ahora me toca aguantaros a vosotros.
+hola2|Soy Don Cencerro. Me dijeron: vas a presentar en la tele. Y yo entendí en una tele grande. En fin. Aquí estamos, en el salón.
+hola3|Las normas son fáciles. Yo pregunto, vosotros pulsáis, y el que gane friega los platos. ¿No? Bueno, eso ya lo habláis. ¡Empezamos!
+hola3|Mirad la tele, pulsad en el móvil, y si os equivocáis poned cara de que era una broma. ¡Vamos allá!
+hola_solo|¿Una sola persona? Pues entonces jugaré yo contra ti. Aviso: hago trampas, pero muy mal.
+lobby|Escanead el código, elegid personaje y poneos un nombre. El vuestro, a ser posible.
+lobby|Vamos entrando, que esto no es la cola del súper.
+lobby|Se está uniendo gente. Qué ilusión. La última vez vinieron dos, y uno se había equivocado de puerta.
+seguimos|¡Ya estamos de vuelta! Yo no me había dormido. Estaba mirando los párpados por dentro.
+pausa|Pausa. Podéis ir al baño. De uno en uno, que os conozco.
+# --- presentación de cada ronda
+r_calenta|Primera ronda: ¡calentando motores! Contestáis todos a la vez. Cuanto antes acertéis, más puntos. Y los que fallen, que estiren.
+r_calenta|Empezamos suave, con ¡calentando motores! Todos contestan. El más rápido se lleva propina, y no como en los bares.
+r_dedo|¡Dedo veloz! El primero que pulse el botón rojo, contesta. Si falla, pierde puntos, y los demás disimuláis la risa.
+r_dedo|¡Dedo veloz! Pulsad el rojo antes que nadie. Ojo: pulsar sin saber la respuesta es de valientes. O de mi primo, la campana de Murcia.
+r_robo|¡Manos largas! Contestáis todos, y el más rápido en acertar le roba puntos a quien quiera. Es legal. Lo ha dicho el becario.
+r_robo|Ronda de ¡manos largas! El más rápido roba puntos a otro. Mirad a la persona de al lado. Exacto. A esa.
+r_robo2|¡Vuelven las manos largas! Quien se creía a salvo, que esconda los puntos debajo del cojín.
+r_robo2|¡Manos largas, segunda parte! Es la hora de la venganza. En familia, que es donde mejor sale.
+r_dj|¡Dale al play! Quien lleva la música pone una canción, y los demás adivináis. Está prohibido cantar. Bueno, está desaconsejado.
+r_dj|¡Dale al play! Suena una canción y vosotros la reconocéis. Yo no canto. La última vez, Paquita dejó de dar leche.
+r_dj_no|Hoy no tenemos a nadie poniendo música, así que cambio de planes. El becario está llorando, pero se le pasará.
+r_reves|¡Un, dos, tres, tot al revés! En esta ronda nada funciona como debería. Leed bien la norma antes de cada pregunta. ¡O no, y nos reímos!
+r_reves|¡Tot al revés! A veces hay que fallar, a veces gana el lento, y a veces soy yo el que está boca abajo. Atentos a la norma.
+r_mayoria|¡La familia opina! No hay respuesta buena. Votad a quien creáis que votará la mayoría. Es como una cena familiar, pero con puntos.
+r_mayoria|¡La familia opina! Si votas lo mismo que la mayoría, puntúas. Lo que se diga aquí no se comenta en Nochevieja.
+r_olla|¡La olla exprés! Si aciertas, le pasas la olla a otro. Si te explota a ti, pierdes puntos. Y hueles a cocido toda la noche.
+r_olla|¡La olla exprés! Contesta bien y pásala corriendo. Va a explotar, y la tapa no la hemos encontrado nunca.
+r_faenas|¡Juego sucio! Antes de cada pregunta le haces una faena a otro en su móvil. Con cariño, pero que le duela.
+r_faenas|¡Juego sucio! Niebla, terremotos, siestas... Elegid víctima. Y luego en el postre os pedís perdón.
+r_apuesta|¿Te la juegas? Primero veis el tema, y después apostáis. Si aciertas, ganas lo apostado. Si no, bueno. Hay cosas peores. Pocas.
+r_apuesta|¿Te la juegas? Apostad según lo que creáis saber. Que suele ser mucho más de lo que sabéis.
+r_temas|¡El menú del día! Entre todos votáis el tema de cada pregunta. De segundo, lo que salga.
+r_temas|¡El menú del día! Votad el tema que os convenga. Los demás harán lo mismo, así que suerte.
+r_vf|¿Cuela o no cuela? Os cuento una cosa rarísima, y me decís si es verdad. Con uno de mis cuñados lo hago en cada cena.
+r_vf|¿Cuela o no cuela? Verdad o mentira. Fijaos en mi bigote: no os va a servir de nada.
+r_final|Y llegamos a... ¡la gran carrera! Vuestros puntos os dan ventaja en la salida. Quien acierta, corre. El primero en cruzar la meta, gana.
+r_final|¡La gran carrera! Los de delante salen con ventaja, pero aquí se remonta. Que se lo digan al caracol. ¡A correr!
+final_doble|¡Atención! ¡Última pregunta! ¡Y vale el doble!
+# --- mecánicas al revés
+v_falla|¡Falla a propósito! Quien marque la respuesta correcta, pierde puntos. Por fin, una pregunta para mi cuñado.
+v_falla|Aquí gana quien falla. Elige una respuesta mala. Lo que llevas haciendo toda la noche, pero queriendo.
+v_boca|¡Todo boca abajo! No giréis la tele. En serio. No giréis la tele.
+v_boca|Uy. El becario ha colgado el plató al revés. ¡No doy para sustos!
+v_letras|¡Las letras están del revés! Leed hacia atrás. Yo me callo, que bastante lío hay.
+v_lento|¡Gana el más lento! La propina se la lleva el último en acertar, pero antes de que acabe el tiempo. Aguantad... aguantad...
+# --- mientras contestan
+prisa|¡Cinco segundos! Yo en cinco segundos me hago la cena.
+prisa|¡Venga, que se enfría la tele!
+prisa|¡Va, va, va! ¡Que el botón no muerde!
+prisa|¿Falta alguien? No quiero señalar. Pero falta alguien.
+prisa|¡Se acaba el tiempo! ¡Y mi paciencia, que era de oferta!
+# --- pulsador
+pulsa|¡Tenemos dedo!
+pulsa|¡Alguien ha pulsado! ¡Y parece que queriendo!
+pulsa|¡Quieto todo el mundo!
+pulsa|¡Ese dedo va dopado!
+nadie_pulsa|Nadie. Ni un dedo. Qué silencio más bonito y más triste.
+nadie_pulsa|¿Hola? ¿Seguís ahí? ¿O estáis con el turrón?
+nadie_pulsa|Nadie se atreve. Pues la respuesta era esta. Apuntadla para la próxima vida.
+rebote|¡Rebote! ¿Alguien más listo en la sala?
+rebote|¡Pues no! ¡Queda libre! ¡Al ataque!
+rebote|¡Mal! ¡Barra libre para los demás!
+# --- resultados generales
+todos|¡Todos bien! ¿Os habéis copiado? Me da igual. Estoy emocionado.
+todos|¡Pleno! Voy a tener que poner preguntas más difíciles. O cambiaros a vosotros.
+todos|¡Lo ha acertado todo el mundo! Paquita estaría orgullosa. Y era una vaca muy exigente.
+ninguno|¡Nadie! ¡Ni uno! Ni por casualidad, que era una entre cuatro.
+ninguno|Cero aciertos. Apagad la luz, que la vergüenza no se vea desde la calle.
+ninguno|Nadie ha acertado. Voy a mirar para otro lado, silbando.
+ninguno|Madre mía. Le pregunto a la planta del salón y saca más nota.
+algunos|Unos sí, y otros... qué bien os sientan los personajes.
+algunos|Hay de todo, como en las bandejas de turrón: lo bueno y el de fruta escarchada.
+algunos|¡Muy bien! Los que habéis acertado, claro. Los demás, muy bien vestidos.
+algunos|Repartidos los puntos. Y las excusas ya las vais repartiendo vosotros.
+algunos|Correcto para unos. Para otros, aprendizaje, que es como se llama ahora a fallar.
+algunos|Bien, bien. He visto cosas peores. En esta misma casa. Hace dos minutos.
+algunos|¡Eso es! Y a los que no, un aplauso flojito.
+uno_solo|¡Solo una persona lo sabía! Mirad qué cara de satisfacción. Insoportable.
+uno_solo|¡Un único acierto! Los demás estabais de acompañamiento, como la guarnición.
+uno_falla|¡Han acertado todos menos uno! No voy a decir quién. Está en la pantalla, bien grande.
+# --- tras el nombre del personaje
+bien_rapido|¡El más rápido! ¡Ese dedo echa humo!
+bien_rapido|¡Primero en acertar! ¿Eso es saber, o te has sentado encima del móvil?
+bien_rapido|¡Qué velocidad! Yo a esa hora todavía estaba leyendo la pregunta.
+bien_rapido|¡Ha volado! Que alguien le mire las pilas.
+bien_buzz|¡Correcto! ¡Y con una seguridad que da rabia!
+bien_buzz|¡Sí señor! ¡Puntazo!
+bien_buzz|¡Acierto! Ya puedes estar insufrible hasta mañana.
+bien_buzz|¡Bien! ¡Rápido y con razón! En esta familia eso no se había visto.
+mal_buzz|¡No! Pero lo has dicho con una elegancia...
+mal_buzz|¡Pues no! El dedo iba bien. Lo que falla está más arriba.
+mal_buzz|¡Incorrecto! Mucha prisa para llegar a ninguna parte.
+mal_buzz|¡No! Me ha dolido hasta a mí, y soy de metal.
+mal_buzz|¡Uy, no! Pero gracias por participar tan fuerte.
+tarde_buzz|¡Tiempo! Has pulsado para salir en la tele, ¿verdad?
+tarde_buzz|¡Se acabó! Pulsar y quedarse mirando. Un clásico.
+racha|¡Tres seguidas! ¡Que alguien le quite el móvil!
+racha|¡Está en racha! Investigadlo. Y de paso, preguntadle por la lotería.
+racha_mala|Tranquilidad, que aquí lo importante es... no, espera. Lo importante es ganar. Lo siento.
+racha_mala|¿Cómo vas por ahí abajo? Te mando un bocadillo.
+# --- robos, olla y faenas
+roba_elige|¡A robar! ¿A quién le vaciamos los bolsillos?
+roba_elige|¡Elige víctima! Sin rencor. Bueno, con el justo.
+robado|¡Robo consumado! Esto en Navidad es feísimo. ¡Me encanta!
+robado|¡Zas! ¡Puntos que vuelan! Que conste que yo no he visto nada.
+robado|¡Hurto en directo! El becario ya está llamando a un abogado.
+robado|¡Se lo ha llevado! Y ni las gracias ha dado.
+robo_nadie|Nadie ha acertado, así que nadie roba. Qué gente tan honrada. Y tan despistada.
+olla_porra|Antes de encenderla: ¿a quién creéis que le va a explotar?
+olla_va|¡Olla en marcha! ¡Pásala!
+olla_pasa|¡Fuera de aquí!
+olla_pasa|¡Toda tuya!
+olla_pasa|¡Pásala, pásala!
+olla_pasa|¡Que quema!
+olla_boom|¡Buuum! ¡Garbanzos hasta en las cortinas!
+olla_boom|¡Ha explotado! ¡Cocido para todos!
+olla_boom|¡Pum! Que alguien traiga una fregona. Y un chorizo.
+faena_elige|Tenéis una faena cada uno. ¿A quién se la hacemos?
+faena_elige|¡Hora de portarse mal! Elegid objetivo.
+faena_elige|Otra ronda de maldades. Con una sonrisa, que así parece un accidente.
+faena_mucha|¡Todos contra uno! Qué familia tan unida.
+faena_mucha|¡Se han ensañado! Algo habrá hecho en la cena.
+apuesta_va|Haced vuestras apuestas. Con la cabeza. O con lo que tengáis a mano.
+apuesta_va|¿Cuánto os jugáis? No es dinero de verdad. Pero la dignidad sí.
+apuesta_gorda|¡Lo ha apostado todo y ha acertado! ¡Que le den un anuncio de coches!
+apuesta_ruina|¡Todo al garete! Me ha recordado a mi inversión en triángulos.
+temas_va|¿Qué os apetece? Votad tema.
+temas_va|Siguiente plato. ¿De qué lo queréis?
+mayoria_gana|¡La familia ha hablado! Y no se admiten reclamaciones.
+mayoria_gana|¡Ahí está el resultado! Yo no digo nada, pero asiento muy fuerte.
+mayoria_gana|¡Sorpresa para nadie!
+mayoria_gana|¡Votación cerrada! El afectado puede llorar en la cocina.
+vf_verdad|¡Colaba, porque era verdad!
+vf_verdad|¡Verdad verdadera! El mundo es rarísimo.
+vf_mentira|¡Mentira cochina! Me lo he inventado con esta cara.
+vf_mentira|¡No colaba! Era más falso que mi bronceado.
+# --- música
+dj_busca|Un momento, que preparan la canción. Id aclarando la garganta. No, para cantar no.
+dj_busca|Están buscando la canción. Haced como que charláis. Bla, bla, bla. Muy natural.
+dj_quien|Necesito a alguien que ponga las canciones. ¿Quién se ofrece? Que lo diga en su móvil.
+dj_suena|¡Silencio, que suena!
+dj_suena|¡Orejas arriba!
+dj_fin|¡Ya podéis cortar la música! O bailar. Yo no juzgo. Bueno, sí.
+# --- clasificación
+tabla|¡A ver cómo va la cosa!
+tabla|¡Clasificación! Respirad hondo.
+tabla|Redoble... bueno, no hay presupuesto. ¡La clasificación!
+lider|va en cabeza. ¡A por ese primer puesto, sin piedad!
+lider|manda en la clasificación. Ya le han crecido los humos, y eso que es buena gente.
+lider|va primero. Disfrútalo, que aquí arriba hace mucho viento.
+ultimo|cierra la clasificación. Alguien tiene que sujetarla por abajo.
+ultimo|va último. ¡Pero con una actitud estupenda!
+ultimo|está calentando. Lleva un rato, pero está calentando.
+sube|¡menudo subidón! ¿Qué has desayunado?
+sube|¡adelantando por la derecha!
+empate|¡Empate en cabeza! ¡Esto se pone feo! ¡Qué bien!
+# --- relleno
+chiste|Mi primo el campanario dice que está muy alto. Yo le digo que se le ha subido a la cabeza.
+chiste|El becario me pregunta si le vamos a pagar. Qué gracioso es este chico.
+chiste|¿Sabéis qué le dice un cencerro a otro? Nada, porque estamos cada uno en una vaca. Es una profesión muy solitaria.
+chiste|Yo con Paquita vi mundo. Vi el prado de arriba, y el prado de abajo.
+chiste|Si veis humo detrás de la tele, es el becario pensando.
+chiste|Me peino el bigote con mantequilla. Por eso me siguen las tostadas.
+chiste|El triángulo y yo no nos hablamos. Él va siempre dando la nota. Una. Siempre la misma.
+chiste|Este plató costó catorce euros. Y sobraron tres.
+# --- final
+meta|¡Han cruzado la meta! ¡Tenemos ganador!
+gana|¡gana el concurso! ¡Aplausos! ¡Abrazos! ¡Envidia de la buena!
+gana|¡es quien gana hoy! ¡Ya no habrá quien aguante eso hasta Reyes!
+gana_equipo|¡Tenemos equipo ganador! Los demás, a recoger la mesa.
+adios|Ha sido un placer. Mentira, ha sido un caos. ¡Pero qué caos más bonito! ¡Hasta la próxima, y que suene el cencerro!
+adios|Me voy, que Paquita me ha escrito. Bueno, ha mugido. ¡Gracias por jugar! ¡Buenas noches!
+error|Uy. Esto no estaba en el guion. Dadme un segundo, que riño al becario.
+# --- nombres de personajes
+n_croqueta|¡Croqueta Cañera!
+n_abuela|¡Abuela Turbo!
+n_gamba|¡Gamba Flamenca!
+n_pepino|¡Pepino Cachas!
+n_paloma|¡Paloma de Negocios!
+n_vaca|¡Vaca Espacial!
+n_pulpo|¡Pulpo Cocinillas!
+n_cactus|¡Cactus Mimoso!
+n_caracol|¡Caracol Nitro!
+n_oveja|¡Oveja Punki!
+n_tortilla|¡Tortilla Enmascarada!
+n_pinguino|¡Pingüino Dominguero!
+n_calcetin|¡Calcetín Perdido!
+n_buho|¡Búho Trasnochador!
+n_llama|¡Llama Divina!
+n_dino|¡Dino Oficinista!
+n_presen|¡Yo! ¡Don Cencerro!
+# --- piques propios: b_ cuando acierta, m_ cuando falla
+b_croqueta|¡Crujiente por fuera y lista por dentro!
+m_croqueta|¡Se te ha quemado la respuesta!
+b_abuela|¡Esa abuela no hace punto, hace pleno!
+m_abuela|¡Derrape! Pues a la siguiente, y con casco.
+b_gamba|¡Olé, olé y olé esa gamba!
+m_gamba|¡Mucho taconeo y poca respuesta!
+b_pepino|¡Tiene músculo hasta en la memoria!
+m_pepino|¡Mucho bíceps y poco repaso!
+b_paloma|¡Negocio redondo!
+m_paloma|¡La bolsa se desploma! ¡Y la paloma detrás!
+b_vaca|¡Un pequeño paso para la vaca, un gran paso para la leche!
+m_vaca|¡Houston, tenemos una vaca con problemas!
+b_pulpo|¡Ocho patas y las ocho saben la respuesta!
+m_pulpo|¡Ocho patas y las ha metido todas!
+b_cactus|¡Bien pinchado! ¿Un abrazo? No, gracias, de lejos.
+m_cactus|¡Has pinchado! Ven, que te abrace otro.
+b_caracol|¡El caracol ha derrapado y ha acertado!
+m_caracol|¡Tanta prisa y te has dejado el cerebro en la concha!
+b_oveja|¡Esa oveja no sigue al rebaño!
+m_oveja|¡Beee! ¡Mal!
+b_tortilla|¡Con cebolla o sin cebolla, pero con cabeza!
+m_tortilla|¡Se ha dado la vuelta a la tortilla! ¡Y se ha caído!
+b_pinguino|¡Más fresco que una lechuga!
+m_pinguino|¡Patinazo sobre hielo!
+b_calcetin|¡El calcetín ha encontrado algo! ¡La respuesta!
+m_calcetin|¡Sigue perdido! Mirad detrás de la lavadora.
+b_buho|¡Despierto cuando hace falta!
+m_buho|¡Eso lo has contestado dormido!
+b_llama|¡Divina, estupenda y encima sabe!
+m_llama|¡La llama se ha apagado!
+b_dino|¡Millones de años de experiencia laboral!
+m_dino|¡Esa respuesta se extinguió hace mucho!
+b_presen|¡Toma! ¡Y eso que escribí yo las preguntas y no me acordaba!
+m_presen|¡Fallo yo! Esta parte la cortaremos en la edición.
+# --- más variedad en lo que más suena
+algunos|Unos a la izquierda, otros a la derecha, y el becario debajo de la mesa.
+algunos|¡Así me gusta! Dudando, pero con estilo.
+algunos|Media sala celebra y la otra media mira al techo. Precioso.
+algunos|Esa era la buena. Las otras tres las puse para haceros compañía.
+algunos|Los que han acertado, que no lo cuenten. Bueno, contadlo un poquito.
+algunos|Punto para unos cuantos. A Paquita también le habría costado, y eso que rumiaba mucho las cosas.
+algunos|¡Bien jugado! Y los demás, bien sentados.
+algunos|Se oyen celebraciones y se oyen excusas. Esto ya es una familia.
+algunos|Ni tan mal, ni tan bien. Como la ensaladilla de ayer.
+algunos|¡Vamos! Quien haya fallado, que respire, que quedan preguntas para fallar.
+algunos|Reparto de puntos hecho. Si alguien quiere llorar, el sofá es suyo.
+bien_rapido|¡Eso no es un dedo, es un relámpago!
+bien_rapido|¡Ha contestado antes de que yo cogiera aire!
+bien_rapido|¡Cómo corre! Que alguien compruebe si lleva cafeína.
+bien_rapido|¡Visto y no visto! Bueno, visto. Y anotado.
+bien_rapido|¡Veloz como la abuela cuando oye «hay que recoger»!
+bien_rapido|¡Un cohete! ¡Propina para esa mesa!
+bien_buzz|¡Exacto! Yo también lo sabía. Me lo acababan de decir al oído.
+bien_buzz|¡Correctísimo! ¡Que suene el cencerro!
+bien_buzz|¡Ole! ¡Eso es pulsar con fundamento!
+bien_buzz|¡Era esa! Me has fastidiado un chiste buenísimo sobre fallar.
+bien_buzz|¡Premio! No hay premio. Pero hay puntos.
+bien_buzz|¡Diana! ¡Y sin despeinarse!
+mal_buzz|¡No, no y no! Pero la cara de seguridad, de diez.
+mal_buzz|¡Has corrido mucho para tropezar justo aquí!
+mal_buzz|¡Error! Lo apuntaremos en el álbum familiar.
+mal_buzz|¡Casi! Bueno, casi no. Lejísimos.
+mal_buzz|¡Tampoco! Pero gracias por romper el hielo. Y la racha.
