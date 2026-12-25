@@ -45,16 +45,16 @@ ser|3|¿Cómo se llama el pueblo de «Stranger Things»?|Hawkins|Riverdale|Twin 
 ser|3|¿Qué lema tiene la casa Stark en «Juego de tronos»?|Se acerca el invierno|Fuego y sangre|Oye mi rugido|Nuestra es la furia|
 ser|2|¿En qué calle está la comunidad de «Aquí no hay quien viva»?|Desengaño|Mayor|Embajadores|La Esperanza|Desengaño, 21. Existe de verdad y está en Madrid.
 ser|2|¿Qué juego infantil es el primero de «El juego del calamar»?|Luz roja, luz verde|La cuerda|Las canicas|El pañuelo|
-ser|2|¿Cómo se llama el dueño del bar de «Los Simpson»?|Moe|Barney|Apu|Lenny|
+ser|1|¿Cómo se llama el dueño del bar de «Los Simpson»?|Moe|Barney|Apu|Lenny|
 ser|3|¿Qué doctor cojea y siempre acierta el diagnóstico raro?|House|Shepherd|Vilches|Ross|
-ser|2|¿Qué bebida toma sin parar Homer Simpson?|Cerveza Duff|Batido de fresa|Zumo de naranja|Café helado|
+ser|1|¿Qué bebida toma sin parar Homer Simpson?|Cerveza Duff|Batido de fresa|Zumo de naranja|Café helado|
 ser|3|¿Qué actor da vida al Profesor en «La casa de papel»?|Álvaro Morte|Pedro Alonso|Miguel Herrán|Jaime Lorente|
 ser|3|¿Cuántas temporadas tiene «Friends»?|Diez|Siete|Ocho|Doce|
-ser|2|¿Qué familia de la tele tiene una mano suelta llamada Cosa?|Los Addams|Los Monster|Los Picapiedra|Los Jetson|
-ser|2|¿Dónde trabaja Pedro Picapiedra?|En una cantera|En un banco|En una granja|En una escuela|
+ser|1|¿Qué familia de la tele tiene una mano suelta llamada Cosa?|Los Addams|Los Monster|Los Picapiedra|Los Jetson|
+ser|1|¿Dónde trabaja Pedro Picapiedra?|En una cantera|En un banco|En una granja|En una escuela|
 ser|3|¿Qué ciudad es el escenario principal de «Peaky Blinders»?|Birmingham|Londres|Liverpool|Glasgow|
 ser|2|¿Qué superhéroe torpe decía «no contaban con mi astucia»?|El Chapulín Colorado|El Chavo del Ocho|El Hombre Hormiga|El Zorro|
-ser|3|¿En qué serie sale el Ministerio donde trabajan Amelia, Alonso y Julián?|El Ministerio del Tiempo|Águila Roja|Isabel|Las chicas del cable|
+ser|2|¿De qué serie son Amelia, Alonso y Julián?|El Ministerio del Tiempo|Águila Roja|Isabel|Las chicas del cable|
 # --- DEPORTES
 dep|3|¿En qué ciudad se celebraron los Juegos Olímpicos del año 2000?|Sídney|Atlanta|Atenas|Pekín|
 dep|3|¿Cuántos puntos vale un «touchdown» en fútbol americano?|Seis|Siete|Tres|Cinco|El séptimo se gana aparte, con la patada.
@@ -133,11 +133,11 @@ art|2|¿Quién pintó «La noche estrellada»?|Van Gogh|Monet|Picasso|Cézanne|
 art|3|¿Quién pintó «El grito»?|Edvard Munch|Gustav Klimt|Vincent van Gogh|Paul Gauguin|
 art|3|¿Quién pintó «Los fusilamientos del 3 de mayo»?|Goya|Velázquez|El Greco|Sorolla|
 art|3|¿En qué ciudad está el museo Guggenheim más famoso de España?|Bilbao|Madrid|Valencia|Santander|
-art|2|¿Quién escribió «Harry Potter»?|J. K. Rowling|Agatha Christie|Suzanne Collins|Roald Dahl|
+art|1|¿Quién escribió «Harry Potter»?|J. K. Rowling|Agatha Christie|Suzanne Collins|Roald Dahl|
 art|3|¿Quién creó al detective Hércules Poirot?|Agatha Christie|Arthur Conan Doyle|Edgar Allan Poe|Georges Simenon|
 art|3|¿Quién escribió «Rimas y leyendas»?|Bécquer|Espronceda|Machado|Zorrilla|
 art|3|¿Quién esculpió el «David» de mármol que está en Florencia?|Miguel Ángel|Donatello|Bernini|Rafael|Sí, los cuatro suenan a tortuga. Bueno, tres.
-art|2|¿Cómo se llama la novia imaginaria de don Quijote?|Dulcinea|Melibea|Julieta|Doña Inés|
+art|1|¿Cómo se llama la novia imaginaria de don Quijote?|Dulcinea|Melibea|Julieta|Doña Inés|
 art|3|¿Quién pintó relojes que se derriten?|Dalí|Miró|Picasso|Magritte|
 art|3|¿Quién escribió «El principito»?|Antoine de Saint-Exupéry|Julio Verne|Victor Hugo|Alejandro Dumas|
 art|3|¿En qué país vivía Ana Frank cuando escribió su diario?|Países Bajos|Alemania|Bélgica|Polonia|
@@ -146,27 +146,27 @@ art|3|¿Qué pintor llenó sus cuadros de playas valencianas y luz?|Joaquín Sor
 art|3|¿Qué novela empieza en un lugar de la Mancha?|Don Quijote|La Celestina|El Lazarillo|La Regenta|
 art|3|¿Quién escribió «La metamorfosis», donde un hombre despierta convertido en bicho?|Franz Kafka|Hermann Hesse|Thomas Mann|Albert Camus|El lunes de cualquiera.
 # --- TECNOLOGÍA E INVENTOS
-tec|2|¿Qué empresa fabrica el iPhone?|Apple|Samsung|Google|Nokia|
+tec|1|¿Qué empresa fabrica el iPhone?|Apple|Samsung|Google|Nokia|
 tec|3|¿Quién fundó Microsoft junto a Paul Allen?|Bill Gates|Steve Jobs|Mark Zuckerberg|Elon Musk|
 tec|2|¿Qué significa la «w» repetida tres veces al empezar una web?|World Wide Web|World Web Work|Wide Web Wire|Web World Window|
 tec|3|¿Quién patentó el teléfono en 1876?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse|Meucci tuvo la idea antes. Pero no tuvo el dinero.
 tec|3|¿Cuántos bits tiene un byte?|Ocho|Diez|Cuatro|Dieciséis|
-tec|2|¿Qué fontanero con bigote es la estrella de Nintendo?|Mario|Sonic|Link|Pac-Man|
+tec|1|¿Qué fontanero con bigote es la estrella de Nintendo?|Mario|Sonic|Link|Pac-Man|
 tec|3|¿Qué español inventó el autogiro?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol|
 tec|3|¿Qué invento español consiste en un palo y un caramelo?|El Chupa Chups|El Magnum|El Calippo|El algodón de azúcar|Y el logotipo lo dibujó Dalí.
-tec|2|¿Qué videojuego consiste en encajar piezas que caen?|Tetris|Pac-Man|Pong|Space Invaders|
+tec|1|¿Qué videojuego consiste en encajar piezas que caen?|Tetris|Pac-Man|Pong|Space Invaders|
 tec|3|¿Qué hermanos volaron en el primer avión con motor?|Wright|Lumière|Montgolfier|Grimm|
 tec|3|¿Qué inventaron los hermanos Lumière?|El cinematógrafo|La bombilla|El fonógrafo|El globo|
-tec|2|¿Qué red social tenía un pajarito azul?|Twitter|Facebook|TikTok|Instagram|
+tec|1|¿Qué red social tenía un pajarito azul?|Twitter|Facebook|TikTok|Instagram|
 tec|3|¿En qué año salió el primer iPhone?|2007|2001|2004|2010|
 # --- COMIDA
 com|3|¿De qué está hecho el tofu?|De soja|De arroz|De leche de cabra|De trigo|
 com|3|¿Qué especia es la más cara del mundo?|El azafrán|La vainilla|La canela|El cardamomo|
-com|3|¿De qué país es la «feijoada»?|Brasil|Portugal|Italia|México|También hay una versión portuguesa, pero el plato nacional es el brasileño.
+com|3|¿De qué país es plato nacional la «feijoada»?|Brasil|México|Argentina|Perú|Alubias negras con carne. Después, siesta obligatoria.
 com|2|¿De qué país es el «kimchi»?|Corea|Japón|Tailandia|Vietnam|
 com|3|¿De qué pescado son los huevos del caviar auténtico?|Esturión|Salmón|Trucha|Atún|
-com|1|¿Qué fruta era una pasa antes de arrugarse?|La uva|La ciruela|El higo|El albaricoque|
-com|3|¿Con qué se hace el auténtico «calçot» que se moja en salsa?|Con cebolla tierna|Con puerro|Con espárrago|Con apio|
+com|1|¿Qué fruta se seca para hacer las pasas?|La uva|La sandía|La piña|El melón|
+com|3|¿Qué es un «calçot»?|Una cebolla tierna|Un puerro silvestre|Un espárrago gordo|Un ajo gigante|
 com|3|¿Qué queso italiano lleva el tiramisú?|Mascarpone|Ricotta|Mozzarella|Parmesano|
 com|2|¿Qué bebida se hace con uvas y burbujas en el Penedès?|Cava|Sidra|Champán|Lambrusco|
 com|3|¿De qué ciudad es típico el pan llamado «mollete», famoso en Málaga?|Antequera|Ronda|Marbella|Nerja|
@@ -174,27 +174,27 @@ com|3|¿De qué ciudad es típico el pan llamado «mollete», famoso en Málaga?
 len|3|¿Qué significa «procrastinar»?|Dejarlo para luego|Hablar demasiado|Comer deprisa|Mentir un poco|Esta la explico mañana.
 len|3|¿Qué palabra significa casi lo mismo que «perspicaz»?|Agudo|Torpe|Lento|Callado|
 len|3|¿Cuál de estas palabras viene del árabe?|Almohada|Ventana|Mesa|Puerta|
-len|3|¿Cuál de estas palabras lleva tilde?|Difícil|Examen|Joven|Imagen|
-len|3|¿Qué es un «hapax»?|Una palabra que aparece una sola vez|Un pescado de roca|Un error de imprenta|Un tipo de sombrero|
+len|3|Una de estas palabras va sin su tilde. ¿Cuál es?|Dificil|Examen|Joven|Imagen|Difícil lleva tilde. Era difícil, lo sé.
+len|3|¿Qué es un «hápax»?|Una palabra que aparece una sola vez|Un pescado de roca|Un error de imprenta|Un tipo de sombrero|
 len|3|¿Qué figura literaria hay en «tus dientes son perlas»?|Metáfora|Hipérbole|Onomatopeya|Ironía|
 len|2|¿Cómo se dice «queso» en francés?|Fromage|Formaggio|Käse|Queijo|
-len|3|¿Qué lengua se habla en Brasil?|Portugués|Español|Brasileño|Francés|
+len|1|¿Qué lengua se habla en Brasil?|Portugués|Español|Brasileño|Francés|
 len|3|¿Cómo se llama el miedo a los espacios cerrados?|Claustrofobia|Agorafobia|Acrofobia|Hidrofobia|
 len|3|¿Cuál es el plural correcto de «régimen»?|Regímenes|Régimenes|Regimenes|Régimens|
 len|2|¿Cómo sigue? «De tal palo...»|Tal astilla|Tal tortilla|Tal cepillo|Tal hoguera|
 len|2|¿Cómo sigue? «A río revuelto...»|Ganancia de pescadores|Zapatos mojados|Patos contentos|Barca en la orilla|
-len|3|¿Cómo se llama quien nace en Badajoz?|Pacense|Badajocense|Bajadense|Pajareño|
+len|3|¿Cómo se llama quien nace en Badajoz?|Pacense|Badajocino|Bajadense|Pajareño|
 # --- UN POCO DE TODO
 gen|3|¿Cuánto es el quince por ciento de doscientos?|Treinta|Quince|Veinticinco|Cuarenta|
 gen|3|¿Cuál es el siguiente número? Uno, uno, dos, tres, cinco, ocho...|Trece|Diez|Once|Dieciséis|Cada número es la suma de los dos anteriores.
 gen|3|¿Cuántos grados suman los ángulos de un triángulo?|Ciento ochenta|Noventa|Trescientos sesenta|Doscientos|
-gen|3|¿Qué piedra preciosa es verde?|La esmeralda|El rubí|El zafiro|El topacio|
+gen|1|¿Qué piedra preciosa es verde?|La esmeralda|El rubí|El zafiro|El topacio|
 gen|2|¿Cuántos ceros tiene un millón?|Seis|Cinco|Siete|Nueve|
 gen|3|¿Cuál es el número primo más pequeño?|Dos|Uno|Tres|Cero|El uno no cuenta. Está muy dolido.
 gen|3|Si un reloj marca las tres en punto, ¿qué ángulo forman las agujas?|Noventa grados|Cuarenta y cinco grados|Ciento veinte grados|Sesenta grados|
-gen|3|¿Qué moneda se usa en Japón?|El yen|El yuan|El won|El baht|
+gen|2|¿Qué moneda se usa en Japón?|El yen|El yuan|El won|El baht|
 gen|3|¿Cuántas estrellas tiene la bandera de la Unión Europea?|Doce|Quince|Veintisiete|Diez|No van con el número de países. Es un círculo perfecto.
-gen|3|¿Cuántos años son un lustro?|Cinco|Diez|Veinte|Cincuenta|
+gen|2|¿Cuántos años son un lustro?|Cinco|Diez|Veinte|Cincuenta|
 gen|2|¿Qué piedra empieza siendo carbono y acaba en un anillo?|El diamante|La perla|El ámbar|El jade|
 gen|3|Tres gatos cazan tres ratones en tres minutos. ¿Cuántos gatos cazan cien ratones en cien minutos?|Tres|Cien|Treinta y tres|Diez|Los mismos tres, y sin horas extra.
 gen|3|¿Qué instrumento mide los terremotos?|El sismógrafo|El barómetro|El anemómetro|El altímetro|

@@ -40,10 +40,10 @@ async function cabecera(){music('off');globo('');clase('cine',1);tvCabecera();fx
 fx.ovacion=()=>rafaga('ovacion',.75);
 function tvPresenta(p,i,n){amb(['azul','oro','rojo','verde'][i%4]);destello('#fff3dc');limpiaJ();const e=jE(p.u);if(e)e.classList.add('foco');$('#rot').textContent=tr('concursante',{a:i+1,b:n});pone('<div class="desf'+eqc(p)+'"><div class="cono"></div>'+img(p.c)+'<div class="cart"><b>'+esc(p.n)+'</b><span>'+esc(cn(p.c))+'</span></div></div>',{claro:1})}
 async function desfile(){const l=jug(),n=l.length;music('tabla');await cortina();tvPortada();await di('desfile');for(let i=0;i<n;i++){const p=l[i];if(!P(p.u))continue;fx.barre();tvPresenta(p,i,n);fx.pum();await sleep(250);await di((n<=5?'p_':'n_')+p.c);await sleep(n<=5?500:350)}
-  limpiaJ();await cortina();tvPortada();fx.aplauso();await di('desfile2')}
+  limpiaJ();await cortina();$('#rot').textContent='';tvPortada();fx.aplauso();await di('desfile2')}
 /* ---------- la noche entera (sustituye a run, tabla y finPartida de juego.js con más puesta en escena) ---------- */
 run=async function(){const f=FLOW;deshaz();clase('cine',0);try{
-  if(!S.hola){await cabecera();S.hola=1;save();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await desfile();await di('hola3')}
+  if(!S.hola){S.hola=1;save();await cabecera();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await desfile();await di('hola3')}
   while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
     if(!S.ini){S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('off');await cortina();tvRonda(p.r);fx.ronda();await sleep(2300);music('tabla');await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(700);await cortina();S.ini=1;S.rs=0;S.msg=null;reparte();save()}
     const med=()=>S.qi?S.rs/S.qi:0;
@@ -56,7 +56,10 @@ run=async function(){const f=FLOW;deshaz();clase('cine',0);try{
 finPartida=async function(){S.sc='fin';S.msg=null;save();const m=meta();music('off');fx.ovacion();tvCarrera(null,true);await di('meta');await cortina();S.gan=m;save();pushState(1);tvPodio();fx.zas();await sleep(2300);clase('sus',0);fx.redoble();await sleep(950);amb('oro');fx.gana();await sleep(2600);
   if(S.modo==='eq')await di('gana_equipo');else await di(nomv(m[0].u),'gana');music('tabla');await di('adios')};
 /* ---------- preguntas: más nivel según avanza la noche, y se avisa cuando viene una difícil ---------- */
-pickQ=function(o){o=o||{};const pr=S.ri/Math.max(1,S.plan.length-1),r=Math.random(),n=o.n||(r<.32-pr*.16?1:r<.85-pr*.13?2:3);
+// preguntas que se destripan entre sí: nunca las dos en la misma partida
+const PAR={q110:'q384',q384:'q110',q145:'q355',q355:'q145',m12:'m28',m28:'m12'};
+{const g=toma;toma=function(l,f){const u=new Set(S.us),ok=l.filter(q=>!(PAR[q.id]&&u.has(PAR[q.id])));return g(ok.length?ok:l,f)}}
+pickQ=function(o){o=o||{};const pr=S.ri/Math.max(1,S.plan.length-1),r=Math.random(),cal=(S.plan[S.ri]||{}).r==='calenta',n=o.n||(cal?(r<.75?1:2):r<.32-pr*.16?1:r<.85-pr*.13?2:3);
   const q=toma(DATOS.q,q=>(!o.t||q.t===o.t)&&(!o.f||o.f(q))&&(o.t||q.t!==S.lt)&&q.n===n)||0;S.lt=q.t;
   const t=tx(q),ix=shuffle([0,1,2,3]),ok=ix.indexOf(q.c),hide={};jug().forEach(p=>{if(p.pk)hide[p.u]=rnd([0,1,2,3].filter(i=>i!==ok))});
   return{id:q.id,t:q.t,n:q.n,q:t.q,o:ix.map(i=>t.o[i]),ok,d:t.d,hide}};
