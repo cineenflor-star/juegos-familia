@@ -1,0 +1,274 @@
+# tema|nivel|pregunta|correcta|mal|mal|mal|dato opcional
+# --- MÚSICA
+mus|1|¿Cuántas cuerdas tiene una guitarra española clásica?|Seis|Cuatro|Ocho|Diez|
+mus|1|¿Qué instrumento se toca con un arco?|El violín|La trompeta|El piano|El tambor|
+mus|1|¿De qué ciudad inglesa eran los Beatles?|Liverpool|Londres|Mánchester|Birmingham|
+mus|2|¿Qué instrumento tocaba Paco de Lucía?|La guitarra|El violín|El piano|La trompeta|
+mus|1|¿Qué cantante colombiana nació en Barranquilla y canta «Hips Don't Lie»?|Shakira|Karol G|Thalía|Paulina Rubio|
+mus|2|¿Qué compositor siguió escribiendo música estando sordo?|Beethoven|Vivaldi|Bach|Chopin|Su Novena sinfonía la estrenó ya sordo.
+mus|2|¿Quién compuso «Las cuatro estaciones»?|Vivaldi|Mozart|Verdi|Beethoven|
+mus|2|¿Cuántas teclas tiene un piano normal?|88|66|100|72|52 blancas y 36 negras.
+mus|1|¿A qué familia de instrumentos pertenece la trompeta?|Viento|Cuerda|Percusión|Teclado|
+mus|2|¿Qué grupo sueco ganó Eurovisión con «Waterloo»?|ABBA|Roxette|Europe|Ace of Base|Fue en 1974.
+mus|2|¿Qué grupo cantaba «Hijo de la luna»?|Mecano|La Oreja de Van Gogh|Presuntos Implicados|Olé Olé|
+mus|2|¿Quién era el cantante de Queen?|Freddie Mercury|Mick Jagger|David Bowie|Elton John|
+mus|1|¿Qué instrumento de cuerda es enorme y lo tocan los ángeles en los dibujos?|El arpa|La batería|El acordeón|La flauta|
+mus|2|¿Cómo se llama la cantante de «Malamente»?|Rosalía|Aitana|Lola Índigo|Ana Mena|
+mus|3|¿Quién compuso el «Concierto de Aranjuez»?|Joaquín Rodrigo|Manuel de Falla|Isaac Albéniz|Enrique Granados|
+mus|3|¿Quién compuso la ópera «Carmen»?|Georges Bizet|Giuseppe Verdi|Giacomo Puccini|Richard Wagner|Un francés que nunca estuvo en España.
+mus|2|¿Qué país ganó Eurovisión en 1968 y 1969 con Massiel y Salomé?|España|Italia|Francia|Portugal|En 1969 hubo empate entre cuatro países.
+mus|1|¿Qué nota va justo después de «fa»?|Sol|Mi|La|Do|
+mus|2|¿A quién llamaban «el rey del pop»?|Michael Jackson|Elvis Presley|Prince|George Michael|
+mus|2|¿De qué país es el tango?|Argentina|Cuba|México|Brasil|Bueno, y de Uruguay, que si no se enfadan.
+mus|3|¿Qué instrumento tocaba Miles Davis?|La trompeta|El saxofón|El piano|El contrabajo|
+mus|2|¿Cómo se llamaba el líder de Nirvana?|Kurt Cobain|Eddie Vedder|Bono|Axl Rose|
+mus|1|¿Qué instrumento tiene teclas, fuelle y se cuelga del pecho?|El acordeón|El órgano|La gaita|El xilófono|
+mus|2|¿Qué cantante es conocido como «El Boss»?|Bruce Springsteen|Bob Dylan|Phil Collins|Rod Stewart|
+mus|3|¿Qué cantaora era conocida como «La Faraona»?|Lola Flores|Rocío Jurado|Isabel Pantoja|Marifé de Triana|
+mus|1|¿Cuántos músicos forman un cuarteto?|Cuatro|Tres|Cinco|Catorce|
+mus|2|¿Qué se usa para marcar el ritmo a los músicos mientras ensayan?|Un metrónomo|Un termómetro|Un diapasón|Un megáfono|
+mus|3|¿En qué ciudad está el teatro de ópera La Scala?|Milán|Roma|Venecia|Nápoles|
+# --- CINE Y TELE
+cin|1|¿Cómo se llama el muñeco de nieve de «Frozen»?|Olaf|Sven|Kristoff|Hans|
+cin|1|¿Qué animal es Nemo?|Un pez payaso|Un delfín|Un tiburón|Un pulpo|
+cin|1|¿De qué color es Shrek?|Verde|Azul|Morado|Naranja|
+cin|1|¿Cómo se llama el vaquero de «Toy Story»?|Woody|Buzz|Rex|Andy|
+cin|1|¿Qué fruta le dan a Blancanieves con veneno?|Una manzana|Una pera|Un plátano|Una ciruela|
+cin|1|¿Dónde vive Bob Esponja?|En una piña|En una calabaza|En una caracola|En un sombrero|
+cin|2|¿Quién dirigió «Parque Jurásico»?|Steven Spielberg|James Cameron|George Lucas|Tim Burton|
+cin|2|¿Qué barco se hunde en la famosa película de 1997?|El Titanic|El Lusitania|El Bismarck|El Queen Mary|
+cin|2|¿Quién dirigió «Volver» y «Todo sobre mi madre»?|Pedro Almodóvar|Alejandro Amenábar|Álex de la Iglesia|Fernando Trueba|
+cin|2|¿Qué actor malagueño puso voz al Gato con Botas?|Antonio Banderas|Javier Bardem|Mario Casas|Antonio de la Torre|
+cin|1|¿Cómo se llama la escuela de Harry Potter?|Hogwarts|Narnia|Gondor|Beauxbatons|
+cin|2|¿Quién es el padre de Luke Skywalker?|Darth Vader|Han Solo|Obi-Wan Kenobi|Yoda|
+cin|1|¿Qué superhéroe es en realidad Peter Parker?|Spider-Man|Batman|Superman|Iron Man|
+cin|1|¿En qué ciudad vive Batman?|Gotham|Metrópolis|Nueva York|Chicago|
+cin|2|¿Cómo se llama el león protagonista de «El rey león»?|Simba|Scar|Pumba|Zazú|
+cin|2|En «Los Simpson», ¿qué instrumento toca Lisa?|El saxofón|El violín|La guitarra|La trompeta|
+cin|2|¿Cuántos enanitos viven con Blancanieves?|Siete|Seis|Ocho|Nueve|
+cin|2|¿Qué estatuilla se entrega en los premios del cine español?|El Goya|El Óscar|El León de Oro|El Oso de Oro|
+cin|3|¿Quién dirigió «Psicosis»?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder|
+cin|3|¿Quién dirigió «Bienvenido, Míster Marshall»?|Luis García Berlanga|Luis Buñuel|Juan Antonio Bardem|Carlos Saura|
+cin|2|¿Qué profesión tiene Indiana Jones?|Arqueólogo|Abogado|Médico|Piloto|
+cin|2|¿De qué color es la pastilla que se toma Neo en «Matrix»?|Roja|Azul|Verde|Amarilla|
+cin|1|¿Qué come sin parar el Monstruo de las Galletas?|Galletas|Croquetas|Lentejas|Yogures|Esta no la falléis, que os veo.
+cin|2|¿Qué actor interpreta a Jack Sparrow?|Johnny Depp|Orlando Bloom|Brad Pitt|Tom Cruise|
+cin|2|¿En qué país se rodó casi toda la trilogía de «El señor de los anillos»?|Nueva Zelanda|Irlanda|Canadá|Islandia|
+cin|2|¿Cómo se llama el extraterrestre que quiere llamar a su casa?|E.T.|Alf|Chewbacca|Stitch|
+cin|3|¿Qué película ganó el Óscar al mejor largometraje internacional para Amenábar?|Mar adentro|Los otros|Tesis|Ágora|
+cin|2|¿Qué animal es Rocinante, el compañero de Don Quijote?|Un caballo|Un burro|Un perro|Una mula|El burro es de Sancho.
+cin|1|¿Qué usa Mary Poppins para volar?|Un paraguas|Una escoba|Una alfombra|Un globo|
+cin|2|¿Cómo se llama el robot dorado y miedoso de «La guerra de las galaxias»?|C-3PO|R2-D2|BB-8|WALL-E|
+# --- DEPORTES
+dep|1|¿Cuántos jugadores tiene en el campo un equipo de fútbol al empezar?|Once|Diez|Doce|Nueve|
+dep|1|¿Con qué se juega al tenis, además de la pelota?|Una raqueta|Un bate|Un palo de golf|Un taco|
+dep|1|¿Cuántos puntos vale una canasta desde detrás de la línea de triple?|Tres|Dos|Uno|Cuatro|
+dep|1|¿Cada cuántos años se celebran los Juegos Olímpicos de verano?|Cuatro|Dos|Cinco|Tres|
+dep|1|¿Cuántos aros tiene la bandera olímpica?|Cinco|Cuatro|Seis|Siete|
+dep|2|¿En qué ciudad española se celebraron los Juegos Olímpicos de 1992?|Barcelona|Madrid|Sevilla|Valencia|Sevilla tuvo la Expo ese mismo año.
+dep|2|¿Quién marcó el gol de España en la final del Mundial de 2010?|Andrés Iniesta|David Villa|Fernando Torres|Xavi Hernández|
+dep|2|¿Qué torneo ha ganado Rafa Nadal catorce veces?|Roland Garros|Wimbledon|El Abierto de Australia|El US Open|
+dep|2|¿De qué color es el maillot del líder del Tour de Francia?|Amarillo|Rojo|Rosa|Verde|
+dep|2|¿De qué color es el maillot del líder de la Vuelta a España desde 2010?|Rojo|Amarillo|Rosa|Azul|
+dep|2|¿Cuántos kilómetros tiene, más o menos, un maratón?|42|32|50|21|42 kilómetros y 195 metros, para ser exactos.
+dep|1|¿En qué deporte se hacen «hoyos»?|Golf|Tenis|Hockey|Voleibol|
+dep|2|¿Cuántos jugadores tiene en pista un equipo de baloncesto?|Cinco|Seis|Siete|Cuatro|
+dep|2|¿Cuántos jugadores tiene en pista un equipo de voleibol?|Seis|Cinco|Siete|Ocho|
+dep|2|¿De qué país viene el judo?|Japón|China|Corea del Sur|Tailandia|
+dep|2|¿Qué ciclista navarro ganó cinco Tours seguidos?|Miguel Induráin|Perico Delgado|Alberto Contador|Federico Bahamontes|
+dep|2|¿Con qué número de moto se hizo famoso Marc Márquez?|93|46|99|27|
+dep|2|¿Qué piloto asturiano ganó dos mundiales de Fórmula 1?|Fernando Alonso|Carlos Sainz|Pedro de la Rosa|Jaime Alguersuari|
+dep|1|¿Qué tarjeta enseña el árbitro para expulsar a un futbolista?|La roja|La amarilla|La verde|La del súper|
+dep|2|¿En qué ciudad juega el Betis?|Sevilla|Málaga|Córdoba|Cádiz|
+dep|2|¿Qué corredor jamaicano tiene el récord de los cien metros?|Usain Bolt|Carl Lewis|Asafa Powell|Yohan Blake|9,58 segundos. Yo tardo eso en levantarme del sofá.
+dep|3|¿Qué selección ganó el primer Mundial de fútbol, en 1930?|Uruguay|Brasil|Argentina|Italia|
+dep|3|¿En qué deporte destaca Carolina Marín?|Bádminton|Esgrima|Natación|Judo|
+dep|2|¿Qué deporte se practica en Wimbledon?|Tenis|Críquet|Rugby|Polo|
+dep|1|¿Qué hay que tirar con la bola en los bolos?|Los pinos|Los bolis|Las porterías|Los dardos|
+dep|3|¿Cuántos puntos vale un ensayo en el rugby de quince?|Cinco|Tres|Siete|Seis|
+dep|2|¿Cómo se llama el estadio del Athletic Club de Bilbao?|San Mamés|Anoeta|Mendizorroza|El Sadar|
+# --- GEOGRAFÍA
+geo|1|¿Cuál es la capital de Francia?|París|Lyon|Marsella|Burdeos|
+geo|1|¿Cuál es la capital de Italia?|Roma|Milán|Venecia|Florencia|
+geo|1|¿Qué país tiene forma de bota?|Italia|Grecia|Portugal|Croacia|
+geo|1|¿En qué continente está Kenia?|África|Asia|Europa|América|
+geo|2|¿Cuál es el océano más grande?|El Pacífico|El Atlántico|El Índico|El Ártico|
+geo|2|¿Cuál es la capital de Australia?|Canberra|Sídney|Melbourne|Perth|Casi todo el mundo dice Sídney. Casi todo el mundo falla.
+geo|2|¿Cuál es el pico más alto de España?|El Teide|El Mulhacén|El Aneto|Peñalara|3.715 metros. En la península gana el Mulhacén.
+geo|2|¿Qué río pasa por Zaragoza?|El Ebro|El Tajo|El Duero|El Júcar|
+geo|2|¿Qué río pasa por Sevilla?|El Guadalquivir|El Guadiana|El Segura|El Miño|
+geo|2|¿Cuál es el país con más superficie del mundo?|Rusia|Canadá|China|Estados Unidos|
+geo|2|¿Cuál es el país más pequeño del mundo?|Ciudad del Vaticano|Mónaco|San Marino|Andorra|
+geo|2|¿Cuál es la capital de Portugal?|Lisboa|Oporto|Coímbra|Faro|
+geo|2|¿Cuántas islas canarias habitadas forman la lista oficial, contando La Graciosa?|Ocho|Seis|Siete|Diez|
+geo|2|¿En qué ciudad está la Torre de Pisa?|En Pisa|En Roma|En Nápoles|En Turín|Que sí, que era esa.
+geo|2|¿En qué provincia está el acueducto romano más famoso de España?|Segovia|Ávila|Soria|Burgos|
+geo|2|¿Qué ciudad es famosa por sus canales y sus góndolas?|Venecia|Roma|Atenas|Viena|
+geo|2|¿Cuál es la capital de Alemania?|Berlín|Múnich|Hamburgo|Fráncfort|
+geo|3|¿Cuál es la capital de Canadá?|Ottawa|Toronto|Montreal|Vancouver|
+geo|3|¿Cuál es la capital de Turquía?|Ankara|Estambul|Esmirna|Antalya|
+geo|3|¿Qué mar baña las costas de Croacia?|El Adriático|El Negro|El Báltico|El Egeo|
+geo|2|¿En qué país está Machu Picchu?|Perú|México|Bolivia|Chile|
+geo|2|¿En qué país está el Taj Mahal?|India|Irán|Turquía|Egipto|
+geo|2|¿Qué desierto cubre gran parte del norte de África?|El Sáhara|El Gobi|El Kalahari|El de Atacama|
+geo|2|¿Qué estrecho separa España de Marruecos?|El de Gibraltar|El de Magallanes|El de Bering|El del Bósforo|
+geo|1|¿De qué país es la Estatua de la Libertad?|Estados Unidos|Francia|Reino Unido|Canadá|Aunque la regaló Francia.
+geo|3|¿En qué país se encuentra casi todo el lago Balaton?|Hungría|Polonia|Austria|Rumanía|
+geo|2|¿Cuál es la capital de Extremadura?|Mérida|Badajoz|Cáceres|Plasencia|
+geo|3|¿Qué provincia andaluza no tiene mar?|Jaén|Huelva|Granada|Almería|
+geo|2|¿Qué dos colores tiene la bandera de Polonia?|Blanco y rojo|Azul y amarillo|Verde y blanco|Negro y rojo|
+geo|2|¿En qué isla está Palma?|Mallorca|Menorca|Ibiza|Formentera|
+# --- CIENCIA Y NATURALEZA
+nat|1|¿Cuántas patas tiene una araña?|Ocho|Seis|Diez|Cuatro|Y encima no paga calefacción.
+nat|1|¿Cuál es el planeta más grande del sistema solar?|Júpiter|Saturno|La Tierra|Marte|
+nat|1|¿A qué planeta llaman «el planeta rojo»?|Marte|Venus|Júpiter|Mercurio|
+nat|1|¿Cuál es el animal más grande del mundo?|La ballena azul|El elefante africano|La jirafa|El tiburón ballena|
+nat|1|¿Qué producen las abejas?|Miel|Leche|Seda|Lana|
+nat|1|¿Cuál es el animal terrestre más alto?|La jirafa|El elefante|El camello|El oso polar|
+nat|1|¿En qué se convierte una oruga?|En mariposa|En araña|En lombriz|En libélula|
+nat|1|¿Qué animal duerme colgado boca abajo?|El murciélago|El búho|El erizo|El pingüino|
+nat|1|¿Qué astro nos da luz y calor?|El Sol|La Luna|Venus|Marte|
+nat|2|¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Ocho|
+nat|2|¿Cuál es el animal terrestre más rápido?|El guepardo|El león|El caballo|El galgo|
+nat|2|¿Cuántos huesos tiene, más o menos, un adulto?|206|106|306|406|Los bebés nacen con más y luego se van soldando.
+nat|2|¿Qué órgano bombea la sangre?|El corazón|El hígado|El pulmón|El riñón|
+nat|2|¿Cuál es el órgano más grande del cuerpo humano?|La piel|El hígado|El cerebro|El estómago|
+nat|2|¿Qué gas necesitamos respirar para vivir?|Oxígeno|Helio|Metano|Neón|
+nat|2|¿A cuántos grados hierve el agua al nivel del mar?|A 100|A 90|A 80|A 120|
+nat|2|¿Cuál es el metal cuyo símbolo es «Fe»?|Hierro|Flúor|Fósforo|Plomo|
+nat|2|¿Cuál es el planeta más cercano al Sol?|Mercurio|Venus|Marte|La Tierra|
+nat|2|¿Cuántos dientes suele tener un adulto con las muelas del juicio?|32|28|36|24|
+nat|2|¿Qué animal es una orca?|Un delfín|Un pez|Un tiburón|Una foca|Es el miembro más grande de la familia de los delfines.
+nat|3|¿Cuál es el símbolo químico del oro?|Au|Ag|Or|O|
+nat|3|¿Cuál es el hueso más largo del cuerpo?|El fémur|La tibia|El húmero|El radio|
+nat|2|¿Qué ave no vuela pero corre muchísimo?|El avestruz|El águila|La cigüeña|El flamenco|
+nat|2|¿De qué color es la sangre de un pulpo?|Azul|Roja|Verde|Amarilla|Por el cobre que lleva.
+nat|2|¿Qué animal tiene las huellas dactilares muy parecidas a las nuestras?|El koala|El perro|El gato|El conejo|
+nat|1|¿Cómo se llama la cría de la vaca?|Ternero|Potro|Cordero|Lechón|
+nat|1|¿Cómo se llama la cría del caballo?|Potro|Ternero|Cachorro|Cabrito|
+nat|2|¿Cuánto tarda la Tierra en dar una vuelta al Sol?|Un año|Un día|Un mes|Diez años|
+nat|3|¿Quién propuso la teoría de la relatividad?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|
+nat|2|¿Quién ganó dos premios Nobel investigando la radiactividad y la química?|Marie Curie|Rosalind Franklin|Ada Lovelace|Jane Goodall|
+nat|2|¿Con qué parte del cuerpo saborean las mariposas?|Las patas|Las alas|Los ojos|La barriga|Imaginaos probar el cocido con los pies.
+nat|2|¿De qué se alimenta sobre todo un oso panda?|Bambú|Pescado|Hormigas|Miel|
+nat|3|¿Cómo se llama el proceso por el que las plantas fabrican su alimento con la luz?|Fotosíntesis|Fermentación|Digestión|Evaporación|
+# --- HISTORIA Y CULTURA
+his|1|¿Quién escribió «Don Quijote de la Mancha»?|Miguel de Cervantes|Lope de Vega|Quevedo|García Lorca|
+his|1|¿En qué año llegó Colón a América?|1492|1512|1392|1592|
+his|1|¿Qué construyeron los faraones de Egipto?|Las pirámides|La Torre Eiffel|El Coliseo|La Gran Muralla|
+his|1|¿Quién pintó «La Gioconda», también llamada Mona Lisa?|Leonardo da Vinci|Picasso|Velázquez|Miguel Ángel|
+his|2|¿Quién pintó el «Guernica»?|Pablo Picasso|Salvador Dalí|Joan Miró|Francisco de Goya|
+his|2|¿Quién pintó «Las meninas»?|Diego Velázquez|El Greco|Murillo|Zurbarán|
+his|2|¿En qué museo están «Las meninas»?|El Prado|El Reina Sofía|El Louvre|El Thyssen|
+his|2|¿Qué arquitecto diseñó la Sagrada Familia que conocemos?|Antoni Gaudí|Santiago Calatrava|Rafael Moneo|Juan de Herrera|
+his|2|¿Quién fue la primera persona en pisar la Luna?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins|Fue en julio de 1969.
+his|2|¿En qué año cayó el Muro de Berlín?|1989|1979|1999|1969|
+his|2|¿Quién escribió «Romeo y Julieta»?|William Shakespeare|Charles Dickens|Oscar Wilde|Molière|
+his|2|¿Qué civilización construyó Machu Picchu?|Los incas|Los mayas|Los aztecas|Los romanos|
+his|2|¿Cuántas letras tiene el abecedario español?|27|26|29|28|La ch y la ll ya no cuentan como letras.
+his|2|¿Quién escribió «La casa de Bernarda Alba»?|Federico García Lorca|Antonio Machado|Rafael Alberti|Miguel Hernández|
+his|2|¿Qué emperador francés perdió en Waterloo?|Napoleón Bonaparte|Luis XIV|Carlomagno|Julio César|
+his|2|¿Cómo se llamaba el caballo de madera que engañó a una ciudad entera?|El caballo de Troya|Babieca|Rocinante|Pegaso|
+his|2|¿Cómo se llamaba el caballo del Cid?|Babieca|Rocinante|Bucéfalo|Platero|
+his|3|¿Cuál es la obra más conocida de Juan Ramón Jiménez, protagonizada por un burro?|Platero y yo|Campos de Castilla|Marinero en tierra|Rimas y leyendas|
+his|2|¿De qué país salió la Revolución que empezó en 1789?|Francia|Rusia|Inglaterra|Alemania|
+his|2|¿Qué reina se casó con Fernando de Aragón?|Isabel de Castilla|Juana la Loca|Isabel II|Urraca|
+his|2|¿Cómo se llamaba el dios griego del rayo?|Zeus|Poseidón|Apolo|Hades|
+his|2|¿Qué número romano es la «L»?|50|100|500|10|
+his|1|¿Qué número romano es la «X»?|10|5|50|100|
+his|2|¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Toledo|
+his|2|¿En qué ciudad está la Mezquita con cientos de arcos rojos y blancos?|Córdoba|Granada|Jaén|Málaga|
+his|3|¿Qué moneda se usaba en Italia antes del euro?|La lira|El franco|El marco|El dracma|
+his|2|¿Qué moneda usábamos en España antes del euro?|La peseta|El escudo|La lira|El duro belga|
+his|2|¿Cuántos años tiene un siglo?|Cien|Mil|Diez|Cincuenta|
+his|3|¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez|Mario Vargas Llosa|Julio Cortázar|Pablo Neruda|
+his|2|¿Qué se celebra en España el 6 de diciembre?|El Día de la Constitución|La Inmaculada|El Día de la Hispanidad|Todos los Santos|
+# --- COMIDA
+com|1|¿Qué verdura hace llorar cuando la cortas?|La cebolla|El calabacín|La zanahoria|El pepino|
+com|1|¿Qué ingrediente NO puede faltar en una tortilla de patatas, además de las patatas?|El huevo|El tomate|El arroz|El queso|De la cebolla no hablo, que acabamos mal.
+com|1|¿De qué fruta sale el vino?|La uva|La manzana|La cereza|La ciruela|
+com|1|¿Con qué se hace el pan?|Con harina|Con arena|Con azúcar glas|Con gelatina|
+com|1|¿De qué fruto sale el aceite típico español?|La aceituna|La almendra|La uva|La avellana|
+com|1|¿Qué se come en España en Nochevieja con las campanadas?|Doce uvas|Doce churros|Doce croquetas|Doce aceitunas|
+com|2|¿De qué región es típica la fabada?|Asturias|Murcia|Andalucía|Extremadura|
+com|2|¿De qué comunidad es típico el salmorejo?|Andalucía|Galicia|Cantabria|Navarra|
+com|2|¿De qué país es típico el sushi?|Japón|China|Tailandia|Vietnam|
+com|2|¿De qué país viene el guacamole?|México|Argentina|España|Italia|
+com|2|¿Con qué fruta se hace el guacamole?|Aguacate|Kiwi|Mango|Lima|
+com|2|¿Qué especia da color amarillo a la paella?|El azafrán|La canela|El comino|El orégano|
+com|2|¿Cuál de estos quesos es español?|Cabrales|Gouda|Brie|Gorgonzola|
+com|2|¿De qué está hecho el hummus?|De garbanzos|De lentejas|De patata|De arroz|
+com|2|¿Con qué leche se hace el queso manchego?|De oveja|De vaca|De búfala|De burra|
+com|2|¿Qué fruto seco lleva el turrón de Jijona?|Almendra|Pistacho|Nuez|Anacardo|
+com|2|¿Qué se esconde dentro del roscón de Reyes además de la sorpresa?|Un haba|Un garbanzo|Una aceituna|Una llave|Y a quien le toca, paga.
+com|2|¿De qué planta sale el chocolate?|Del cacao|Del café|De la vainilla|Del trigo|
+com|2|¿De qué ciudad son típicos los michirones y el pastel de carne?|Murcia|Bilbao|León|Oviedo|
+com|2|¿Con qué se hace el pulpo «a la gallega», por encima?|Pimentón y aceite|Kétchup|Chocolate|Mayonesa y piña|
+com|3|¿Qué ingrediente principal tiene la salsa pesto genovesa?|Albahaca|Perejil|Espinaca|Menta|
+com|2|¿De qué está hecha la horchata valenciana?|De chufa|De almendra|De arroz|De avena|
+com|2|¿Qué tipo de alimento son los «rigatoni»?|Pasta|Queso|Pescado|Embutido|
+com|2|¿Cuál de estos es un embutido mallorquín?|La sobrasada|La butifarra dulce|El botillo|El morcón|
+com|1|¿Cuál de estas frutas tiene las semillas por fuera?|La fresa|La sandía|La pera|El melón|
+com|2|¿De qué legumbre se hace el cocido madrileño?|Garbanzos|Lentejas|Judías pintas|Guisantes|
+# --- LENGUA, REFRANES Y PALABRAS
+len|1|¿Cómo sigue? «A quien madruga...»|Dios le ayuda|le duele la espalda|le ponen churros|nadie le saluda|Lo de la espalda también es verdad.
+len|1|¿Cómo sigue? «Más vale pájaro en mano...»|que ciento volando|que gato en tejado|que pollo asado|que tres en la rama|
+len|1|¿Cómo sigue? «En casa de herrero...»|cuchillo de palo|martillo de oro|mucho ruido|nadie barre|
+len|1|¿Cómo sigue? «A caballo regalado...»|no le mires el diente|ponle una silla|dale zanahorias|pídele el ticket|
+len|1|¿Cómo sigue? «Perro ladrador...»|poco mordedor|mal nadador|buen cantador|gran comilón|
+len|2|¿Cómo sigue? «Cría cuervos...»|y te sacarán los ojos|y tendrás muchos|y vende plumas|y perderás la voz|
+len|2|¿Cómo sigue? «Dime con quién andas...»|y te diré quién eres|y te diré dónde vas|y no me lo creo|y qué zapatos llevas|
+len|2|¿Cómo sigue? «Camarón que se duerme...»|se lo lleva la corriente|acaba en la paella|pierde la merienda|sueña con el mar|Lo de la paella también le pasa.
+len|2|¿Cómo sigue? «No por mucho madrugar...»|amanece más temprano|desayunas dos veces|llegas antes al bar|trabajas mejor|
+len|2|¿Cómo sigue? «Cuando el río suena...»|agua lleva|hay tormenta|canta la rana|llama al fontanero|
+len|2|¿Qué significa «estar en las nubes»?|Estar distraído|Ir en avión|Tener mucha suerte|Ser muy alto|
+len|2|¿Qué significa «meter la pata»?|Equivocarse|Bailar mal|Correr mucho|Dar una patada|
+len|2|¿Qué significa «ser pan comido»?|Ser muy fácil|Tener hambre|Estar caducado|Ser muy pesado|
+len|2|¿Qué significa «tomar el pelo»?|Burlarse de alguien|Ir a la peluquería|Quedarse calvo|Robar algo|
+len|2|¿Qué palabra se lee igual al derecho y al revés?|Reconocer|Caracol|Ventana|Tortilla|
+len|2|¿Cuál es lo contrario de «efímero»?|Duradero|Rápido|Pequeño|Bonito|
+len|2|¿Cuál está bien escrita?|Zanahoria|Zanaoria|Sanahoria|Zanahorria|
+len|2|¿Cuál está bien escrita?|Absorber|Absorver|Abosrver|Adsorver|
+len|2|¿Cómo se dice «mariposa» en inglés?|Butterfly|Dragonfly|Ladybug|Beetle|
+len|2|¿Cómo se dice «gracias» en italiano?|Grazie|Merci|Danke|Obrigado|
+len|2|¿Cómo se dice «gracias» en japonés?|Arigato|Sayonara|Konnichiwa|Sushi|
+len|2|¿En qué idioma «bom dia» significa «buenos días»?|Portugués|Italiano|Rumano|Francés|
+len|3|¿Qué es una «pluviosidad»?|Cantidad de lluvia|Un tipo de pluma|Una enfermedad|Una danza|
+len|2|¿Cómo se llama el grupo de ovejas que va junto?|Rebaño|Jauría|Bandada|Enjambre|
+len|2|¿Cómo se llama un grupo de peces?|Banco|Manada|Piara|Rebaño|Y no cobra comisiones.
+len|2|¿Cómo se llama un grupo de lobos?|Manada|Enjambre|Banco|Bandada|
+len|2|Si alguien es «zurdo», ¿qué mano usa más?|La izquierda|La derecha|Las dos por igual|Ninguna|
+len|3|¿Cómo se llama quien nace en Cádiz?|Gaditano|Cadicense|Cadeño|Cadizano|
+len|3|¿Cómo se llama quien nace en Huelva?|Onubense|Huelveño|Olvense|Huelvano|
+len|2|¿Cómo se llama quien nace en Madrid?|Madrileño|Madridista|Madrigueño|Madridense|
+# --- DE TODO UN POCO
+gen|1|¿Cuántos días tiene un año bisiesto?|366|365|364|367|
+gen|1|¿Cuántos minutos tiene una hora?|60|100|50|90|
+gen|1|¿Cuántos colores se cuentan normalmente en el arcoíris?|Siete|Cinco|Diez|Cuatro|
+gen|1|Si mezclas azul y amarillo, ¿qué color sale?|Verde|Naranja|Morado|Marrón|
+gen|1|Si mezclas rojo y amarillo, ¿qué color sale?|Naranja|Verde|Morado|Rosa|
+gen|1|¿Cuántos lados tiene un triángulo?|Tres|Cuatro|Cinco|Seis|
+gen|1|¿Cuántos lados tiene un hexágono?|Seis|Cinco|Ocho|Siete|
+gen|2|¿Cuánto es la mitad de la mitad de cien?|25|50|20|10|
+gen|2|¿Cuántos segundos hay en cinco minutos?|300|500|250|360|
+gen|2|Un tren eléctrico va hacia el norte. ¿Hacia dónde va el humo?|No echa humo|Al sur|Al norte|Hacia arriba|Es eléctrico, criatura.
+gen|2|¿Qué pesa más: un kilo de plomo o un kilo de plumas?|Pesan igual|El plomo|Las plumas|Depende del día|
+gen|2|¿Cuántos meses tienen al menos 28 días?|Los doce|Uno|Seis|Once|
+gen|2|¿Cuántas cartas tiene la baraja española completa, con ochos y nueves?|48|40|52|50|Sin contar comodines.
+gen|2|¿Cuál de estos NO es un palo de la baraja española?|Tréboles|Copas|Oros|Bastos|
+gen|2|¿Qué palo falta en la baraja de póker? Picas, tréboles, diamantes y...|Corazones|Espadas|Estrellas|Soles|
+gen|2|En el ajedrez, ¿qué pieza se mueve en forma de L?|El caballo|El alfil|La torre|La reina|
+gen|2|¿Cuántas casillas tiene un tablero de ajedrez?|64|100|49|81|
+gen|2|¿Cuál es el único mes que puede tener 28 días justos?|Febrero|Enero|Abril|Noviembre|
+gen|2|¿De qué color es la caja negra de un avión?|Naranja|Negra|Blanca|Amarilla|Así se encuentra mejor.
+gen|2|¿Qué número de emergencias sirve en toda la Unión Europea?|112|911|091|061|
+gen|2|¿Qué cae siempre pero nunca se hace daño?|La lluvia|Un vaso|El abuelo|Un huevo|
+gen|2|¿Qué se moja mientras seca?|La toalla|El sol|El secador|El jabón|
+gen|2|¿Cuántas caras tiene un dado normal?|Seis|Cuatro|Ocho|Doce|
+gen|3|En un dado normal, ¿cuánto suman siempre dos caras opuestas?|Siete|Seis|Ocho|Cinco|
+gen|2|¿Qué signo del zodiaco se representa con un cangrejo?|Cáncer|Escorpio|Piscis|Tauro|
+gen|2|¿Cuál de estos inventos es más antiguo?|La rueda|La bicicleta|La imprenta|La bombilla|
+gen|2|¿Qué rey mago trae el incienso, según la tradición más extendida?|Gaspar|Melchor|Baltasar|Papá Noel|
+gen|1|¿Qué día se celebra Nochebuena?|24 de diciembre|25 de diciembre|31 de diciembre|6 de enero|
+gen|1|¿Cuántos renos tiran del trineo de Papá Noel contando a Rudolph?|Nueve|Seis|Doce|Tres|
+gen|1|¿Qué día vienen los Reyes Magos?|La noche del 5 al 6 de enero|La noche del 24 de diciembre|El 1 de enero|El 14 de febrero|

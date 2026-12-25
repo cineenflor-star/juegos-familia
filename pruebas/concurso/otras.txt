@@ -1,0 +1,110 @@
+# vf|afirmación|V o F|explicación corta
+vf|Los flamencos son rosas por lo que comen.|V|Por los pigmentos de las algas y crustáceos.
+vf|El corazón de una gamba está en la zona de la cabeza.|V|Cabeza y tórax van juntos. Ahí lo lleva.
+vf|La miel bien guardada puede durar miles de años.|V|Se ha encontrado miel en tumbas egipcias.
+vf|Los plátanos crecen en árboles de madera.|F|La platanera es una hierba gigante.
+vf|Los pulpos tienen tres corazones.|V|Y aun así se enamoran poco.
+vf|La Gran Muralla china se ve a simple vista desde la Luna.|F|Es un mito. Desde la Luna no se distingue.
+vf|El tomate es una fruta, botánicamente hablando.|V|Pero no lo pongas en la macedonia.
+vf|Los murciélagos son ciegos.|F|Ven. Algunos, bastante bien.
+vf|Escocia tiene al unicornio como animal nacional.|V|En serio. El unicornio.
+vf|Una jirafa tiene más vértebras en el cuello que una persona.|F|Las dos tenemos siete.
+vf|Venus gira sobre sí mismo en sentido contrario al de la Tierra.|V|El planeta que va al revés.
+vf|Las vacas dan leche con chocolate si son marrones.|F|Se ha preguntado en encuestas. De verdad.
+vf|Oxford ya tenía universidad antes de que existiera el Imperio azteca.|V|Ya se daban clases allí en el siglo once.
+vf|Las nutrias a veces se dan la mano para dormir.|V|Así no se separan en el agua.
+vf|El sol sale por el oeste.|F|Sale por el este. Hoy también.
+vf|Los caracoles pueden dormir durante meses.|V|Hay siestas y siestas.
+vf|Napoleón medía menos de metro y medio.|F|Medía cerca de metro setenta.
+vf|El agua caliente y la fría suenan distinto al caer.|V|Prestad atención la próxima vez.
+vf|Los elefantes adultos saltan muy bien.|F|No saltan. Y menos mal.
+vf|Hay más estrellas en el universo que días ha vivido un humano de cien años.|V|Cien años son unos 36.500 días.
+vf|Las cebras son blancas y negras.|V|Esta era de regalo.
+vf|Un día en Venus dura más que un año en Venus.|V|Gira lentísimo sobre sí mismo.
+vf|Los camellos guardan agua en la joroba.|F|Guardan grasa.
+vf|El chicle tarda siete años en digerirse si te lo tragas.|F|Sale en unos días, como lo demás.
+vf|Las hormigas tienen pulmones diminutos.|F|Respiran por agujeritos en el cuerpo.
+vf|En Suiza está prohibido tener una sola cobaya.|V|Se sienten solas, así que mínimo dos.
+vf|La Torre Eiffel crece un poco en verano.|V|El hierro se dilata con el calor.
+vf|El cuerpo humano adulto tiene más agua que cualquier otra cosa.|V|Más o menos el sesenta por ciento.
+vf|Los pingüinos viven en el Polo Norte.|F|Viven en el hemisferio sur.
+vf|El arcoíris puede verse de noche.|V|Se llama arco lunar y es muy raro.
+vf|Las huellas de la nariz de cada perro son únicas.|V|Como nuestras huellas dactilares.
+vf|Los toros se enfadan porque ven el color rojo.|F|No distinguen el rojo. Les provoca el movimiento.
+vf|La lengua es el hueso más fuerte del cuerpo.|F|La lengua no tiene hueso.
+vf|Un rayo está más caliente que la superficie del Sol.|V|Unas cinco veces más.
+vf|La patata llegó a España desde América.|V|Antes, la tortilla era muy triste.
+vf|Los peces de colores solo tienen tres segundos de memoria.|F|Recuerdan cosas durante meses.
+# ma|¿Quién...? (la familia opina)
+ma|¿Quién se quedaría dormido antes en el cine?
+ma|¿Quién tarda más en estar listo para salir?
+ma|¿Quién sobreviviría menos tiempo sin móvil?
+ma|¿Quién se come el último trozo sin preguntar?
+ma|¿Quién llegaría tarde a su propia fiesta?
+ma|¿Quién contaría el final de una película sin querer?
+ma|¿Quién sería el mejor presidente de la comunidad?
+ma|¿Quién se perdería aunque llevara el GPS?
+ma|¿Quién cocinaría para veinte sin despeinarse?
+ma|¿Quién ganaría un concurso de baile?
+ma|¿Quién hace trampas en los juegos y lo niega?
+ma|¿Quién sobreviviría mejor en una isla desierta?
+ma|¿Quién adoptaría todos los perros de la calle?
+ma|¿Quién se reiría en el peor momento posible?
+ma|¿Quién cuenta los mejores chistes malos?
+ma|¿Quién hablaría con un extraterrestre como si nada?
+ma|¿Quién se presentaría a un concurso de la tele?
+ma|¿Quién se apunta a todos los planes?
+ma|¿Quién guarda bolsas dentro de otra bolsa?
+ma|¿Quién sería más peligroso con un karaoke?
+ma|¿Quién gritaría más en una montaña rusa?
+ma|¿Quién se olvidaría de para qué ha ido a la cocina?
+# ca|título|artista|3 artistas falsos separados por ;|3 títulos falsos separados por ;
+ca|La Macarena|Los del Río|Los Manolos;Los Chunguitos;Las Ketchup|Aserejé;Bomba;El tiburón
+ca|Aserejé|Las Ketchup|Las Supremas de Móstoles;Azúcar Moreno;Las Grecas|La Macarena;El venao;Mayonesa
+ca|Waka Waka|Shakira|Jennifer Lopez;Thalía;Rihanna|La camisa negra;Danza Kuduro;La tortura
+ca|Despacito|Luis Fonsi|Enrique Iglesias;Ricky Martin;Maluma|Súbeme la radio;Bailando;La bicicleta
+ca|Bailando|Enrique Iglesias|Luis Fonsi;David Bisbal;Juanes|Despacito;Vivir mi vida;Échame la culpa
+ca|La camisa negra|Juanes|Carlos Vives;Maná;Alejandro Sanz|A Dios le pido;Corazón partío;La flaca
+ca|Corazón partío|Alejandro Sanz|David Bustamante;Pablo Alborán;Sergio Dalma|Amiga mía;Bailar pegados;La flaca
+ca|Bulería|David Bisbal|David Bustamante;Manuel Carrasco;Antonio Orozco|Ave María;Camina y ven;Corazón partío
+ca|Hijo de la luna|Mecano|Alaska y Dinarama;Duncan Dhu;La Unión|Mujer contra mujer;Lobo-hombre en París;Cien gaviotas
+ca|Bailar pegados|Sergio Dalma|Camilo Sesto;Nino Bravo;José Luis Perales|Libre;Vivir así es morir de amor;Y cómo es él
+ca|Vivir así es morir de amor|Camilo Sesto|Raphael;Julio Iglesias;Nino Bravo|Mi gran noche;Libre;Eva María
+ca|Mi gran noche|Raphael|Julio Iglesias;Camilo Sesto;Miguel Ríos|Yo soy aquel;Soy un truhán, soy un señor;Eva María
+ca|Libre|Nino Bravo|Raphael;Joan Manuel Serrat;Julio Iglesias|Un beso y una flor;Mediterráneo;Mi gran noche
+ca|Mediterráneo|Joan Manuel Serrat|Lluís Llach;Joaquín Sabina;Nino Bravo|Libre;Penélope;Cantares
+ca|Eva María|Fórmula V|Los Bravos;Los Brincos;Los Diablos|Un rayo de sol;Black Is Black;Cuéntame
+ca|Un rayo de sol|Los Diablos|Fórmula V;Los Brincos;Los Mitos|Eva María;Cuéntame;El baile del pañuelo
+ca|A quién le importa|Alaska y Dinarama|Mecano;Olé Olé;Radio Futura|Ni tú ni nadie;Bailando;Escuela de calor
+ca|La chica de ayer|Nacha Pop|Los Secretos;Radio Futura;Los Ronaldos|Déjame;Escuela de calor;Cien gaviotas
+ca|Rosas|La Oreja de Van Gogh|Amaral;Ella Baila Sola;El Sueño de Morfeo|Sin ti no soy nada;La playa;Lo echamos a suertes
+ca|La flaca|Jarabe de Palo|Los Rodríguez;Estopa;Hombres G|Depende;Sin documentos;Agua
+ca|La raja de tu falda|Estopa|Melendi;Fito & Fitipaldis;Jarabe de Palo|Tu calorro;Con la luna llena;Soldadito marinero
+ca|Soldadito marinero|Fito & Fitipaldis|Extremoduro;Estopa;Los Rodríguez|Por la boca vive el pez;La raja de tu falda;Sin documentos
+ca|Sufre mamón|Hombres G|Los Ronaldos;Duncan Dhu;Los Inhumanos|Venezia;Cien gaviotas;Adiós papá
+ca|Sin documentos|Los Rodríguez|Los Secretos;Hombres G;Nacha Pop|La flaca;Déjame;Salud, dinero y amor
+ca|Malamente|Rosalía|Aitana;Lola Índigo;Nathy Peluso|Con altura;Vas a quedarte;Pienso en tu mirá
+ca|Dancing Queen|ABBA|Boney M.;Bee Gees;Donna Summer|Mamma Mia;Daddy Cool;Stayin' Alive
+ca|Stayin' Alive|Bee Gees|ABBA;Village People;Earth, Wind & Fire|Night Fever;Y.M.C.A.;September
+ca|Y.M.C.A.|Village People|Bee Gees;Boney M.;Kool & The Gang|In the Navy;Celebration;Daddy Cool
+ca|We Will Rock You|Queen|AC/DC;The Rolling Stones;Kiss|Highway to Hell;Satisfaction;The Final Countdown
+ca|The Final Countdown|Europe|Bon Jovi;Queen;Scorpions|Livin' on a Prayer;Eye of the Tiger;Jump
+ca|Livin' on a Prayer|Bon Jovi|Guns N' Roses;Aerosmith;Europe|It's My Life;Jump;The Final Countdown
+ca|Eye of the Tiger|Survivor|Europe;Journey;Foreigner|Jump;Don't Stop Believin';The Final Countdown
+ca|Billie Jean|Michael Jackson|Prince;Stevie Wonder;Lionel Richie|Beat It;Thriller;Purple Rain
+ca|Like a Virgin|Madonna|Cyndi Lauper;Kylie Minogue;Whitney Houston|Material Girl;Girls Just Want to Have Fun;La isla bonita
+ca|Girls Just Want to Have Fun|Cyndi Lauper|Madonna;Tina Turner;Blondie|Time After Time;Like a Virgin;Call Me
+ca|I Will Always Love You|Whitney Houston|Celine Dion;Mariah Carey;Tina Turner|My Heart Will Go On;Hero;Greatest Love of All
+ca|My Heart Will Go On|Celine Dion|Whitney Houston;Mariah Carey;Shania Twain|I Will Always Love You;Hero;The Power of Love
+ca|All I Want for Christmas Is You|Mariah Carey|Celine Dion;Whitney Houston;Ariana Grande|Last Christmas;Santa Baby;Let It Snow
+ca|Last Christmas|Wham!|Duran Duran;Pet Shop Boys;Culture Club|All I Want for Christmas Is You;Do They Know It's Christmas?;Jingle Bell Rock
+ca|Hey Jude|The Beatles|The Rolling Stones;The Beach Boys;The Kinks|Let It Be;Imagine;Yesterday
+ca|Satisfaction|The Rolling Stones|The Beatles;The Who;The Doors|Paint It Black;My Generation;Start Me Up
+ca|Rolling in the Deep|Adele|Amy Winehouse;Duffy;Dua Lipa|Someone Like You;Rehab;Hello
+ca|Rehab|Amy Winehouse|Adele;Duffy;Lily Allen|Back to Black;Rolling in the Deep;Mercy
+ca|Uptown Funk|Mark Ronson y Bruno Mars|Pharrell Williams;Justin Timberlake;Daft Punk|Happy;24K Magic;Get Lucky
+ca|Happy|Pharrell Williams|Bruno Mars;Justin Timberlake;Mika|Uptown Funk;Get Lucky;Relax, Take It Easy
+ca|Shape of You|Ed Sheeran|Justin Bieber;Shawn Mendes;Sam Smith|Perfect;Sorry;Señorita
+ca|Bad Romance|Lady Gaga|Katy Perry;Rihanna;Kesha|Poker Face;Firework;Umbrella
+ca|Boig per tu|Sau|Sopa de Cabra;Els Pets;Lax'n'Busto|L'Empordà;Bon dia;Llença't
+ca|L'estaca|Lluís Llach|Joan Manuel Serrat;Raimon;Maria del Mar Bonet|Al vent;Paraules d'amor;Boig per tu
