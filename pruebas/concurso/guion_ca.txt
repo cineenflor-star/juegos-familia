@@ -1,0 +1,243 @@
+# Guion en catalán: bromas propias, no traducción literal. El presentador es el senyor Esquellot.
+hola|Bona nit, bona tarda, o l'hora que sigui allà fora! Benvinguts a... un, dos, tres, tot al revés!
+hola|Que soni l'esquellot! Benvinguts a un, dos, tres, tot al revés! El concurs on guanyar està bé, però picar-se està millor.
+hola2|Soc el senyor Esquellot. Vaig penjar vint anys del coll d'una vaca, la Paquita. Em va deixar per un triangle. I ara em toca aguantar-vos a vosaltres.
+hola2|Soc el senyor Esquellot, i estic tocat del batall. Em van dir: presentaràs a la tele. I jo vaig entendre en una tele grossa. En fi. Som al menjador.
+hola3|Les normes són fàcils. Jo pregunto, vosaltres premeu, i qui guanyi renta els plats. No? Bé, això ja ho parlareu. Comencem!
+hola3|Mireu la tele, premeu al mòbil, i si us equivoqueu, feu cara que era broma. Som-hi!
+hola_solo|Una sola persona? Doncs jugaré jo contra tu. T'aviso: faig trampes, però molt malament.
+lobby|Escanegeu el codi, trieu personatge i poseu-vos un nom. El vostre, si pot ser.
+lobby|Anem entrant, que això no és la cua del forn.
+lobby|S'hi va apuntant gent. Quina il·lusió. L'última vegada en van venir dos, i un s'havia equivocat de porta.
+seguimos|Ja tornem a ser aquí! No m'havia adormit. Em mirava les parpelles per dins.
+pausa|Pausa. Podeu anar al lavabo. D'un en un, que us conec.
+r_calenta|Primera ronda: escalfem motors! Contesteu tots alhora. Com més aviat encerteu, més punts. I els que fallin, que facin estiraments.
+r_calenta|Comencem suau, amb escalfem motors! Tothom contesta. El més ràpid s'endú propina, i no pas de les del bar.
+r_dedo|Dit veloç! El primer que premi el botó vermell, contesta. Si falla, perd punts, i els altres dissimuleu el riure.
+r_dedo|Dit veloç! Premeu el vermell abans que ningú. Compte: prémer sense saber la resposta és de valents. O del meu cosí, la campana de Vic.
+r_robo|Mans llargues! Contesteu tots, i el més ràpid a encertar roba punts a qui vulgui. És legal. Ho ha dit el becari.
+r_robo|Ronda de mans llargues! El més ràpid roba punts a un altre. Mireu la persona del costat. Exacte. Aquesta.
+r_dj|Dona-li al play! Qui porta la música posa una cançó, i els altres l'endevineu. Està prohibit cantar. Bé, està desaconsellat.
+r_dj|Dona-li al play! Sona una cançó i vosaltres la reconeixeu. Jo no canto. L'última vegada, la Paquita va deixar de fer llet.
+r_dj_no|Avui no tenim ningú que posi música, així que canvi de plans. El becari està plorant, però ja li passarà.
+r_reves|Un, dos, tres, tot al revés! En aquesta ronda res no funciona com hauria. Llegiu bé la norma abans de cada pregunta. O no, i riem!
+r_reves|Tot al revés! De vegades s'ha de fallar, de vegades guanya el lent, i de vegades soc jo qui està cap per avall. Atents a la norma.
+r_mayoria|La família hi diu la seva! No hi ha cap resposta bona. Voteu qui creieu que votarà la majoria. És com un dinar de Sant Esteve, però amb punts.
+r_mayoria|La família hi diu la seva! Si votes el mateix que la majoria, puntues. El que es digui aquí no es comenta per Cap d'Any.
+r_olla|L'olla a pressió! Si encertes, passes l'olla a un altre. Si t'explota a tu, perds punts. I fas olor d'escudella tota la nit.
+r_olla|L'olla a pressió! Contesta bé i passa-la corrents. Explotarà, i la tapa no l'hem trobada mai.
+r_faenas|Joc brut! Abans de cada pregunta li feu una mala passada a algú al seu mòbil. Amb amor, però que es noti.
+r_faenas|Joc brut! Boira, terratrèmols, migdiades... Trieu víctima. I després, amb els torrons, us demaneu perdó.
+r_apuesta|T'hi jugues alguna cosa? Primer veieu el tema, i després aposteu. Si encertes, guanyes el que has apostat. Si no, bé. Hi ha coses pitjors. Poques.
+r_apuesta|T'hi jugues alguna cosa? Aposteu segons el que creieu que sabeu. Que sol ser molt més del que sabeu.
+r_temas|El menú del dia! Entre tots voteu el tema de cada pregunta. De segon, el que surti.
+r_temas|El menú del dia! Voteu el tema que us convingui. Els altres faran el mateix, així que sort.
+r_vf|Cola o no cola? Us explico una cosa raríssima, i em dieu si és veritat. Amb un cunyat meu ho faig a cada sopar.
+r_vf|Cola o no cola? Veritat o mentida. Fixeu-vos en el meu bigoti: no us servirà de res.
+r_final|I arribem a... la gran cursa! Els vostres punts us donen avantatge a la sortida. Qui encerta, corre. El primer que travessi la meta, guanya.
+r_final|La gran cursa! Els de davant surten amb avantatge, però aquí es remunta. Que li ho diguin al cargol. A córrer!
+final_doble|Atenció! Última pregunta! I val el doble!
+v_falla|Falla expressament! Qui marqui la resposta correcta, perd punts. Per fi, una pregunta per al meu cunyat.
+v_falla|Aquí guanya qui falla. Tria una resposta dolenta. El que fas tota la nit, però volent.
+v_boca|Tot cap per avall! No gireu la tele. De debò. No gireu la tele.
+v_boca|Ui. El becari ha penjat el plató al revés. No guanyo per a ensurts!
+v_letras|Les lletres estan del revés! Llegiu cap enrere. Jo callo, que ja hi ha prou embolic.
+v_lento|Guanya el més lent! La propina se l'endú l'últim que encerti, però abans que s'acabi el temps. Aguanteu... aguanteu...
+prisa|Cinc segons! Jo en cinc segons em faig el sopar.
+prisa|Vinga, que es refreda la tele!
+prisa|Va, va, va! Que el botó no mossega!
+prisa|Falta algú? No vull assenyalar. Però falta algú.
+prisa|S'acaba el temps! I la meva paciència, que era d'oferta!
+pulsa|Tenim dit!
+pulsa|Algú ha premut! I sembla que volent!
+pulsa|Quiet tothom!
+pulsa|Aquest dit va dopat!
+nadie_pulsa|Ningú. Ni un dit. Quin silenci més bonic i més trist.
+nadie_pulsa|Hola? Encara hi sou? O esteu amb els torrons?
+nadie_pulsa|Ningú no s'atreveix. Doncs la resposta era aquesta. Apunteu-la per a la propera vida.
+rebote|Rebot! Algú més espavilat a la sala?
+rebote|Doncs no! Queda lliure! A l'atac!
+rebote|Malament! Barra lliure per als altres!
+todos|Tots bé! Us heu copiat? M'és igual. Estic emocionat.
+todos|Ple! Hauré de posar preguntes més difícils. O canviar-vos a vosaltres.
+todos|Ho ha encertat tothom! La Paquita n'estaria orgullosa. I era una vaca molt exigent.
+ninguno|Ningú! Ni un! Ni per casualitat, que era una entre quatre.
+ninguno|Zero encerts. Apagueu el llum, que la vergonya no es vegi des del carrer.
+ninguno|Ningú no ho ha encertat. Miraré cap a una altra banda, xiulant.
+ninguno|Mare meva. Li pregunto a la planta del menjador i treu més nota.
+algunos|Uns sí, i d'altres... que bé que us queden els personatges.
+algunos|Hi ha de tot, com a la safata dels torrons: els bons i el de fruita confitada.
+algunos|Molt bé! Els que heu encertat, és clar. Els altres, molt ben vestits.
+algunos|Repartits els punts. I les excuses ja les aneu repartint vosaltres.
+algunos|Correcte per a uns. Per als altres, aprenentatge, que és com en diuen ara de fallar.
+algunos|Bé, bé. He vist coses pitjors. En aquesta mateixa casa. Fa dos minuts.
+algunos|Això mateix! I als que no, un aplaudiment fluixet.
+uno_solo|Només una persona ho sabia! Mireu quina cara de satisfacció. Insuportable.
+uno_solo|Un únic encert! Els altres hi éreu d'acompanyament, com la guarnició.
+uno_falla|Ho han encertat tots menys un! No diré qui. És a la pantalla, ben gran.
+bien_rapido|El més ràpid! Aquest dit treu fum!
+bien_rapido|Primer a encertar! Això és saber-ne, o t'has assegut damunt del mòbil?
+bien_rapido|Quina velocitat! Jo a aquella hora encara llegia la pregunta.
+bien_rapido|Ha volat! Que algú li miri les piles.
+bien_buzz|Correcte! I amb una seguretat que fa ràbia!
+bien_buzz|Sí senyor! Puntàs!
+bien_buzz|Encert! Ja pots estar insofrible fins demà.
+bien_buzz|Bé! Ràpid i amb raó! En aquesta família això no s'havia vist mai.
+mal_buzz|No! Però ho has dit amb una elegància...
+mal_buzz|Doncs no! El dit anava bé. El que falla és més amunt.
+mal_buzz|Incorrecte! Molta pressa per no arribar enlloc.
+mal_buzz|No! M'ha fet mal fins i tot a mi, i soc de metall.
+mal_buzz|Ui, no! Però gràcies per participar tan fort.
+tarde_buzz|Temps! Has premut per sortir a la tele, oi?
+tarde_buzz|S'ha acabat! Prémer i quedar-se mirant. Un clàssic.
+racha|Tres de seguides! Que algú li prengui el mòbil!
+racha|Està en ratxa! Investigueu-ho. I de passada, pregunteu-li per la grossa.
+racha_mala|Tranquil·litat, que aquí l'important és... no, espera. L'important és guanyar. Ho sento.
+racha_mala|Com va per aquí baix? T'envio un entrepà.
+roba_elige|A robar! A qui li buidem les butxaques?
+roba_elige|Tria víctima! Sense rancúnia. Bé, amb la justa.
+robado|Robatori consumat! Això per Nadal és lletgíssim. M'encanta!
+robado|Zas! Punts que volen! Que consti que jo no he vist res.
+robado|Furt en directe! El becari ja està trucant a un advocat.
+robado|Se'ls ha endut! I ni les gràcies ha donat.
+robo_nadie|Ningú no ho ha encertat, així que ningú no roba. Quina gent tan honrada. I tan despistada.
+olla_porra|Abans d'encendre-la: a qui creieu que li explotarà?
+olla_va|Olla en marxa! Passa-la!
+olla_pasa|Fora d'aquí!
+olla_pasa|Tota teva!
+olla_pasa|Passa-la, passa-la!
+olla_pasa|Que crema!
+olla_boom|Bum! Cigrons fins i tot a les cortines!
+olla_boom|Ha explotat! Escudella per a tothom!
+olla_boom|Pam! Que algú porti un pal de fregar. I una pilota.
+faena_elige|Teniu una mala passada cadascú. A qui la hi fem?
+faena_elige|Hora de portar-se malament! Trieu objectiu.
+faena_elige|Una altra ronda de malifetes. Amb un somriure, que així sembla un accident.
+faena_mucha|Tots contra un! Quina família tan unida.
+faena_mucha|S'hi han acarnissat! Alguna cosa deu haver fet al sopar.
+apuesta_va|Feu les vostres apostes. Amb el cap. O amb el que tingueu a mà.
+apuesta_va|Quant us hi jugueu? No són diners de veritat. Però la dignitat sí.
+apuesta_gorda|Ho ha apostat tot i ho ha encertat! Que li donin un anunci de cotxes!
+apuesta_ruina|Tot en orris! M'ha recordat la meva inversió en triangles.
+temas_va|Què us ve de gust? Voteu tema.
+temas_va|Següent plat. De què el voleu?
+mayoria_gana|La família ha parlat! I no s'admeten reclamacions.
+mayoria_gana|Aquí teniu el resultat! Jo no dic res, però faig que sí molt fort.
+mayoria_gana|Sorpresa per a ningú!
+mayoria_gana|Votació tancada! La persona afectada pot plorar a la cuina.
+vf_verdad|Colava, perquè era veritat!
+vf_verdad|Veritat de la bona! El món és raríssim.
+vf_mentira|Mentida podrida! M'ho he inventat amb aquesta cara.
+vf_mentira|No colava! Era més fals que el meu bronzejat.
+dj_busca|Un moment, que preparen la cançó. Aneu escurant-vos la gola. No, per cantar no.
+dj_busca|Estan buscant la cançó. Feu veure que xerreu. Bla, bla, bla. Molt natural.
+dj_quien|Necessito algú que posi les cançons. Qui s'ofereix? Que ho digui al mòbil.
+dj_suena|Silenci, que sona!
+dj_suena|Orelles amunt!
+dj_fin|Ja podeu aturar la música! O ballar. Jo no jutjo. Bé, sí.
+tabla|A veure com va la cosa!
+tabla|Classificació! Respireu fondo.
+tabla|Redoble... bé, no hi ha pressupost. La classificació!
+lider|va al capdavant. A per aquest primer lloc, sense pietat!
+lider|mana a la classificació. Ja se li han pujat els fums, i això que és bona gent.
+lider|va primer. Gaudeix-ne, que aquí dalt fa molt de vent.
+ultimo|tanca la classificació. Algú l'ha d'aguantar per baix.
+ultimo|va al final. Però amb una actitud estupenda!
+ultimo|està escalfant. Fa estona, però està escalfant.
+sube|quina pujada! Què has esmorzat?
+sube|avançant per la dreta!
+empate|Empat al capdavant! Això es posa lleig! Que bé!
+chiste|El meu cosí el campanar diu que és molt alt. Jo li dic que se li ha pujat al cap.
+chiste|El becari em pregunta si li pagarem. Que n'és, de graciós, aquest noi.
+chiste|Sabeu què li diu un esquellot a un altre? Res, perquè cadascú és en una vaca. És una professió molt solitària.
+chiste|Jo amb la Paquita vaig veure món. Vaig veure el prat de dalt, i el prat de baix.
+chiste|Si veieu fum darrere la tele, és el becari pensant.
+chiste|Em pentino el bigoti amb mantega. Per això em segueixen les torrades.
+chiste|El triangle i jo no ens parlem. Ell sempre fa la nota. Una. Sempre la mateixa.
+chiste|Aquest plató va costar catorze euros. I en van sobrar tres.
+meta|Han travessat la meta! Tenim guanyador!
+gana|guanya el concurs! Aplaudiments! Abraçades! Enveja de la bona!
+gana|és qui guanya avui! Ja no hi haurà qui aguanti això fins a Reis!
+gana_equipo|Tenim equip guanyador! Els altres, a parar i desparar taula.
+adios|Ha estat un plaer. Mentida, ha estat un caos. Però quin caos més bonic! Fins a la propera, i que soni l'esquellot!
+adios|Me'n vaig, que la Paquita m'ha escrit. Bé, ha mugit. Gràcies per jugar! Bona nit!
+error|Ui. Això no era al guió. Doneu-me un segon, que renyo el becari.
+n_croqueta|Croqueta Canyera!
+n_abuela|Àvia Turbo!
+n_gamba|Gamba Flamenca!
+n_pepino|Cogombre Forçut!
+n_paloma|Coloma de Negocis!
+n_vaca|Vaca Espacial!
+n_pulpo|Pop Cuinetes!
+n_cactus|Cactus Carinyós!
+n_caracol|Cargol Nitro!
+n_oveja|Ovella Punki!
+n_tortilla|Truita Emmascarada!
+n_pinguino|Pingüí Domingueret!
+n_calcetin|Mitjó Perdut!
+n_buho|Mussol Nocturn!
+n_llama|Llama Divina!
+n_dino|Dino Oficinista!
+n_presen|Jo! El senyor Esquellot!
+b_croqueta|Cruixent per fora i llesta per dins!
+m_croqueta|Se t'ha cremat la resposta!
+b_abuela|Aquesta àvia no fa mitja, fa ple!
+m_abuela|Derrapada! Doncs a la següent, i amb casc.
+b_gamba|Olé, olé i olé aquesta gamba!
+m_gamba|Molt de taconeig i poca resposta!
+b_pepino|Té múscul fins i tot a la memòria!
+m_pepino|Molt de bíceps i poc repàs!
+b_paloma|Negoci rodó!
+m_paloma|La borsa s'enfonsa! I la coloma darrere!
+b_vaca|Un petit pas per a la vaca, un gran pas per a la llet!
+m_vaca|Houston, tenim una vaca amb problemes!
+b_pulpo|Vuit potes i totes vuit saben la resposta!
+m_pulpo|Vuit potes i les ha ficades totes!
+b_cactus|Ben punxat! Una abraçada? No, gràcies, de lluny.
+m_cactus|Has punxat! Vine, que t'abraci un altre.
+b_caracol|El cargol ha derrapat i ho ha encertat!
+m_caracol|Tanta pressa i t'has deixat el cervell a la closca!
+b_oveja|Aquesta ovella no segueix el ramat!
+m_oveja|Beee! Malament!
+b_tortilla|Amb ceba o sense ceba, però amb cap!
+m_tortilla|S'ha girat la truita! I ha caigut a terra!
+b_pinguino|Més fresc que una rosa!
+m_pinguino|Relliscada sobre gel!
+b_calcetin|El mitjó ha trobat alguna cosa! La resposta!
+m_calcetin|Continua perdut! Mireu darrere la rentadora.
+b_buho|Despert quan cal!
+m_buho|Això ho has contestat dormint!
+b_llama|Divina, estupenda i a sobre en sap!
+m_llama|La flama s'ha apagat!
+b_dino|Milions d'anys d'experiència laboral!
+m_dino|Aquesta resposta es va extingir fa molt!
+b_presen|Pren! I això que les preguntes les vaig escriure jo i no me'n recordava!
+m_presen|Fallo jo! Aquesta part la tallarem en l'edició.
+algunos|Uns a l'esquerra, d'altres a la dreta, i el becari sota la taula.
+algunos|Així m'agrada! Dubtant, però amb estil.
+algunos|Mitja sala celebra i l'altra mitja mira el sostre. Preciós.
+algunos|Aquesta era la bona. Les altres tres les vaig posar perquè us fessin companyia.
+algunos|Els que han encertat, que no ho expliquin. Bé, expliqueu-ho una miqueta.
+algunos|Punt per a uns quants. A la Paquita també li hauria costat, i això que rumiava molt les coses.
+algunos|Ben jugat! I els altres, ben asseguts.
+algunos|Se senten celebracions i se senten excuses. Això ja és una família.
+algunos|Ni tan malament, ni tan bé. Com l'ensaladilla d'ahir.
+algunos|Vinga! Qui hagi fallat, que respiri, que queden preguntes per fallar.
+algunos|Repartiment de punts fet. Si algú vol plorar, el sofà és seu.
+bien_rapido|Això no és un dit, és un llampec!
+bien_rapido|Ha contestat abans que jo agafés aire!
+bien_rapido|Qui més corre! Que algú comprovi si porta cafeïna.
+bien_rapido|Vist i no vist! Bé, vist. I apuntat.
+bien_rapido|Veloç com l'àvia quan sent «hem de desparar»!
+bien_rapido|Un coet! Propina per a aquesta taula!
+bien_buzz|Exacte! Jo també ho sabia. M'ho acabaven de dir a cau d'orella.
+bien_buzz|Correctíssim! Que soni l'esquellot!
+bien_buzz|Molt bé! Això és prémer amb fonament!
+bien_buzz|Era aquesta! M'has espatllat un acudit boníssim sobre fallar.
+bien_buzz|Premi! No hi ha premi. Però hi ha punts.
+bien_buzz|Diana! I sense despentinar-se!
+mal_buzz|No, no i no! Però la cara de seguretat, de deu.
+mal_buzz|Has corregut molt per ensopegar just aquí!
+mal_buzz|Error! Ho apuntarem a l'àlbum familiar.
+mal_buzz|Gairebé! Bé, gairebé no. Lluníssim.
+mal_buzz|Tampoc! Però gràcies per trencar el gel. I la ratxa.

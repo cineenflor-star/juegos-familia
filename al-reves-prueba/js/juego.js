@@ -219,7 +219,7 @@ final:{async q(){if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.
 function meta(){if(S.modo!=='eq')return jug().map(p=>({u:p.u,v:S.pos[p.u]||0,p:p.p})).sort((a,b)=>b.v-a.v||b.p-a.p);
   return teams().map(t=>({tm:t.i,v:t.m.reduce((s,p)=>s+(S.pos[p.u]||0),0)/t.m.length,p:t.p})).sort((a,b)=>b.v-a.v||b.p-a.p)}
 async function preguntaDj(q,dj){tvQ(q,{op:true});const a=await ask({k:'op',who:cont(dj),ti:tr('t').mus,tx:q.q,o:q.o,hide:q.hide,okI:q.ok,secs:26,pv:{u:dj,suena:1}});const r={a,ok:[],ko:[],no:[]};porHora(a).forEach(u=>{if(P(u))(a[u].v===q.ok?r.ok:r.ko).push(u)});cont(dj).forEach(u=>{if(!a[u])r.no.push(u)});return r}
-function antes(a,l){if(l.length<2)return'';const s=(a[l[1]].at-a[l[0]].at)/1000;return s<2?tr('antes',{a:P(l[0]).n,b:P(l[1]).n,s:s.toFixed(2).replace('.',',')}):''}
+function antes(a,l){if(l.length<2)return'';const s=(a[l[1]].at-a[l[0]].at)/1000;return s<.01?'':s<2?tr('antes',{a:P(l[0]).n,b:P(l[1]).n,s:s.toFixed(2).replace('.',',')}):''}
 async function victima(u,ti,secs,frase,mecha){let o=cont().filter(v=>rival(u,v));if(!mecha){const c=o.filter(v=>P(v).p>0);if(!c.length)return null;o=c}if(!o.length)return null;if(o.length===1&&mecha)return o[0];
   tvElige(u,ti);if(frase)di(nomv(u),frase);const a=await ask({k:'pick',who:[u],ti:tr(ti),o,secs,mecha,max:1e9});if(a[u])return a[u].v;const mx=rank().find(p=>o.includes(p.u));return mecha?rnd(o):mx?mx.u:o[0]}
 /* ---------- plan de la noche: [ronda, segundos de juego] ---------- */
@@ -230,19 +230,22 @@ function hazPlan(){const n=S.pl.filter(p=>p.u!==BOT).length;let l=PLAN[S.dur].ma
   const otra=()=>['vf','temas','apuesta'].find(r=>!l.some(x=>x.r===r))||'calenta';
   l.forEach(x=>{if((x.r==='mayoria'&&jug().length<3)||(x.r==='dj'&&n<2))x.r=otra()});S.plan=l}
 /* ---------- la partida ---------- */
-async function run(){const f=FLOW;try{
+// copia de los puntos al empezar cada pregunta: si se recarga a medias, se vuelve a ella y nada se suma dos veces
+const foto=()=>{S.foto={ri:S.ri,qi:S.qi,p:S.pl.map(p=>[p.u,p.p,p.ok,p.ra,p.rm]),pos:S.pos?{...S.pos}:null};save()};
+function deshaz(){const x=S.foto;if(!x||x.ri!==S.ri||x.qi!==S.qi)return;x.p.forEach(([u,p,ok,ra,rm])=>{const j=P(u);if(j)Object.assign(j,{p,ok,ra,rm})});if(x.pos)S.pos=x.pos}
+async function run(){const f=FLOW;deshaz();try{
   if(!S.hola){S.hola=1;save();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await di('hola3')}
   while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
     if(!S.ini){if(r.listo&&!await r.listo()){await di('r_dj_no');p.r=S.plan.some(x=>x.r==='vf')?'temas':'vf';save();continue}
       S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('tabla');tvRonda(p.r);fx.zas();await sleep(500);await di('r_'+p.r);await sleep(900);S.ini=1;S.rs=0;S.msg=null;save()}
     // siempre al menos una pregunta; luego, mientras quede tiempo para otra
     const med=()=>S.qi?S.rs/S.qi:0;
-    while(p.r==='final'?!S.finfin:(!S.qi||S.rs+med()*.55<p.s))await r.q();
+    while(p.r==='final'?!S.finfin:(!S.qi||S.rs+med()*.55<p.s)){foto();await r.q()}
     if(p.r!=='final')await tabla();
     S.ri++;S.ini=0;S.qi=0;S.rs=0;save()}
   await finPartida()
  }catch(e){console.error(e);if(f!==FLOW)return;// un error nunca deja la tele parada: se salta a la siguiente pregunta
-  cut();S.err=(S.err||0)+1;S.qi++;save();globo((GUION[S.lang]||GUION.es).error[0]);setTimeout(()=>{if(S.sc==='juego')run()},1500)}}
+  cut();S.err=(S.err||0)+1;deshaz();S.qi++;save();globo((GUION[S.lang]||GUION.es).error[0]);setTimeout(()=>{if(S.sc==='juego')run()},1500)}}
 async function tabla(){music('tabla');ultimo={};const l=rank(),pa=S.prev||{};S.msg={k:'tabla'};pushState(1);tvTabla(pa);await di('tabla');
   if(l.length>1){const sub=l.filter(p=>pa[p.u]!=null&&pa[p.u]-l.indexOf(p)>=2).sort((a,b)=>(pa[b.u]-l.indexOf(b))-(pa[a.u]-l.indexOf(a)))[0];
     if(l[0].p===l[1].p)await di('empate');else if(sub&&Math.random()<.6)await di(nomv(sub.u),'sube');else if(Math.random()<.6||l.length<3)await di(nomv(l[0].u),'lider');else await di(nomv(l[l.length-1].u),'ultimo')}
@@ -250,7 +253,7 @@ async function tabla(){music('tabla');ultimo={};const l=rank(),pa=S.prev||{};S.m
 async function finPartida(){S.sc='fin';S.msg=null;save();const m=meta();music('off');tvCarrera(null,true);await di('meta');S.gan=m;save();pushState(1);tvPodio();fx.gana();await sleep(1200);
   if(S.modo==='eq')await di('gana_equipo');else await di(nomv(m[0].u),'gana');music('tabla');await di('adios')}
 function nuevaS(o){return{v:1,room:null,key:null,sc:'lobby',lang:'es',modo:'ind',neq:2,dur:30,puls:'todo',pl:[],plan:[],ri:0,qi:0,rs:0,us:[],...o}}
-function empieza(){if(S.sc!=='lobby'||!S.pl.some(p=>!p.solodj))return;if(jug().length===1&&!P(BOT))S.pl.push({u:BOT,n:'D. Cencerro',c:'presen',p:0,tm:1,ok:0,ra:0,rm:0});
+function empieza(){if(S.sc!=='lobby'||!S.pl.some(p=>!p.solodj))return;if(jug().length===1&&!P(BOT))S.pl.push({u:BOT,n:S.lang==='ca'?'Sr. Esquellot':'D. Cencerro',c:'presen',p:0,tm:1,ok:0,ra:0,rm:0});
   if(S.modo==='eq'){const n=new Set(jug().map(p=>p.tm));if(jug().length<2)S.modo='ind';else if(n.size<2)jug().forEach((p,i)=>p.tm=i%S.neq)}
   hazPlan();S.sc='juego';S.ri=S.qi=S.rs=S.tt=0;save();pushState(1);tvJugadores();run()}
 function salta(q){cut();if(paused)pausa(false);S.msg=null;if(S.sc!=='juego')return;
