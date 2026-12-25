@@ -209,9 +209,9 @@ dj:{async listo(){let d=S.pl.find(p=>p.dj&&alive(p.u))||null;if(S.pl.filter(p=>p
   jug().forEach(p=>{if(p.pk)q.hide[p.u]=rnd([0,1,2,3].filter(i=>i!==q.ok))});
   const r=await preguntaDj(q,d.u),x=anota(r,100,PROP);const n=r.ok.length+r.ko.length+r.no.length;if(!d.solodj&&n)x[d.u]=pts(d.u,Math.round(r.ok.reduce((s,u)=>s+x[u],0)/n/10)*10);
   S.msg={k:'djfin',u:d.u};await cierra(q,r,x,{callado:true,dj:d.u});await di('dj_fin');await sleep(1500);S.msg=null}},
-final:{async q(){if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.min(...l.map(p=>p.p));S.pos={};l.forEach(p=>S.pos[p.u]=mx>mn?Math.round(30*(p.p-mn)/(mx-mn)):0);save();tvCarrera();await sleep(3000)}
-  jug().forEach(p=>{if(S.pos[p.u]==null)S.pos[p.u]=0});const pl=S.plan[S.ri],ult=S.rs>pl.s-28||S.qi>=17;if(ult){S.ultq=1;tvMsg(tr('ultima'),'');fx.reves();await di('final_doble')}
-  const q=pickQ(),r=await pregunta(q,{doble:ult}),k=ult?2:1,d={};r.ok.forEach((u,i)=>d[u]=(10+([5,3,1][i]||0))*k);r.ko.forEach(u=>d[u]=-3*k);r.no.forEach(u=>d[u]=0);
+final:{async q(){if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.min(...l.map(p=>p.p));S.pos={};l.forEach(p=>S.pos[p.u]=mx>mn?Math.round(20*(p.p-mn)/(mx-mn)):0);save();tvCarrera();await sleep(3000)}
+  jug().forEach(p=>{if(S.pos[p.u]==null)S.pos[p.u]=0});const pl=S.plan[S.ri],ult=S.rs>pl.s-28||S.qi>=26;if(ult){S.ultq=1;tvMsg(tr('ultima'),'');fx.reves();await di('final_doble')}
+  const q=pickQ(),r=await pregunta(q,{doble:ult}),k=ult?2:1,d={};r.ok.forEach((u,i)=>d[u]=(8+([4,2,1][i]||0))*k);r.ko.forEach(u=>d[u]=-3*k);r.no.forEach(u=>d[u]=0);
   Object.keys(d).forEach(u=>{S.pos[u]=Math.max(0,S.pos[u]+d[u])});r.ok.forEach(u=>P(u).ok++);
   resultado(r,d,q.o[q.ok]);S.qi++;if(ult||meta().some(x=>x.v>=100))S.finfin=1;save();pushState(1);music('off');fx.redoble();await sleep(900);tvSol(q,r,d,{metros:1});(r.ok.length?fx.bien:fx.mal)();await sleep(1500);tvCarrera(d);fx.corre();if(S.finfin)await sleep(2600);else{await comenta(r);await sleep(900)}}}
 };
@@ -228,7 +228,11 @@ const PLAN={5:[['calenta',45],['robo',45],['dj',50],['faenas',50],['final',75]],
  50:[['calenta',200],['robo',210],['dedo',210],['vf',140],['dj',290],['temas',190],['reves',220],['mayoria',140],['olla',160],['robo',150],['apuesta',180],['faenas',230],['final',290]]};
 function hazPlan(){const n=S.pl.filter(p=>p.u!==BOT).length;let l=PLAN[S.dur].map(([r,s])=>({r,s}));
   const otra=()=>['vf','temas','apuesta'].find(r=>!l.some(x=>x.r===r))||'calenta';
-  l.forEach(x=>{if((x.r==='mayoria'&&jug().length<3)||(x.r==='dj'&&n<2))x.r=otra()});S.plan=l}
+  l.forEach(x=>{if((x.r==='mayoria'&&jug().length<3)||(x.r==='dj'&&n<2))x.r=otra()});S.plan=l;S.corta=0}
+// La partida se ajusta sola a la hora prometida: cada ronda recibe su parte del tiempo que queda (S.tt no cuenta las pausas).
+const META={30:33*60,50:52.5*60};
+function reparte(){const T=META[S.dur],l=S.plan.slice(S.ri),p=l[0];if(!T||!p)return;p.b=p.b||p.s;
+  const queda=T-(S.tt||0)-l.length*14,k=queda/l.reduce((a,x)=>a+(x.b||x.s),0);p.s=Math.round(p.b*Math.min(S.corta?1:1.7,Math.max(.7,k)))}
 /* ---------- la partida ---------- */
 // copia de los puntos al empezar cada pregunta: si se recarga a medias, se vuelve a ella y nada se suma dos veces
 const foto=()=>{S.foto={ri:S.ri,qi:S.qi,p:S.pl.map(p=>[p.u,p.p,p.ok,p.ra,p.rm]),pos:S.pos?{...S.pos}:null};save()};
@@ -237,7 +241,7 @@ async function run(){const f=FLOW;deshaz();try{
   if(!S.hola){S.hola=1;save();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await di('hola3')}
   while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
     if(!S.ini){if(r.listo&&!await r.listo()){await di('r_dj_no');p.r=S.plan.some(x=>x.r==='vf')?'temas':'vf';save();continue}
-      S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('tabla');tvRonda(p.r);fx.zas();await sleep(500);await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(900);S.ini=1;S.rs=0;S.msg=null;save()}
+      S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('tabla');tvRonda(p.r);fx.zas();await sleep(500);await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(900);S.ini=1;S.rs=0;S.msg=null;reparte();save()}
     // siempre al menos una pregunta; luego, mientras quede tiempo para otra
     const med=()=>S.qi?S.rs/S.qi:0;
     while(p.r==='final'?!S.finfin:(!S.qi||S.rs+med()*.55<p.s)){foto();await r.q()}
@@ -257,7 +261,7 @@ function empieza(){if(S.sc!=='lobby'||!S.pl.some(p=>!p.solodj))return;if(jug().l
   if(S.modo==='eq'){const n=new Set(jug().map(p=>p.tm));if(jug().length<2)S.modo='ind';else if(n.size<2)jug().forEach((p,i)=>p.tm=i%S.neq)}
   hazPlan();S.sc='juego';S.ri=S.qi=S.rs=S.tt=0;save();pushState(1);tvJugadores();run()}
 function salta(q){cut();if(paused)pausa(false);S.msg=null;if(S.sc!=='juego')return;
-  if(q==='preg'){S.ini?S.qi++:0;if(S.plan[S.ri].r==='final'&&S.ultq)S.finfin=1}else if(q==='ronda'){if(S.plan[S.ri].r==='final')return;S.ri++;S.ini=0;S.qi=0;S.rs=0}else if(q==='final'){const i=S.plan.findIndex(x=>x.r==='final');if(S.ri<i){S.ri=i;S.ini=0;S.qi=0;S.rs=0}}
+  if(q==='preg'){S.ini?S.qi++:0;if(S.plan[S.ri].r==='final'&&S.ultq)S.finfin=1}else if(q==='ronda'){if(S.plan[S.ri].r==='final')return;S.corta=1;S.ri++;S.ini=0;S.qi=0;S.rs=0}else if(q==='final'){const i=S.plan.findIndex(x=>x.r==='final');if(S.ri<i){S.corta=1;S.ri=i;S.ini=0;S.qi=0;S.rs=0}}
   save();pushState(1);run()}
 let pauAt=0;function pausa(v){if(v===paused)return;paused=v;if(v){pauAt=Date.now();A.ctx&&A.ctx.suspend()}else{const d=Date.now()-pauAt;lastT=Date.now();if(cur){cur.t0+=d;cur.t1+=d;if(cur.sp)cur.sp.t0+=d;Object.values(cur.ans).forEach(a=>{a.at+=d})}A.ctx&&A.ctx.resume()}pushState(1);tvPausa()}
 function otraPartida(){cut();const o=S;S=nuevaS({room:o.room,key:o.key,lang:o.lang,modo:o.modo,neq:o.neq,dur:o.dur,puls:o.puls,us:o.us});S.pl=o.pl.filter(p=>p.u!==BOT).map(p=>({...p,p:0,ok:0,ra:0,rm:0}));ultimo={};save();pushState(1);tvLobby()}
