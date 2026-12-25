@@ -8,3 +8,5 @@
 Usan playwright-core con Chrome.
 - `broker.js` + `conexion.js mq|nt|mix`: brokers MQTT locales y prueba de unión, corte, voto y foto con la vía principal, solo con la reserva y mezclando (necesita aedes, ws y playwright).
 - `extra.js`: abre una partida ya acabada y juega la ronda extra con 2 móviles, recargando el iPad a mitad (con mock.js y broker.js en marcha).
+- `botones.js`: cada tipo de pregunta se contesta solo desde el móvil. Pasarla siempre antes de publicar: `audit2.js` no detecta botones del móvil rotos porque también pulsa en el iPad.
+- `simula.js [partidas] [actual|propuesta] [jugadores]`: mide turnos, aperturas y robos en partidas completas al azar.

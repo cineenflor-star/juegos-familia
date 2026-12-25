@@ -854,7 +854,7 @@ function guestMode(){
   $('#bMenu').hidden=true;$('#bFull').hidden=true;
   A.on=false;$('#bMusic').textContent='Sonido: no';
   let myId=store.get('rbs-gid');if(!myId){myId=Math.random().toString(36).slice(2,10);store.set('rbs-gid',myId)}
-  let me=store.get('rbs-gname-'+ROOM)||null,st=null,soundOn=false,mode='wait',answered={},lastAsk=null,mis=store.get('rbs-mis-'+ROOM)||null,showMis=false;
+  let me=store.get('rbs-gname-'+ROOM)||null,st=null,soundOn=false,mode='wait',labTxt='',answered={},lastAsk=null,mis=store.get('rbs-mis-'+ROOM)||null,showMis=false;
   $('#bMusic').onclick=()=>{audioInit();soundOn=!soundOn;if(A.music)A.music.gain.value=0;$('#bMusic').textContent='Sonido: '+(soundOn?'sí':'no')};
   const view=h=>{app.className='setup';app.dataset.mode='g';app.innerHTML=h};
   view('<div class="gwait"><h1>Regalos bajo sospecha</h1><p class="lead">Conectando con la partida…</p></div>');
@@ -889,12 +889,12 @@ function guestMode(){
     app.innerHTML='<div class="gv"><div class="gme"><div class="gimg">'+(avImg(me,'gav')||'<a href="#" class="gph" id="chf2">📸<br>Hazte tu personaje</a>')+'</div><div><div class="kicker">Juegas como</div><h2>'+esc(me)+'</h2><div class="note"><a href="#" id="chg">cambiar</a> · <a href="#" id="chf">mi foto</a></div></div></div>'+
       '<div class="gnow">'+(st.ph==='end'?'¡Partida terminada!':esc(st.cap||'Mira la pantalla grande'))+'</div>'+
       '<div id="gact">'+actHTML(a,i)+'</div>'+
-      (st.h[i]===2&&!(st.lab&&st.lab[i])?'<div class="card glab"><h3>🎁 ¿Qué te ha tocado?</h3><p class="note">Escríbelo y saldrá en la pantalla grande junto a tu nombre.</p><input id="labi" maxlength="28" placeholder="Por ejemplo: bufanda roja"><button class="gold" id="labb">Guardar</button></div>':'')+
+      (st.h[i]===2&&!(st.lab&&st.lab[i])?'<div class="card glab"><h3>🎁 ¿Qué te ha tocado?</h3><p class="note">Escríbelo y saldrá en la pantalla grande junto a tu nombre.</p><input id="labi" maxlength="28" value="'+esc(labTxt)+'" placeholder="Por ejemplo: bufanda roja"><button class="gold" id="labb">Guardar</button></div>':'')+
       '<div class="gstat"><div>🎁 Tu regalo: '+giftTxt(i)+'</div>'+(pw.length?'<div>⚡ Tus jugadas de poder: '+pw.map(k=>POWERS[k].i+' '+POWERS[k].n).join(', ')+'</div>':'')+(mis?'<button id="gmis">✉ Ver mi misión secreta</button>':'')+'</div>'+
       (showMis&&mis?'<div class="card mission"><div class="sym">✉</div><h3>Tu misión secreta</h3><p>'+esc(mis)+'</p><p class="note">Que nadie vea tu pantalla. Si la cumples sin que te pillen, en la gran final podrás quedarte el regalo que quieras.</p><button class="gold" id="hideM">Memorizada, ocultar</button></div>':'')+'</div>';
     $('#chg').onclick=ev=>{ev.preventDefault();pick()};$('#chf').onclick=ev=>{ev.preventDefault();photo()};
     const f2=$('#chf2');if(f2)f2.onclick=ev=>{ev.preventDefault();photo()};const gm=$('#gmis');if(gm)gm.onclick=()=>{showMis=true;render()};const hm=$('#hideM');if(hm)hm.onclick=()=>{showMis=false;render()};
-    const lb=$('#labb');if(lb)lb.onclick=()=>{const v=$('#labi').value.trim();if(!v)return;send({t:'lab',id:myId,v});st.lab=st.lab||[];st.lab[i]=v;render()};
+    const lb=$('#labb');if(lb)lb.onclick=()=>{const v=$('#labi').value.trim();if(!v)return;labTxt='';send({t:'lab',id:myId,v});st.lab=st.lab||[];st.lab[i]=v;render()};
     if(!a)return;const g=$('#gact'),done=()=>{answered[a.id]=1;render()};
     g.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{send({t:'ballot',id:myId,q:a.id,v:+b.dataset.v});done()});
     if(a.k==='vote')applyFx(g,(a.fx&&a.fx[me])||[],soundOn);
@@ -911,9 +911,9 @@ function guestMode(){
     if(m.t==='who')setTimeout(hello,Math.random()*1500);
     if(m.t==='st'){const first=!st;st=m;if(!me||st.n.indexOf(me)<0){if(mode!=='pick'&&mode!=='photo'){me=null;pick()}return}
       if(first&&mode==='wait')mode='play';
-      const a=st.ask;if(a&&a.id!==lastAsk){lastAsk=a.id;if(a.who===me||a.k==='vote'||(a.k==='pp'&&a.p&&a.p[me]&&a.p[me].length))ding()}
+      const a=st.ask,nueva=!!a&&a.id!==lastAsk&&(a.who===me||a.k==='vote'||a.k==='pp');if(a&&a.id!==lastAsk){lastAsk=a.id;if(a.who===me||a.k==='vote'||(a.k==='pp'&&a.p&&a.p[me]&&a.p[me].length))ding()}
       // la respuesta en curso no se pisa si solo ha cambiado el texto de la pantalla
-      const ae=document.activeElement;if(ae&&ae.id==='labi')return;
+      const ae=document.activeElement;if(ae&&ae.id==='labi'){labTxt=ae.value;if(!nueva)return}
       if(mode==='play'||mode==='wait')render()}
     if(m.t==='ava'&&m.to===myId)setAvatar(m.name,m.img,m.c);
     if(m.t==='mis'&&m.to===myId&&m.x!==mis){mis=m.x;store.set('rbs-mis-'+ROOM,mis);showMis=true;if(soundOn)sfx.gong();if(navigator.vibrate)navigator.vibrate([200,100,200]);if(mode==='play')render()}
