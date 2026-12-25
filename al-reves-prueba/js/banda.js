@@ -14,7 +14,7 @@ async function arranca(m){const yo=++BAN.n,n=siguiente(m),b=await busca(n);if(!b
   s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+BUCLE[n];g.gain.setValueAtTime(o?0:.9,t);g.gain.linearRampToValueAtTime(1,t+.25);s.connect(g);g.connect(A.mus);s.start(t,.1+o);Object.assign(BAN,{src:s,g,ctx:c,nom:n,modo:m,ini:t-o});if(MUS[A.mode])MUS[A.mode].bpm=BPM[n];
   if(m!=='final'){BAN.ix[m]=(BAN.ix[m]||0)+1;setTimeout(()=>busca(siguiente(m)),4000)}}
 // ocupa el sitio del compositor en vivo: vigila qué toca y lo arranca o lo para
-sched=function(){if(!A.ctx)return;if(BAN.src&&BAN.ctx!==A.ctx)BAN.src=null,BAN.modo='off';
+sched=function(){if(!A.ctx)return;if(BAN.ctx&&BAN.ctx!==A.ctx){BAN.src=null;BAN.ctx=A.ctx;BAN.modo='off';BAN.espera=0;duck(false)}
   const m=A.mode==='off'?'off':A.mode==='piensa'&&enFinal()?'final':A.mode;if(m===BAN.pide&&(m==='off'||BAN.src||BAN.espera>Date.now()))return;
   BAN.pide=m;if(m==='off'){BAN.n++;calla(.12)}else{BAN.espera=Date.now()+6000;arranca(m)}};
 duck=function(on){if(A.mus)A.mus.gain.setTargetAtTime(A.mOn?NIVEL[on?1:0]:0,A.ctx.currentTime,.12)};
