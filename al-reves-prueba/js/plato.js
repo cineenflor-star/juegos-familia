@@ -8,7 +8,9 @@ $('#der').insertAdjacentHTML('beforebegin','<div id="dire"><i></i>'+esc(tr('dire
 const amb=c=>document.body.dataset.luz=c;amb('oro');
 const reanima=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const destello=c=>{const e=$('#destello');e.style.setProperty('--c',c);reanima(e,'ya')};
-function chispas(n,x,y,cs){if(document.hidden)return;const f=document.createDocumentFragment(),l=[];for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.28,r=160+Math.random()*420;e.className='chis';e.style.cssText='left:'+x+'px;top:'+y+'px;background:'+rnd(cs)+';--x:'+Math.cos(a)*r+'px;--y:'+(Math.sin(a)*r-120)+'px;animation-duration:'+(.7+Math.random()*.7)+'s';f.append(e);l.push(e)}st.append(f);setTimeout(()=>l.forEach(e=>e.remove()),1500)}
+// modo ligero: si el ordenador va por debajo de 30 imágenes por segundo durante 8 s seguidos, se quitan los adornos que más pesan
+{let n=0,t=0,mal=0;(function mide(a){if(document.body.classList.contains('ligero'))return;requestAnimationFrame(mide);if(!a)return;if(document.hidden||!t||a-t>6000){t=a;n=0;return}n++;if(a-t<4000)return;mal=n/(a-t)*1000<30?mal+1:0;t=a;n=0;if(mal>1)document.body.classList.add('ligero')})()}
+function chispas(n,x,y,cs){if(document.hidden)return;if(document.body.classList.contains('ligero'))n=Math.ceil(n/4);const f=document.createDocumentFragment(),l=[];for(let i=0;i<n;i++){const e=document.createElement('i'),a=Math.random()*6.28,r=160+Math.random()*420;e.className='chis';e.style.cssText='left:'+x+'px;top:'+y+'px;background:'+rnd(cs)+';--x:'+Math.cos(a)*r+'px;--y:'+(Math.sin(a)*r-120)+'px;animation-duration:'+(.7+Math.random()*.7)+'s';f.append(e);l.push(e)}st.append(f);setTimeout(()=>l.forEach(e=>e.remove()),1500)}
 const ORO=['#ffd45e','#fff3dc','#ff8a3c'],VERDE=['#7dffb0','#fff3dc','#ffd45e'];
 // cortinilla: tapa la pantalla, se cambia el contenido debajo y se abre
 async function cortina(){const e=$('#cortina');fx.barre();reanima(e,'pasa');setTimeout(()=>e.classList.remove('pasa'),1500);await sleep(620)}
@@ -41,9 +43,12 @@ fx.ovacion=()=>rafaga('ovacion',.75);
 function tvPresenta(p,i,n){amb(['azul','oro','rojo','verde'][i%4]);destello('#fff3dc');limpiaJ();const e=jE(p.u);if(e)e.classList.add('foco');$('#rot').textContent=tr('concursante',{a:i+1,b:n});pone('<div class="desf'+eqc(p)+'"><div class="cono"></div>'+img(p.c)+'<div class="cart"><b>'+esc(p.n)+'</b><span>'+esc(cn(p.c))+'</span></div></div>',{claro:1})}
 async function desfile(){const l=jug(),n=l.length;music('tabla');await cortina();tvPortada();await di('desfile');for(let i=0;i<n;i++){const p=l[i];if(!P(p.u))continue;fx.barre();tvPresenta(p,i,n);fx.pum();await sleep(250);await di((n<=5?'p_':'n_')+p.c);await sleep(n<=5?500:350)}
   limpiaJ();await cortina();$('#rot').textContent='';tvPortada();fx.aplauso();await di('desfile2')}
+// botón para ir directos a la primera ronda
+const entra=document.createElement('button');entra.id='entra';entra.type='button';entra.hidden=true;entra.textContent='Saltar la entrada ⏭';document.body.append(entra);entra.onclick=()=>{entra.blur();if(!entra.hidden)salta('preg')};
+envuelve('cut',()=>{entra.hidden=true;$('#rot').textContent=''});
 /* ---------- la noche entera (sustituye a run, tabla y finPartida de juego.js con más puesta en escena) ---------- */
 run=async function(){const f=FLOW;deshaz();clase('cine',0);try{
-  if(!S.hola){S.hola=1;save();await cabecera();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await desfile();await di('hola3')}
+  if(!S.hola){S.hola=1;save();entra.hidden=false;await cabecera();music('tabla');tvPortada();await di('hola');if(P(BOT))await di('hola_solo');else await di('hola2');await desfile();await di('hola3');entra.hidden=true}
   while(S.ri<S.plan.length){const p=S.plan[S.ri],r=R[p.r];
     if(!S.ini){S.qi=0;S.rs=0;ultimo={};S.msg={k:'ronda',r:p.r};pushState(1);music('off');await cortina();tvRonda(p.r);fx.ronda();await sleep(2300);music('tabla');await di(p.r==='robo'&&S.plan.findIndex(x=>x.r==='robo')<S.ri?'r_robo2':'r_'+p.r);await sleep(700);await cortina();S.ini=1;S.rs=0;S.msg=null;reparte();save()}
     const med=()=>S.qi?S.rs/S.qi:0;
