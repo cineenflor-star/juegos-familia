@@ -23,5 +23,4 @@ body.gr #caja{position:fixed;left:50%;top:50%;width:100dvw;height:100dvh;transfo
 [hidden]{display:none!important}
 @media (max-width:360px){#nav{padding:6px 4px;gap:0}#nav button{font-size:13px;padding:10px 4px}#nav #len{font-size:13px;padding:8px 6px}#sub{font-size:14px;height:62px}}
 #grande{width:34px;height:34px;font-size:17px;right:3px;top:3px}
-.voces{display:grid;grid-template-columns:1fr 1fr;gap:8px}.voces button{margin:0;min-height:58px;text-align:center;font-weight:700;border:3px solid var(--oro,#f7b928)}
 #boca.largo{font-size:14px;line-height:1.22}

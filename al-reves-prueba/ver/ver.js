@@ -18,15 +18,11 @@ new MutationObserver(()=>{const t=globoE.classList.contains('on')?globoE.textCon
 presenPon($('#gran'));
 const GL=()=>GUION[LG.l]||GUION.es;
 async function dice(k,t,fin){cut();sonando=k;marcaF();if(pan==='pre'){$('#boca').textContent=t;$('#boca').classList.toggle('largo',t.length>130)}await habla(k,t);if(sonando===k){sonando=null;marcaF();if(fin)fin()}}
-// voces candidatas: la misma presentación con cada una, para compararlas con la de ahora
-const PRUEBA={es:'¡Buenas noches! Soy Don Cencerro. Colgué veinte años del cuello de una vaca, Paquita. Ella me dejó por un triángulo. ¡Y ahora me toca aguantaros a vosotros! ¡No! Pero lo has dicho con una elegancia...',ca:"Bona nit! Soc el senyor Esquellot. Vaig penjar vint anys del coll d'una vaca, la Paquita. Em va deixar per un triangle! I ara em toca aguantar-vos a vosaltres. No! Però ho has dit amb una elegància..."};
-const VOCES={es:[['../muestra/es1','Voz 1 · Maestro de circo'],['../muestra/es2','Voz 2 · Gamberro'],['../muestra/es3','Voz 3 · Abuelo guasón'],['hola2_0','La de ahora']],ca:[['../muestra/ca1','Veu 1 · Showman'],['../muestra/ca2','Veu 2 · Jove'],['hola2_0',"La d'ara"]]};
 const marcaF=()=>document.querySelectorAll('#frases button').forEach(b=>b.classList.toggle('on',b.dataset.k===sonando));
 function frases(){const G=GL(),q=DATOS.q.filter((_,i)=>i%44===7).map(x=>[x.id,(x[LG.l]||x.es).q]);
   const bl=(t,l)=>'<h3>'+esc(t)+'</h3>'+l.map(([k,x])=>'<button data-k="'+esc(k)+'">'+esc(x)+'</button>').join('');
-  const v='<h3>'+(LG.l==='ca'?'Tria la veu':'Elige la voz')+'</h3><div class="voces">'+VOCES[LG.l].map(([k,n])=>'<button data-k="'+k+'" data-t="'+esc(k==='hola2_0'?G.hola2[0]:PRUEBA[LG.l])+'">'+n+'</button>').join('')+'</div>';
-  $('#frases').innerHTML=v+LINEAS.map(([t,ks])=>bl(t,ks.flatMap(k=>(G[k]||[]).map((x,i)=>[k+'_'+i,x])))).join('')+bl('Leyendo preguntas',q);
-  $('#frases').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(sonando===b.dataset.k){cut();sonando=null;marcaF();return}dice(b.dataset.k,b.dataset.t||b.textContent)})}
+  $('#frases').innerHTML=LINEAS.map(([t,ks])=>bl(t,ks.flatMap(k=>(G[k]||[]).map((x,i)=>[k+'_'+i,x])))).join('')+bl('Leyendo preguntas',q);
+  $('#frases').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(sonando===b.dataset.k){cut();sonando=null;marcaF();return}dice(b.dataset.k,b.textContent)})}
 (function mueve(){const lv=A.ctx?vLevel():0,t=Date.now();const i=$('#ficha img');if(i&&i.offsetParent)i.style.transform='rotate('+(Math.sin(t/500)*2).toFixed(2)+'deg) translateY('+(-lv*14).toFixed(1)+'px)';requestAnimationFrame(mueve)})();
 /* ---------- personajes ---------- */
 function personajes(){const G=GL();$('#todos').innerHTML=CH.map(c=>'<button data-c="'+c+'"'+(c===verPj?' class="on"':'')+'><img src="img/s/'+c+'.webp" alt="">'+esc(cn(c))+'</button>').join('');$('#todos').querySelectorAll('button').forEach(b=>b.onclick=()=>{ficha(b.dataset.c);dice('n_'+b.dataset.c+'_0',G['n_'+b.dataset.c][0])});ficha(verPj)}
@@ -69,7 +65,6 @@ function chips(){const P3=['todo','color','rojo'];$('#chips').innerHTML='<button
 function abre(p){pan=p;cut();sonando=null;music('off');document.querySelectorAll('.pan').forEach(e=>e.classList.toggle('on',e.id===p));document.querySelectorAll('#nav [data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   if(p==='pre')frases();if(p==='per')personajes();if(p==='ron'){encaja();chips();$('#mov').src='ver/movil.html?sala=ver&t='+Date.now();pon(quePon||'calenta')}}
 document.querySelectorAll('#nav [data-p]').forEach(b=>b.onclick=()=>abre(b.dataset.p));
-$('#len').onclick=()=>{LG.l=S.lang=LG.l==='es'?'ca':'es';document.documentElement.lang=LG.l;$('#len').textContent=LG.l==='es'?'Castellano':'Català';$('#boca').textContent='';abre(pan)};
 $('#lg').innerHTML=LOGO;
 $('#ya').onclick=async()=>{try{navigator.audioSession.type='playback'}catch(e){}// en iPhone suena aunque esté en silencio
   audioInit();$('#tapa').remove();S=nuevaS({room:'ver',key:null});S.us=[];await conecta();gente();abre('pre');const G=GL();dice('hola_0',G.hola[0],()=>dice('hola2_0',G.hola2[0]))};
