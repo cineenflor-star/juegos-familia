@@ -1,7 +1,7 @@
 // Partida entera pulsando SOLO en los móviles. En la tele solo se toca lo que haría Germán (entrar, opciones, empezar).
 // Uso: node partida.js jugadores duracion(5|30|50) puls(todo|color|rojo) modo(ind|eq) vel [capturas]
 const {chromium}=require('playwright');const [N=3,DUR=5,PU='todo',MO='ind',VEL=6,CAP]=process.argv.slice(2);const LANG=process.env.LANG_J||'es';
-const B='http://localhost:8100/al-reves-prueba/?pc=0&vel='+VEL+'&relay='+encodeURIComponent('http://localhost:8100/relay')+'&mq='+encodeURIComponent('ws://localhost:9101,ws://localhost:9102');
+const B='http://localhost:8100/al-reves-prueba/'+(process.env.PAG||'')+'?pc=0&vel='+VEL+'&relay='+encodeURIComponent('http://localhost:8100/relay')+'&mq='+encodeURIComponent('ws://localhost:9101,ws://localhost:9102');
 (async()=>{const b=await chromium.launch(),err=[],t0=Date.now();const ctx=async(w,h)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<500});const p=await c.newPage();p.on('pageerror',e=>err.push((w>500?'tele: ':'móvil: ')+e.message+' '+(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))err.push('consola: '+m.text())});return p};
 const H=await ctx(1600,900);await H.goto(B);H.setDefaultTimeout(8000);await H.click('#go');for(const [k,v] of [['dur',DUR],['modo',MO],['puls',PU]].concat(LANG==='ca'?[['lang','ca']]:[]))await H.click(`[data-k="${k}"][data-v="${v}"]`);
 const url=await H.evaluate(()=>urlM()),G=[];
