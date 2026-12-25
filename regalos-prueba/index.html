@@ -225,7 +225,7 @@ function askDone(id){if(NET.ask&&NET.ask.id===id){NET.ask=null;NET.onAct=null;pu
 // espera a que se pulse un botón del iPad o a que conteste el móvil del jugador `who` (devuelve el número de opción)
 function hostOrPhone(btns,a,who,valid){return new Promise(res=>{let fin=false,id=null;
   const finish=v=>{if(fin)return;fin=true;document.querySelectorAll('#panel button').forEach(x=>x.disabled=true);if(id)askDone(id);res(v)};
-  if(a&&hasPhone(who)){id=phoneAsk(Object.assign({who:S.names[who]},a));NET.onAct=(m,g)=>{if(m.id!==id||g.name!==S.names[who])return;if(valid&&!valid(m.v))return;finish(m.v)}}
+  if(a&&hasPhone(who)){id=phoneAsk(Object.assign({who:S.names[who]},a));NET.onAct=(m,g)=>{if(m.q!==id||g.name!==S.names[who])return;if(valid&&!valid(m.v))return;finish(m.v)}}
   (btns||[]).forEach((b,k)=>on(b,()=>finish(k)))})}
 let MK={sel:null,hot:[],tgt:[]};
 
@@ -295,6 +295,7 @@ async function spinTo(target){
   S.spinPos=target;mark(target,'sel');sfx.ding();
 }
 function progHTML(){
+  if(S.phase==='extra')return '<div class="note">Ronda extra · '+(S.xq.length?'después '+(S.xq.length===1?'queda <b>1</b> turno':'quedan <b>'+S.xq.length+'</b> turnos'):'último turno')+'</div>';
   if(S.pile>0)return '<div class="note">'+(S.pile===1?'Queda <b>1</b> regalo':'Quedan <b>'+S.pile+'</b> regalos')+' en el montón</div>';
   if(S.emptyAt==null)return '';
   const done=S.turnsDone-S.emptyAt,tot=Math.max(1,S.rounds*n()),pct=Math.min(100,Math.round(done/tot*100));
@@ -305,7 +306,7 @@ function pickNames(title,sub,cands,count,skipLbl,who){
     const sel=[];let first=true,id=null,fin=false;
     const finish=v=>{if(fin)return;fin=true;if(id)askDone(id);res(v)};
     if(who!=null&&hasPhone(who)){id=phoneAsk({k:'pick',who:S.names[who],title:title.replace(/<[^>]*>/g,''),opts:cands,count,skip:skipLbl||''});
-      NET.onAct=(m,g)=>{if(m.id!==id||g.name!==S.names[who])return;const v=m.v;
+      NET.onAct=(m,g)=>{if(m.q!==id||g.name!==S.names[who])return;const v=m.v;
         if(v==null){if(skipLbl){document.querySelectorAll('#panel button').forEach(x=>x.disabled=true);finish(null)}return}
         const arr=(Array.isArray(v)?v:[v]).map(Number);if(arr.length!==count||arr.some(k=>cands.indexOf(k)<0)||new Set(arr).size!==count)return;
         document.querySelectorAll('#panel button').forEach(x=>x.disabled=true);mark(arr[0]);markMore(arr.slice(1));finish(count===1?arr[0]:arr)}}
@@ -327,6 +328,7 @@ function rulesIntro(){
 }
 async function nextTurn(){
   layoutGame();drawRing();
+  if(S.phase==='extra')return extraTurn();
   if(S.phase!=='play')return;
   if(S.pile===0&&S.emptyAt==null){S.emptyAt=S.turnsDone;save();return emptyIntro()}
   if(S.pile===0&&S.turnsDone-S.emptyAt>=S.rounds*n())return finalIntro();
@@ -351,7 +353,7 @@ function emptyIntro(){
 }
 function endTurn(){S.cur=null;S.turnsDone++;save();nextTurn()}
 const CUBE='<div class="scene"><div class="cube roll" id="cube">'+[1,2,3,4,5,6].map(f=>'<div class="face f'+f+'">?</div>').join('')+'</div></div><div class="slot" id="slot"></div>';
-async function slotSpin(){const names=Object.keys(ACTS).map(k=>ACTS[k].t);for(let k=0;k<16;k++){const e=$('#slot');if(e)e.textContent=rnd(names);await sleep(60+k*9)}}
+async function slotSpin(){const names=(S.phase==='extra'?XACTS:Object.keys(ACTS)).map(k=>ACTS[k].t);for(let k=0;k<16;k++){const e=$('#slot');if(e)e.textContent=rnd(names);await sleep(60+k*9)}}
 function done(i,text){
   drawRing();sfx.reveal();
   panel('<div class="kicker">'+esc(S.names[i])+' · '+CUR.t+'</div><div class="card"><div class="sym">'+CUR.sym+'</div><p style="font-size:1.3em">'+text+'</p></div>'+progHTML()+'<button class="primary" id="go">Hecho, siguiente</button>','flip');
@@ -377,7 +379,8 @@ const ACTS={
  destino:{sym:'✦',t:'Elige tu destino',w:()=>4,run:i=>destino(i)}
 };
 async function roll(i,again){
-  const pool=Object.keys(ACTS).filter(k=>ACTS[k].w(i)>0&&!(again&&k==='doble'));
+  const pool=Object.keys(ACTS).filter(k=>ACTS[k].w(i)>0&&!(again&&k==='doble')&&(S.phase!=='extra'||XACTS.indexOf(k)>=0));
+  if(!pool.length)return endTurn();
   let key=pickW(pool.map(k=>({k:k,w:ACTS[k].w(i)}))).k;
   if(S.hold[i]===0&&S.pile>0&&holders().length<2)key='coger';
   panel(CUBE,null,true);sfx.roll();
@@ -667,7 +670,7 @@ async function lastRobbery(){
     const w=await pickNames('¿Quién ha cumplido su misión secreta?','Misiones secretas: que lo demuestre',all(),1,'Nadie');
     if(w!=null){const p=await pickNames('¿Qué regalo se queda '+esc(S.names[w])+'?','Premio de la misión',all().filter(x=>x!==w),1,'Se queda con el suyo',w);if(p!=null){swap(w,p);drawRing()}}
   }
-  S.openQ=all();save();openNext();
+  S.openQ=all();S.fin=1;save();openNext();
 }
 async function openNext(){
   layoutGame();drawRing();
@@ -689,6 +692,21 @@ function medal(k,kind,txt){
   panel('<div class="kicker">Medalla de '+kind+'</div><div class="sym" style="font-size:4em;color:var(--gold);line-height:1">✪</div><div data-av="'+esc(S.names[k])+'"></div><h2 class="huge">'+esc(S.names[k])+'</h2><p class="lead">'+txt+' ¡Que alguien le entregue una medalla!</p><button class="primary" id="go">'+(S.openQ.length?'Siguiente regalo':'Ver el medallero')+'</button>','flip');
   on('go',openNext);
 }
+/* ronda extra después de la final: un turno por persona y el dado solo saca robos y cambios */
+const XACTS=['robar','ciegas','otros','todos','duelo'];
+function extraIntro(){
+  S.phase='extra';S.xq=shuffle(all());S.cur=null;save();mark(null);sfx.gong();shake();layoutGame();drawRing();
+  panel('<div class="kicker">Ronda extra</div><h2 class="huge">El asalto final</h2><p class="lead">Nadie tiene su regalo a salvo. Un turno por persona, y el dado solo saca robos, duelos y cambios.</p><button class="primary" id="go">¡A robar!</button>');
+  on('go',nextTurn);
+}
+async function extraTurn(){
+  if(!S.xq.length)return theEnd();
+  snap();const i=S.xq.shift();S.cur=i;save();
+  panel('<div class="kicker">Ronda extra</div><h2 class="big">¿Quién ataca ahora?</h2>'+progHTML());
+  await spinTo(i);
+  panel('<div class="kicker">Ronda extra · turno de</div><div data-av="'+esc(S.names[i])+'"></div><h2 class="huge">'+esc(S.names[i])+'</h2>'+progHTML()+(hasPhone(i)?'<p class="lead">📱 Tira el dado desde tu móvil… o aquí</p>':'')+'<button class="primary" id="go">Tirar el dado</button>');
+  hostOrPhone(['go'],{k:'btn',title:'¡Te toca robar!',opts:['🎲 Tirar el dado']},i).then(()=>roll(i,false));
+}
 function theEnd(){
   S.phase='end';save();mark(null);confetti(300);sfx.reveal();setTimeout(()=>sfx.gong(),400);
   const st=S.stat||{};
@@ -696,8 +714,8 @@ function theEnd(){
   const ex={};// medallas especiales: cuentan también en el medallero (los empates las ganan todos)
   const aw=[['roba','🦹','Ladrón oficial','robo','robos'],['robado','😭','Víctima favorita','vez robado','veces robado'],['gana','🏆','Rey de los minijuegos','victoria','victorias']].map(([k,ic,t,u1,u2])=>top(k).map(w=>{(ex[w]=ex[w]||[]).push(ic);const n=st[k][w];return '<div class="award"><div data-av="'+esc(S.names[w])+'"></div><div class="aic">'+ic+'</div><b>'+t+'</b><span>'+esc(S.names[w])+' · '+n+' '+(n===1?u1:u2)+'</span></div>'}).join('')).join('');
   const tot=k=>(S.medals[k]||0)+(ex[k]||[]).length,rank=all().sort((a,b)=>tot(b)-tot(a));
-  panel('<h2 class="huge">¡Feliz Navidad!</h2><p class="lead">Ningún regalo ha salido ileso.</p>'+(aw?'<div class="awards">'+aw+'</div>':'')+(rank.length?'<div class="card"><h3>Medallero</h3>'+rank.map(k=>'<div class="mrow"><span>'+esc(S.names[k])+' '+'✪'.repeat(S.medals[k]||0)+(ex[k]||[]).join('')+'</span><b>'+(tot(k)?tot(k)+' medalla'+(tot(k)>1?'s':''):'sin medalla')+'</b></div>').join('')+'</div>':'')+'<div class="row"><button class="primary" id="again">Jugar otra vez</button><button id="cfg">Cambiar jugadores</button></div>');
-  on('again',()=>startGame(S.names,S.rounds,S.twists,S.minis,S.speed));on('cfg',setup);
+  panel('<h2 class="huge">¡Feliz Navidad!</h2><p class="lead">Ningún regalo ha salido ileso.</p>'+(aw?'<div class="awards">'+aw+'</div>':'')+(rank.length?'<div class="card"><h3>Medallero</h3>'+rank.map(k=>'<div class="mrow"><span>'+esc(S.names[k])+' '+'✪'.repeat(S.medals[k]||0)+(ex[k]||[]).join('')+'</span><b>'+(tot(k)?tot(k)+' medalla'+(tot(k)>1?'s':''):'sin medalla')+'</b></div>').join('')+'</div>':'')+'<div class="row"><button class="primary" id="extra">🦹 Ronda extra de robos</button><button id="again">Jugar otra vez</button><button id="cfg">Cambiar jugadores</button></div>');
+  on('extra',extraIntro);on('again',()=>startGame(S.names,S.rounds,S.twists,S.minis,S.speed));on('cfg',setup);
 }
 
 /* ---------- configuración ---------- */
@@ -709,7 +727,7 @@ function setup(){
   if(!draft)draft=last.names&&last.names.length?last.names.slice():['','','','',''];
   const saved=store.get('rbs-game');
   app.innerHTML='<div class="hero"><div><div class="kicker">Amigo invisible · el iPad hace de tablero y cada uno juega con su móvil</div><h1>Regalos bajo sospecha</h1><p class="lead">Cada uno trae un regalo envuelto y lo deja en el montón. La ruleta elige turno, el dado decide el destino de los regalos y, cuando menos lo esperéis, llega un giro.</p>'+
-  (saved&&saved.phase&&saved.phase!=='end'?'<p><button class="gold" id="resume">Continuar la partida a medias</button></p>':'')+
+  (saved&&saved.phase?'<p><button class="gold" id="resume">'+(saved.phase==='end'?'🦹 Seguir la última partida: ronda extra de robos':'Continuar la partida a medias')+'</button></p>':'')+
   '<div class="pile" style="max-width:340px">'+giftSVG()+'</div></div>'+
   '<div class="box"><h3>Jugadores, en orden de la mesa</h3><p class="note">Escribidlos siguiendo la mesa hacia la derecha: el siguiente de la lista es quien está a tu derecha.</p><div class="names" id="names"></div><button id="add" type="button">Añadir jugador</button>'+
   '<div class="opts"><label>Duración <select id="speed">'+DUR.map(d=>'<option value="'+d.k+'"'+(d.k===(last.speed||'n')?' selected':'')+'>'+d.t+'</option>').join('')+'</select><span class="note" id="durn"></span></label>'+
@@ -745,7 +763,7 @@ function hostRoom(){
     if(m.t==='act'&&g0&&NET.onAct)NET.onAct(m,g0);
     if(m.t==='lab'&&g0&&g0.name&&S&&S.names){const i=S.names.indexOf(g0.name);if(i>=0&&S.hold[i]===2){S.lab=S.lab||[];S.lab[i]=String(m.v||'').slice(0,28);save();drawRing();pushState()}}
     if(m.t==='ava'&&m.id)setAvatar(m.name,m.img,m.c);
-  }));
+  },()=>{if(!guestCount())send({t:'who'})}));
   $('#bInv').hidden=false;
 }
 function joinURL(){let u=location.origin+location.pathname+'?sala='+NET.topic;if(QS.get('relay'))u+='&relay='+encodeURIComponent(RELAY)+(QS.get('mq')?'&mq='+encodeURIComponent(QS.get('mq')):'');return u+(NET.rawKey?'#k='+NET.rawKey:'')}
@@ -771,8 +789,9 @@ function resume(){
   audioInit();hostRoom();layoutGame();
   if(!S.hold){setup();return}
   if(!S.power){S.power={};S.names.forEach((x,i)=>addPower(i))}
-  if(S.phase==='final'){if(S.openQ&&S.openQ.length)return openNext();return lastRobbery()}
+  if(S.phase==='final'){if((S.openQ&&S.openQ.length)||S.fin||S.hold.every(h=>h!==1))return openNext();return lastRobbery()}
   if(S.phase==='end')return theEnd();
+  if(S.phase==='extra'){if(S.cur!=null){S.xq.unshift(S.cur);S.cur=null}return nextTurn()}
   if(S.cur!=null&&S.queue.indexOf(S.cur)<0){S.queue.unshift(S.cur)}
   nextTurn();
 }
@@ -790,14 +809,14 @@ function cutFlow(){FLOW++;document.querySelectorAll('.stage').forEach(e=>e.remov
 $('#bMenu').onclick=()=>{
   if(app.dataset.mode!=='game')return;
   const m=$('#menu');m.classList.add('on');
-  m.innerHTML='<div><h2 class="big">Menú</h2><br><div class="row"><button class="primary" id="mBack">Volver al juego</button><button class="gold" id="mEnd">⏩ Ir a la gran final</button><button id="mUndo">Deshacer el último turno</button><button id="mSkip">Saltar este turno</button><button id="mCfg">Salir a la configuración</button></div></div>';
+  m.innerHTML='<div><h2 class="big">Menú</h2><br><div class="row"><button class="primary" id="mBack">Volver al juego</button><button class="gold" id="mEnd">⏩ '+(S.phase==='extra'?'Acabar la ronda extra':'Ir a la gran final')+'</button><button id="mUndo">Deshacer el último turno</button><button id="mSkip">Saltar este turno</button><button id="mCfg">Salir a la configuración</button></div></div>';
   const close=()=>{m.classList.remove('on');m.innerHTML='';const f=$('#panel .primary')||$('#panel button');if(f)f.focus()};
   const b=id=>document.getElementById(id);
   b('mBack').focus();
   b('mBack').onclick=close;
   b('mUndo').onclick=()=>{close();cutFlow();if(undo()){app.dataset.mode='';layoutGame();if(S.phase==='final')return finalIntro();nextTurn()}};
-  b('mSkip').onclick=()=>{close();if(S.phase==='play'){cutFlow();endTurn()}};
-  b('mEnd').onclick=()=>{if(S.phase!=='play'){close();return}
+  b('mSkip').onclick=()=>{close();if(S.phase==='play'||S.phase==='extra'){cutFlow();endTurn()}};
+  b('mEnd').onclick=()=>{if(S.phase==='extra'){close();cutFlow();S.cur=null;layoutGame();drawRing();return theEnd()}if(S.phase!=='play'){close();return}
     m.innerHTML='<div><h2 class="big">¿Vamos ya a la gran final?</h2><p class="lead">'+(S.pile>0?'Quien aún no tenga regalo coge uno del montón y ':'Se corta el turno actual y ')+'empieza la final.</p><br><div class="row"><button class="gold" id="mYes">Sí, a la gran final</button><button class="primary" id="mNo">Seguir jugando</button></div></div>';
     b('mNo').onclick=close;b('mNo').focus();
     b('mYes').onclick=()=>{close();cutFlow();if(S.pile>0){S.hold=S.hold.map(h=>h||1);S.pile=0}S.cur=null;layoutGame();drawRing();finalIntro()}};
@@ -889,6 +908,7 @@ function guestMode(){
   }
   NET.onWake=()=>{if(me)hello()};
   netKey(KEYH).then(()=>netStart(ROOM,m=>{
+    if(m.t==='who')setTimeout(hello,Math.random()*1500);
     if(m.t==='st'){const first=!st;st=m;if(!me||st.n.indexOf(me)<0){if(mode!=='pick'&&mode!=='photo'){me=null;pick()}return}
       if(first&&mode==='wait')mode='play';
       const a=st.ask;if(a&&a.id!==lastAsk){lastAsk=a.id;if(a.who===me||a.k==='vote'||(a.k==='pp'&&a.p&&a.p[me]&&a.p[me].length))ding()}
