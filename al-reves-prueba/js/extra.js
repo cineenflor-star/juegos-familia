@@ -5,10 +5,10 @@ const rondaDe=()=>S&&S.sc==='juego'&&S.ini&&S.plan[S.ri]?S.plan[S.ri].r:'',enF=(
 /* ---------- música: cada prueba tiene su tema y cada pregunta, sus etapas ---------- */
 Object.assign(BUCLE,{epica1:29.09091,epica2:27.42857,epica3:25.94595,latido:25.26316,sucio:36.92308,casino:32.72727,misterio:41.73913,batuca:30.47619});
 Object.assign(BPM,{epica1:132,epica2:140,epica3:148,latido:76,sucio:104,casino:176,misterio:92,batuca:126});
-const TEMA_R={calenta:['piensa1','piensa3'],dedo:['piensa3','prisa2'],robo:['casino','piensa2'],vf:['misterio'],reves:['piensa4','batuca'],mayoria:['batuca'],olla:['prisa1'],temas:['piensa2','piensa1'],faenas:['sucio'],apuesta:['casino']},vez={};
+const TEMA_R={calenta:['piensa1','piensa3'],dedo:['piensa3','prisa2'],robo:['casino','piensa2'],vf:['misterio'],reves:['piensa4','batuca'],mayoria:['batuca'],olla:['prisa1'],temas:['piensa2','batuca'],elige:['piensa4','piensa2'],faenas:['sucio'],apuesta:['casino'],ojo:['misterio','piensa2'],sacos:['prisa2']},vez={};
 const altura=()=>{const m=Math.max(0,...Object.values(S.pos||{})),q=S.qi/((CARR[S.dur]||10)-1);return Math.max(m/100,q)};
 let elegida='',clave='';
-function cancion(){const m=A.mode;if(m==='off'||!S)return m;if(enF())return S.ultq&&!S.finfin?'latido':altura()<.3?'epica1':altura()<.62?'epica2':'epica3';if(m==='sala')return'sala';if(m==='tabla')return S.sc==='fin'?'tabla1':'tabla2';
+function cancion(){if(window.MUDA)return'off';const m=A.mode;if(m==='off'||!S)return m;if(enF())return S.ultq&&!S.finfin?'latido':altura()<.3?'epica1':altura()<.62?'epica2':'epica3';if(m==='sala')return'sala';if(m==='tabla')return S.sc==='fin'?'tabla1':'tabla2';
   const r=rondaDe(),l=TEMA_R[r]||['piensa1'];if(m==='prisa')return r==='olla'?'prisa1':'prisa2';const k=r+S.ri+':'+S.qi;if(k!==clave){clave=k;const v=vez[r]=(vez[r]||0)+1;elegida=l[(v>>1)%l.length]}return elegida}
 async function suena(n){const yo=++BAN.n,b=await busca(n);if(!b||yo!==BAN.n||A.mode==='off'||!A.ctx)return;const c=A.ctx,s=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter(),t=c.currentTime+.02,ep=/^(epica|latido)/.test(n),sigue=BAN.pos[n]||0,o=ep?0:sigue;calla(ep?.5:.25);
   f.type='lowpass';f.frequency.value=20000;s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+BUCLE[n];g.gain.setValueAtTime(o?0:.9,t);g.gain.linearRampToValueAtTime(ep&&n!=='latido'?1.45:1,t+.2);s.connect(f);f.connect(g);g.connect(A.mus);s.start(t,.1+o);Object.assign(BAN,{src:s,g,f,ctx:c,nom:n,modo:n,ini:t-o});if(MUS[A.mode])MUS[A.mode].bpm=BPM[n];st.style.setProperty('--pulso',60/BPM[n]+'s')}

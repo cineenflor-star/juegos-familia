@@ -1,0 +1,127 @@
+# Nivel real de cada pregunta (1 fácil, 2 media, 3 difícil), revisado el 26/12. Basta un trozo de la pregunta. Lo que no está aquí sigue la regla de genera.py
+2 Las cuatro estaciones
+2 «Waterloo»
+2 Massiel
+2 Nirvana
+2 «El Boss»
+2 «La Faraona»
+2 marcar el ritmo a los músicos
+2 trilogía de «El señor
+2 robot dorado
+2 Vuelta a España desde
+2 cinco Tours seguidos
+2 Marc Márquez
+2 capital de Australia
+2 río pasa por Zaragoza
+2 río pasa por Sevilla
+2 islas Canarias están
+2 capital de Extremadura
+2 bandera de Polonia
+2 sangre de un pulpo
+2 huellas dactilares
+2 saborean las mariposas
+2 animal es una orca
+2 Cuántos huesos
+2 símbolo es «Fe»
+2 planeta más cercano al Sol
+2 Cuántos dientes
+2 dos premios Nobel
+2 órgano más grande
+2 letras tiene el abecedario
+2 Bernarda Alba
+2 caballo del Cid
+2 Juan Ramón Jiménez
+2 número romano es la «L»
+2 Italia antes del euro
+2 Muro de Berlín?
+2 michirones
+2 turrón de Jijona
+2 hecho el hummus
+2 se lee igual al derecho
+2 contrario de «efímero»
+2 «gracias» en japonés
+2 baraja española completa
+2 caja negra
+2 incienso
+2 casillas tiene un tablero
+3 ópera «Carmen»
+3 Miles Davis
+3 Míster Marshall
+3 ensayo en el rugby
+3 lago Balaton
+1 nace en Cádiz
+1 Con cuántas bolas, sin contar
+1 montaña más alta del mundo
+1 océano están las islas
+1 hoja de arce
+1 separa España de Francia
+1 anillos más famosos
+1 barco no era de Colón
+1 «El principito»
+1 un lugar de la Mancha
+1 noche estrellada
+1 museo Guggenheim
+1 relojes que se derriten
+1 Hakuna matata
+1 música reggae
+1 canta «Thriller»
+1 festival de San Remo
+1 «De tal palo
+1 «A río revuelto
+1 usa en Japón
+1 ceros tiene un millón
+1 siendo carbono
+1 ganó Wimbledon en 2023
+1 juega en el Camp Nou
+1 Mundial de fútbol de 2022
+1 golpe de tenis
+1 saca por debajo
+1 gran dictador
+1 Forrest Gump
+1 color de piel tienen
+1 máscaras de Dalí
+1 burbujas en el Pened
+1 palo y un caramelo
+1 color al ojo
+1 le da el color
+1 mamífero que puede volar
+1 pueblo nórdico
+1 espacios cerrados
+1 ballena
+1 hecho el tofu
+3 «Satchmo»
+3 Rapsodias
+3 Belle Époque
+3 Ladrón de bicicletas
+3 Óscar ganó «Titanic»
+3 da vida al Profesor
+3 Peaky Blinders
+3 olímpicos del año 2000
+3 Olímpicos del año 2000
+3 touchdown
+3 «el Caníbal»
+3 primer español en ganar el Tour
+3 Nueva Zelanda?
+3 más municipios
+3 reino visigodo
+3 primera mujer en viajar
+3 autogiro
+3 «hápax»
+3 «mollete»
+3 nace en Badajoz
+3 número primo
+3 Tres gatos
+3 primer emperador
+3 primer iPhone
+3 Proclamación de Emanci
+3 Lunes al sol
+2 cuarenta y siete cuerdas
+2 tiene un pentagrama
+2 siete oros
+2 más islas en el Medi
+2 fracturas el radio
+2 dormir de pie
+2 dentro de diez días
+2 isla del tesoro
+2 Emilio, el portero
+2 canta «La camisa

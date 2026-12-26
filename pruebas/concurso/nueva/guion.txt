@@ -421,3 +421,24 @@ b_presen|¡Toma! ¡Y eso que escribí yo las preguntas y no me acordaba!
 b_presen|¡Bien por mí! Alguien tenía que decirlo.
 m_presen|¡Fallo yo! Esta parte la cortaremos en la edición.
 m_presen|¡He fallado! Ha sido el becario, disfrazado de mí.
+r_elige|¡Manda el último! En cada pregunta, el que vaya perdiendo elige el tema. Es lo más parecido a la justicia que vais a ver hoy.
+r_elige|¡Manda el último! El tema lo escoge quien va a la cola. Por fin perder sirve para algo.
+elige_va|Vas en última posición, así que mandas tú. ¿De qué quieres la pregunta?
+elige_va|Eres el último, pero con poderes. Elige tema.
+elige_va|El farolillo rojo decide. Los demás, a sufrir.
+elige_ya|Tema elegido. Si fallas, ya no hay excusa.
+elige_ya|Pues eso va a ser. Yo habría cogido otro, pero yo voy ganando.
+r_ojo|¡Ojo y oreja! Unas se miran, otras se escuchan, y casi todas se fallan. ¡Atentos a la tele!
+r_ojo|¡Ojo y oreja! Quien se haya dejado las gafas en casa, que se siente cerca. ¡Atentos a la tele!
+ojo_oye|¡Silencio! Escuchad bien.
+ojo_oye|¡Orejas arriba! Esto se escucha una vez con calma.
+ojo_oye|¡Chist! Que suena la música.
+ojo_mira|¡Todos a mirar la tele!
+ojo_mira|¡Ojos bien abiertos!
+ojo_foto|¡Mirad la tele! El dibujo se irá aclarando. Vosotros, ya veremos.
+ojo_foto|¡Imagen borrosa! No os toquéis las gafas, que es así.
+ojo_foto|¡A ver quién lo ve primero! Está borroso para todos.
+r_sacos|¡Dos sacos! Sale una cosa, la metéis en su saco, y sin discutir. Son seis y van rápido.
+sacos_va|¿Preparados? ¡Van seis seguidas!
+sacos_va|¡Dedos listos! ¡Allá van!
+sacos_pleno|¡Seis de seis! Esto en casa, con los cubiertos, no pasa nunca.
