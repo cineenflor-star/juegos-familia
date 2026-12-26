@@ -1,0 +1,129 @@
+# Créditos de las fotos
+
+Todas las fotos se han recortado, reducido y convertido a WebP; en el juego se muestran primero pixeladas.
+
+## Animales y lugares
+
+- `panda.webp`, Un panda gigante: «Funi Adelaide Zoo #Dailyshoot», de Les Haines. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/leshaines123/8648845554
+- `jirafa.webp`, Una jirafa: «Griaf», de An en Alain. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/reisverhalen/44025941
+- `elefante.webp`, Un elefante: «Safari in Mole», de Stig Nygaard. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/stignygaard/191967348
+- `cebra.webp`, Una cebra: «IMG_0063.jpg», de Mario Bollini. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/mesaba/3915340809/
+- `pinguino.webp`, Un pingüino: «2006-0808 (123) Asahikawa Zoo», de Jennifer. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/jenniferphoon/753300135
+- `osopolar.webp`, Un oso polar: «Eisbär», de Roberto Verzo. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/verzo/578573803
+- `tigre.webp`, Un tigre: «Tigress and the cub», de Madhu Shesharam. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/123509049@N05/14102574682
+- `koala.webp`, Un koala: «Momma and New Baby», de yvonne n. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/yvonne_n_1968/526345171
+- `canguro.webp`, Un canguro: «Eastern Grey Kangaroo (Macropus giganteus)», de Ron Knight. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/sussexbirder/8608759871
+- `erizo.webp`, Un erizo: «Baby hedgehog», de muffinn. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/mwf2005/8071647223
+- `delfin.webp`, Un delfín: «florida-key-west-dolphin119», de M.-J. Taylor. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/m-jtaylor/8544713545
+- `hipo.webp`, Un hipopótamo: «Hippo 2», de Adam Axon. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/statto7/4923148490
+- `caballito.webp`, Un caballito de mar: «Seahorse», de Arcadiuš. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/arcadius/3541462219
+- `mapache.webp`, Un mapache: «Roger Raccoon needs some water», de Jon Rawlinson. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/london/2093013416
+- `zorro.webp`, Un zorro: «fox», de Dan Davison. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/dannyboymalinga/4510542763
+- `mariquita.webp`, Una mariquita: «The Lady in Red», de Hamed Saber. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/hamed/154621901
+- `estrella.webp`, Una estrella de mar: «Fitzgerald Marine Reserve», de angela n.. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/aon/6557895033
+- `medusa.webp`, Una medusa: «JellyFish», de David Blaikie. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/nikonvscanon/2406882876/
+- `ardilla.webp`, Una ardilla: «I hand-fed "Zippy" the squirrel», de Joy Holland. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/43205168@N06/6904809726
+- `rino.webp`, Un rinoceronte: «rhino_1», de Jocelyn Saurini. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/jnissa/1488174401
+- `pandarojo.webp`, Un panda rojo: «Red Panda», de Phil Long. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/skyfire/2833676639
+- `camello.webp`, Un camello: «Grumpy Camel», de Iain A Wanless. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/reemul/15014712964
+- `leopardo.webp`, Un leopardo: «A wild leopard taking a lie down», de James Harris. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/43362418@N05/22311040556
+- `guepardo.webp`, Un guepardo: «Now How Did I Get Up Here?», de Jim Bowen. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/jamiedfw/3799619174
+- `serval.webp`, Un serval: «Serval», de Keith Roper. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/keithroper/6931882491
+- `caracal.webp`, Un caracal: «Caracal», de Aaron Logan. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/36755713@N00/90528593
+- `puma.webp`, Un puma: «Cougar - Oregon Zoo», de Kathy & sam. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/39871249@N07/5495736743
+- `equidna.webp`, Un equidna: «D1247_~1», de Brisbane City Council. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/brisbanecitycouncil/6971519658
+- `puerco.webp`, Un puercoespín: «Kasteelpark-Born 024», de Gérard van Drunen. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/grard_van_drunen/1009346796
+- `tejon.webp`, Un tejón: «Badger», de Peter Trimming. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/peter-trimming/7928637394
+- `mofeta.webp`, Una mofeta: «zorrillo», de Reynosa Blogs. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/bloggers/7826498544
+- `lemur.webp`, Un lémur: «Ruffed Lemur 3d», de Tony Hisgett. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/hisgett/5512672744
+- `perrito.webp`, Un perrito de las praderas: «Präriehund», de Michel Espig. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/mespig/14897300575
+- `mangosta.webp`, Una mangosta: «Copenhagen 2014 - Zoo», de Michael Button. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/michaeljohnbutton/14242782091
+- `nutria.webp`, Una nutria: «DSCF9473», de David Precious. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/bigpresh/7280148298
+- `emu.webp`, Un emú: «Emu Searching for a Shiny Bit of Stone», de Antony Grossy. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/atony/6951496167
+- `avestruz.webp`, Un avestruz: «Wild animals in Negev desert», de israeltourism. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/visitisrael/6213754434
+- `beluga.webp`, Una beluga: «Beluga», de lmnop88a. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/d_lee/1346707024
+- `sepia.webp`, Una sepia: «IMG_0491», de Thomas Kriese. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/thomaspix/14946168290
+- `anteojos.webp`, Un oso de anteojos: «Andean Bear  - Oso de Anteojos», de Santiago Ron. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/tiagoron/15200242738
+- `guanaco.webp`, Un guanaco: «Guanaco», de Vince Smith. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/vsmithuk/301520609
+- `urraca.webp`, Una urraca: «MAGPIE», de milo bostock. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/milesmilo/7182506508
+- `carpintero.webp`, Un pájaro carpintero: «woodpecker 1», de raider of gin. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/fairerdingo/520577812
+- `cacatua.webp`, Una cacatúa: «Perroquet blancs», de Stephane Mignon. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/topsteph53/9719308354
+- `guacamayo.webp`, Un guacamayo: «Guacamaya II», de Inti. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/inti/4483946147
+- `buho.webp`, Un búho: «Uhu», de Fabrice Koch. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/daphonque/1555414792
+- `cisne.webp`, Un cisne negro: «Swan 2», de Walter. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/wallyp1982/9486712072
+- `babosa.webp`, Una babosa: «IMG_2023», de saydelah. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/logic_is_illogical/19208209125
+- `escorpion.webp`, Un escorpión: «emperor scorpion or imperial scorpion (Pandinus imperator)», de Mike Baird. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/mikebaird/5008387049
+- `libelula.webp`, Una libélula: «Jardim Botânico - Porto Alegre/RS (2014)», de Eliezer Pedroso. CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). https://www.flickr.com/photos/eliezerpedroso/15635580978
+- `eiffel.webp`, La torre Eiffel, en París: «Saint-Merri, 75004 Paris, France - panoramio.jpg», de Sanne Christina Holt…. CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Saint-Merri,_75004_Paris,_France_-_panoramio.jpg
+- `coliseo.webp`, El Coliseo de Roma: «Colosseum in eco park.jpg», de Akashmula003211. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Colosseum_in_eco_park.jpg
+- `giza.webp`, Las pirámides de Guiza: «All Gizah Pyramids-3.jpg», de Ricardo Liberato. CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0). http://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids-3.jpg
+- `libertad.webp`, La estatua de la Libertad: «Statue of Liberty (2934626028).jpg», de Koshy Koshy from Faridabad, Haryana, India. CC BY 2.0(http://creativecommons.org/licenses/by/2.0). http://commons.wikimedia.org/wiki/File:Statue_of_Liberty_(2934626028).jpg
+- `sagrada.webp`, La Sagrada Familia: «Sagrada Familia in Barcelona.jpg», de Cezary p. GFDL(http://www.gnu.org/copyleft/fdl.html)/CC BY-SA 4.0-3.0-2.5-2.0-1.0(http://creativecommons.org/licenses/by-sa/4.0-3.0-2.5-2.0-1.0). http://commons.wikimedia.org/wiki/File:Sagrada_Familia_in_Barcelona.jpg
+- `bigben.webp`, El Big Ben, en Londres: «Wisnton Churchill and The Big Ben.jpg», de Carlos Leiva. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Wisnton_Churchill_and_The_Big_Ben.jpg
+- `pisa.webp`, La torre de Pisa: «Schiefer turm von pisa philipp von ostau.jpg», de Philipp von Ostau. CC-BY-SA-3.0(http://creativecommons.org/licenses/by-sa/3.0)/FAL(http://artlibre.org/licence/lal/en)/GFDL 1.2(http://www.gnu.org/licenses/old-licenses/fdl-1.2.html). http://commons.wikimedia.org/wiki/File:Schiefer_turm_von_pisa_philipp_von_ostau.jpg
+- `muralla.webp`, La Gran Muralla china: «Great Wall at Mutianyu (22602551077).jpg», de Laika ac from UK. CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0). http://commons.wikimedia.org/wiki/File:Great_Wall_at_Mutianyu_(22602551077).jpg
+- `moais.webp`, La isla de Pascua: «Ahu Akivi - panoramio - LANOEL.jpg», de LANOEL. CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Ahu_Akivi_-_panoramio_-_LANOEL.jpg
+- `cristo.webp`, El Cristo Redentor, en Río: «Cristo Redentor, Rio de Janeiro - RJ - panoramio (14).jpg», de Paulo JC Nogueira. CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Cristo_Redentor,_Rio_de_Janeiro_-_RJ_-_panoramio_(14).jpg
+- `segovia.webp`, El acueducto de Segovia: «1007 01 Segovia-Acueducto (14).JPG», de Juan Carlos Castle. CC BY-SA 3.0 es(http://creativecommons.org/licenses/by-sa/3.0/es/deed.en). http://commons.wikimedia.org/wiki/File:1007_01_Segovia-Acueducto_(14).JPG
+- `molinos.webp`, Los molinos de La Mancha: «Molinos en Consuegra.jpg», de Santiagova. CC BY-SA 3.0 es(http://creativecommons.org/licenses/by-sa/3.0/es/deed.en). http://commons.wikimedia.org/wiki/File:Molinos_en_Consuegra.jpg
+- `sidney.webp`, La Ópera de Sídney: «澳洲聖瑪麗亞大教堂37.jpg», de 林高志. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:%E6%BE%B3%E6%B4%B2%E8%81%96%E7%91%AA%E9%BA%97%E4%BA%9E%E5%A4%A7%E6%95%99%E5%A0%8237.jpg
+- `teide.webp`, El Teide: «Teide1.JPG», de autor indicado en la página. GFDL(http://www.gnu.org/copyleft/fdl.html)/CC-BY-SA-3.0(http://creativecommons.org/licenses/by-sa/3.0/). http://commons.wikimedia.org/wiki/File:Teide1.JPG
+- `machu.webp`, Machu Picchu, en Perú: «Machu Picchu maravilla del mundo.jpg», de Christian Morales Callo. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Machu_Picchu_maravilla_del_mundo.jpg
+- `petra.webp`, Petra, en Jordania: «Treasury05(js).jpg», de Jerzy Strzelecki. GFDL(http://www.gnu.org/copyleft/fdl.html)/CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Treasury05(js).jpg
+- `partenon.webp`, El Partenón, en Atenas: «Lady sitting in front of Parthenon on Acropolis, Athens, Greece (17088729869).jpg», de Kristoffer Trolle from Copenhagen, Denmark. CC BY 2.0(https://creativecommons.org/licenses/by/2.0). http://commons.wikimedia.org/wiki/File:Lady_sitting_in_front_of_Parthenon_on_Acropolis,_Athens,_Greece_(17088729869).jpg
+- `stone.webp`, Stonehenge, en Inglaterra: «Stonehenge,Amesbury, Wiltshire.jpg», de Udit Kapoor. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Stonehenge,Amesbury,_Wiltshire.jpg
+- `golden.webp`, El Golden Gate: «San Francisco (2018) - 133.jpg», de Another Believer. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:San_Francisco_(2018)_-_133.jpg
+- `kinkaku.webp`, El Pabellón Dorado, en Kioto: «Kinkaku-ji - panoramio (6).jpg», de Daniel Gerhard. CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Kinkaku-ji_-_panoramio_(6).jpg
+- `cervino.webp`, El monte Cervino: «Switzerland-02335 - Look Up (22383130814).jpg», de Dennis Jarvis from Halifax, Canada. CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0). http://commons.wikimedia.org/wiki/File:Switzerland-02335_-_Look_Up_(22383130814).jpg
+- `uluru.webp`, Uluru, en Australia: «Az Uluru alkonyatkor.jpg», de edmondo gnerre. CC BY 2.0(http://creativecommons.org/licenses/by/2.0). http://commons.wikimedia.org/wiki/File:Az_Uluru_alkonyatkor.jpg
+- `trevi.webp`, La Fontana de Trevi: «Fontana di Trevi (3502284766).jpg», de Roberto Ferrari from Campogalliano (Modena), Italy. CC BY-SA 2.0(https://creativecommons.org/licenses/by-sa/2.0). http://commons.wikimedia.org/wiki/File:Fontana_di_Trevi_(3502284766).jpg
+- `towerb.webp`, El Puente de la Torre, en Londres: «Tower bridge (le pont de londres) - panoramio - nico.v.44.jpg», de nico.v.44. CC BY 3.0(https://creativecommons.org/licenses/by/3.0). http://commons.wikimedia.org/wiki/File:Tower_bridge_(le_pont_de_londres)_-_panoramio_-_nico.v.44.jpg
+- `brande.webp`, La Puerta de Brandeburgo: «Berlin, Germany - panoramio (5).jpg», de Jie Yang. CC BY 3.0(http://creativecommons.org/licenses/by/3.0). http://commons.wikimedia.org/wiki/File:Berlin,_Germany_-_panoramio_(5).jpg
+- `rushmore.webp`, El monte Rushmore: «Rushmore IMG 5624 (15892967206).jpg», de Alfonso Sintjago from Minneapolis, Minnesota. CC BY 2.0(http://creativecommons.org/licenses/by/2.0). http://commons.wikimedia.org/wiki/File:Rushmore_IMG_5624_(15892967206).jpg
+- `angkor.webp`, Angkor Wat, en Camboya: «Angkor Wat in the sunrise - panoramio.jpg», de Evgeniy Metyolkin. CC BY-SA 3.0(https://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Angkor_Wat_in_the_sunrise_-_panoramio.jpg
+- `alcala.webp`, La Puerta de Alcalá: «Puerta de Alcalá.002 - Madrid.JPG», de Drow male. GFDL(http://www.gnu.org/copyleft/fdl.html)/CC BY-SA 4.0-3.0-2.5-2.0-1.0(https://creativecommons.org/licenses/by-sa/4.0-3.0-2.5-2.0-1.0). http://commons.wikimedia.org/wiki/File:Puerta_de_Alcal%C3%A1.002_-_Madrid.JPG
+- `guggen.webp`, El Guggenheim de Bilbao: «Museo Guggenheim Bilbao, Bilbao. (23811575351).jpg», de Sergio S.C from Zaragoza, España. CC BY-SA 2.0(http://creativecommons.org/licenses/by-sa/2.0). http://commons.wikimedia.org/wiki/File:Museo_Guggenheim_Bilbao,_Bilbao._(23811575351).jpg
+- `basilio.webp`, La catedral de San Basilio, en Moscú: «Monument to Minin and Pozharsky and St Basils Cthedral1.JPG», de Alma Pater. CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0)/GFDL(http://www.gnu.org/copyleft/fdl.html). http://commons.wikimedia.org/wiki/File:Monument_to_Minin_and_Pozharsky_and_St_Basils_Cthedral1.JPG
+- `santiago.webp`, La catedral de Santiago: «Catedral de Santiago de Compostela, Portico de la Gloria.jpg», de D.Rovchak. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Catedral_de_Santiago_de_Compostela,_Portico_de_la_Gloria.jpg
+- `chichen.webp`, Chichén Itzá, en México: «Kukulkan pyramid.jpg», de Gael.julien. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Kukulkan_pyramid.jpg
+- `alhambra.webp`, La Alhambra de Granada: «Alhambra - Court of the Lions.jpg», de Mervat. CC BY-SA 4.0(https://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Alhambra_-_Court_of_the_Lions.jpg
+- `cibeles.webp`, La Cibeles, en Madrid: «Cibeles con Palacio de Linares al fondo.jpg», de Mr. Tickle. GFDL(http://www.gnu.org/copyleft/fdl.html)/CC-BY-SA-3.0(http://creativecommons.org/licenses/by-sa/3.0/)/CC BY 2.5(https://creativecommons.org/licenses/by/2.5). http://commons.wikimedia.org/wiki/File:Cibeles_con_Palacio_de_Linares_al_fondo.jpg
+- `fuji.webp`, El monte Fuji: «Mount Fuji from Asagiri Plateau.jpg», de Alpsdake. CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Asagiri_Plateau.jpg
+- `niagara.webp`, Las cataratas del Niágara: «Niagara falls 2013 (30).jpg», de RPramschufer. CC BY-SA 3.0(http://creativecommons.org/licenses/by-sa/3.0). http://commons.wikimedia.org/wiki/File:Niagara_falls_2013_(30).jpg
+- `batllo.webp`, La Casa Batlló, en Barcelona: «Barcelona - Casa Batlló (2).jpg», de Fred Romero. CC BY 2.0(https://creativecommons.org/licenses/by/2.0). http://commons.wikimedia.org/wiki/File:Barcelona_-_Casa_Batll%C3%B3_(2).jpg
+- `esfinge.webp`, La Gran Esfinge de Guiza: «Great Sphinx of Giza (2).jpg», de Hamerani. CC BY-SA 4.0(http://creativecommons.org/licenses/by-sa/4.0). http://commons.wikimedia.org/wiki/File:Great_Sphinx_of_Giza_(2).jpg
+
+## Cuadros
+
+Obras en dominio público. Reproducciones tomadas de los conjuntos WikiArt de Hugging Face (Artificio/WikiArt_Full y asahi417/wikiart-all).
+
+- `mona.webp`
+- `meninas.webp`
+- `noche.webp`
+- `grito.webp`
+- `ola.webp`
+- `perla.webp`
+- `cena.webp`
+- `verduras.webp`
+- `libros.webp`
+- `quitasol.webp`
+- `beso.webp`
+- `fusil.webp`
+- `lanzas.webp`
+- `hilanderas.webp`
+- `maja.webp`
+- `perro.webp`
+- `barcas.webp`
+- `niebla.webp`
+- `ronda.webp`
+- `sol.webp`
+- `nenufares.webp`
+- `sombrilla.webp`
+- `armino.webp`
+- `lechera.webp`
+- `oreja.webp`
+- `atenas.webp`
+- `arnolfini.webp`
+- `babel.webp`
+- `cartas.webp`
+- `jatte.webp`
