@@ -6,8 +6,10 @@ setInterval(()=>{const c=cur;if(!c||c.fin||c.k!=='op'||c.id===ult)return;ult=c.i
 $('#stage').classList.remove('sala');S.sc='juego';S.plan=[{r:'final',s:100}];S.ri=0;S.ini=1;S.qi=0;S.rs=0;S.hola=1;run()},{dur,casos});
 let r;for(let i=0;i<300;i++){r=await p.evaluate(()=>({sc:S.sc,qi:S.qi,g:S.gan&&S.gan.map(x=>[x.u,Math.round(x.v)])}));if(r.g)break;await p.waitForTimeout(150)}
 const ok=r.g&&espera(r)&&!er.length;if(!ok)mal++;console.log(dur,ok?'BIEN':'MAL',JSON.stringify(r),er.join());await p.close()};
-const T=[];for(const[d,N]of[[5,6],[30,10],[50,12]]){const u=k=>Array.from({length:k},(_,i)=>i);
+const u3=[0,1,2],T=[];for(const[d,N]of[[5,6],[30,10],[50,12]]){const u=k=>Array.from({length:k},(_,i)=>i);
 T.push(uno(d,[{n:'tres',f:u(3),t:.6},{n:'cuatro',f:u(4),t:.05,p:3000}],r=>r.g[0][0]==='tres'&&r.g[0][1]>=100&&r.g[1][1]<100));
 T.push(uno(d,[{n:'lento',f:u(3),t:.8},{n:'rapido',f:u(3),t:.1}],r=>r.g[0][0]==='rapido'&&r.g.every(x=>x[1]>=100)));
 T.push(uno(d,[{n:'cinco',f:u(5),t:.1,p:3000},{n:'cuatro',f:u(4),t:.7}],r=>r.g[0][0]==='cuatro'&&r.g[0][1]<100))}
+// con los mismos aciertos gana quien responde antes, aunque el otro entrara con muchos más puntos
+T.push(uno(30,[{n:'puntos',f:u3,t:.45,p:3000},{n:'veloz',f:u3,t:.38}],r=>r.g[0][0]==='veloz'));
 await Promise.all(T);await b.close();process.exit(mal)})().catch(e=>{console.log(e.message);process.exit(1)})
