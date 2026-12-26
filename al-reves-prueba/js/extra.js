@@ -37,7 +37,7 @@ const GR=$('#grito');function grito(t,s,c){GR.className=c||'';GR.innerHTML='<b s
 const calladito=()=>{GR.className='';GR.innerHTML=''};
 const tiembla=()=>re($('#cen'),'seismo');
 /* ---------- la gran final ---------- */
-const CARR={5:6,30:10,50:12},paso=()=>100.01/(CARR[S.dur]-3),jefes=()=>S.modo==='eq'?teams().map(t=>({n:tr('equipos')[t.i],l:t.m,i:t.i})):rank().map(p=>({n:p.n,l:[p]}));
+const CARR={5:6,20:8,30:10,50:12},paso=()=>100.01/(CARR[S.dur]-3),jefes=()=>S.modo==='eq'?teams().map(t=>({n:tr('equipos')[t.i],l:t.m,i:t.i})):rank().map(p=>({n:p.n,l:[p]}));
 const grada=()=>{let e=$('#estadio');if(e)return;const c=document.createElement('canvas');c.width=1600;c.height=300;const x=c.getContext('2d');for(let f=0;f<11;f++)for(let i=0;i<105;i++){const X=i*15.6+(f%2)*7+RND(-2,2),Y=16+f*26+Math.abs(X-800)*-.02;x.fillStyle='hsl('+RND(200,250)+',45%,'+(12+f*2.4+RND(0,7))+'%)';x.beginPath();x.arc(X,Y,7.5,0,7);x.fill();x.fillRect(X-10,Y+6,20,18)}
   $('#fondo').insertAdjacentHTML('beforeend','<div id="estadio"><div class="gr1"></div><div class="fl"></div><div class="torre a"></div><div class="torre b"></div><div class="hz"><i></i><i></i><i></i><i></i></div><div class="tierra"></div></div>');e=$('#estadio');e.querySelector('.gr1').style.backgroundImage='url('+c.toDataURL()+')';e.querySelector('.fl').innerHTML=Array.from({length:26},()=>'<i style="left:'+RND(1,99)+'%;top:'+RND(4,92)+'%;animation-delay:-'+RND(0,4)+'s"></i>').join('')};
 const epica=on=>{if(on)grada();document.body.classList.toggle('epica',!!on);if(!on)document.body.classList.remove('oscuro')};
