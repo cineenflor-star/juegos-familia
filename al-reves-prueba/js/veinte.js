@@ -1,0 +1,3 @@
+/* Versión de 20 minutos (la pidió Germán el 26/12): siete pruebas variadas y una carrera final de 8 preguntas, con la misma regla (se llega con 3 fallos, no con 4). */
+{PLAN[20]=[['calenta',85],['dedo',85],[R.ojo?'ojo':'vf',80],['elige',80],['reves',90],['robo',80],['faenas',90],['final',150]];META[20]=21*60;
+const l0=tvLobby;tvLobby=function(){l0();const b=cen.querySelector('[data-k="dur"][data-v="30"]');if(!b)return;const n=b.cloneNode();n.dataset.v=20;n.textContent='20 min';n.className=S.dur===20?'on':'';n.setAttribute('aria-pressed',S.dur===20);n.onclick=()=>{S.dur=20;save();pushState(1);tvLobby()};b.before(n)}}

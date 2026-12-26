@@ -1,7 +1,7 @@
 // la regla de la carrera: con 3 fallos se llega, con 4 no; gana quien más acierta y, a igualdad, quien responde antes
 const {chromium}=require('playwright');const P=process.env.PAG||'nueva.html';(async()=>{const b=await chromium.launch();let mal=0;
 const uno=async(dur,casos,espera)=>{const p=await b.newPage({viewport:{width:1600,height:900}}),er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('http://localhost:8100/al-reves-prueba/'+P+'?pc=0&vel=6&relay=http://localhost:8100/relay&mq=ws://localhost:9101');await p.click('#go');await p.waitForTimeout(400);
-await p.evaluate(({dur,casos})=>{S.dur=dur;S.pl=casos.map((x,i)=>({u:x.n,n:x.n,c:CH[i],p:x.p||0,tm:0,ok:0,ra:0,rm:0}));setInterval(()=>S.pl.forEach(p=>seenAt[p.u]=Date.now()),300);let ult='',n=0;const N={5:6,30:10,50:12}[dur];
+await p.evaluate(({dur,casos})=>{S.dur=dur;S.pl=casos.map((x,i)=>({u:x.n,n:x.n,c:CH[i],p:x.p||0,tm:0,ok:0,ra:0,rm:0}));setInterval(()=>S.pl.forEach(p=>seenAt[p.u]=Date.now()),300);let ult='',n=0;const N={5:6,20:8,30:10,50:12}[dur];
 setInterval(()=>{const c=cur;if(!c||c.fin||c.k!=='op'||c.id===ult)return;ult=c.id;const k=n++;casos.forEach(x=>{const falla=(x.f||[]).includes(k);setTimeout(()=>responde(x.n,c.id,falla?(c.okI+1)%c.o.length:c.okI,Date.now(),Date.now()),30+c.dur*x.t)})},20);
 $('#stage').classList.remove('sala');S.sc='juego';S.plan=[{r:'final',s:100}];S.ri=0;S.ini=1;S.qi=0;S.rs=0;S.hola=1;run()},{dur,casos});
 let r;for(let i=0;i<300;i++){r=await p.evaluate(()=>({sc:S.sc,qi:S.qi,g:S.gan&&S.gan.map(x=>[x.u,Math.round(x.v)])}));if(r.g)break;await p.waitForTimeout(150)}
