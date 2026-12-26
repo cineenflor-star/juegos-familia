@@ -38,17 +38,29 @@ pregunta=async function(q,o){o=o||{};await lee(q,o);tvQ(q,{op:true,...o});cen.cl
 /* las voces de la próxima pregunta se piden en cuanto se elige, para que no haya hueco */
 {const t0=toma;toma=function(l,f){const q=t0(l,f);if(A.ctx&&q&&q.id)try{vLoad(q.id)}catch(e){}return q}}
 }
-/* Cuando habla el presentador, la música se calla del todo y los efectos quedan al fondo; la música vuelve al acabar, no entre frase y frase. */
-{let voz=null,tm=0;const va=(n,v,s)=>n&&n.gain.setTargetAtTime(v,A.ctx.currentTime,s),musica=(v,s)=>va(A.mus,A.mOn?v:0,s);
- duck=function(on){if(!A.ctx)return;clearTimeout(tm);if(on||!A.mOn){musica(0,.03);if(on)return}
-  if(!voz||A.cur!==voz)va(A.sfx,.75,.02);tm=setTimeout(function f(){if(voz&&A.cur===voz)tm=setTimeout(f,150);else musica(NIVEL[0],.2)},900)};
- const v0=vPlay;vPlay=async function(k,my){const d=await v0(k,my),s=A.cur;if(!d||!s||my!==A.tk)return d;voz=s;duck(true);va(A.voz,1.6,.005);va(A.sfx,.22,.05);
-  let ya=0;const fin=()=>{if(!ya){ya=1;if(voz===s){voz=null;duck(false)}}};s.addEventListener('ended',fin);const c=A.ctx,t=c.currentTime+d*1.3+1,mira=()=>{if(!ya)A.ctx!==c||c.currentTime>t?fin():setTimeout(mira,500)};mira();return d}}
-/* Germán, en plena partida (26/12): sin música. Va apagada de entrada, también las melodías de cabecera, ronda y final, y no hay forma de encenderla.
-   Para recuperarla, quitar este bloque. */
-{Object.defineProperty(A,'mOn',{get:()=>false,set(){}});
- const MEL=new Set(['cabecera','ronda','robo','gana','suspense','epicain','epicafin']),r0=rafaga;rafaga=function(n,v,s){if(!A.mOn&&MEL.has(n))return;return r0(n,v,s)};
- const s0=sched;sched=function(){if(A.ctx&&!A.mOn){if(BAN.src){calla(.1);BAN.modo='off'}BAN.n++;BAN.pide='';BAN.espera=0;return}return s0()};
- addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='m'&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||'')){e.stopImmediatePropagation()}},true)
- // para saber de un vistazo que no es una copia vieja
- const c=document.createElement('div');c.textContent='Versión sin música';c.style.cssText='position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;font:700 20px sans-serif;color:#14272b;background:#ffd45e;padding:6px 16px;border-radius:20px;pointer-events:none';document.body.appendChild(c);const q=setInterval(()=>{if(A.ctx){clearInterval(q);setTimeout(()=>c.remove(),2500)}},300)}
+/* Volumen (pedido por Germán el 26/12, jugando): la música calla del todo cuando habla el presentador, suena muy bajita durante las
+   preguntas y vuelve a su sitio en las transiciones. Se mira a cada paso qué toca y solo se mueve el mando cuando cambia. */
+{const PREG=.06,TRANS=.34;let voz=null,pide=false,fue=0,puesto=0,nivel=-1,ctx=null;const vivas=new Set();
+ const va=(n,v,s)=>n&&n.gain.setTargetAtTime(v,A.ctx.currentTime,s),habla2=()=>!!voz&&A.cur===voz;
+ const enPreg=()=>/^(piensa|prisa)$/.test(A.mode)&&!(!cur&&cen.querySelector('.gp'));
+ const ajusta=()=>{if(!A.ctx||!A.mus)return;const h=pide||habla2(),v=!A.mOn||h||Date.now()-fue<350?0:enPreg()?PREG:TRANS;if(v!==nivel||ctx!==A.ctx){const sube=v>nivel&&ctx===A.ctx;nivel=v;ctx=A.ctx;puesto=Date.now();va(A.mus,v,sube?.12:.04)}
+  // si el mando se hubiera quedado a medias, se coloca a mano
+  else if(Date.now()-puesto>1800&&Math.abs(A.mus.gain.value-v)>.02){puesto=Date.now();A.mus.gain.cancelScheduledValues(0);A.mus.gain.value=v}};
+ duck=function(on){if(!A.ctx)return;if(!on&&(pide||voz))fue=Date.now();pide=!!on;if(!on&&!habla2()){voz=null;va(A.sfx,.75,.02)}ajusta()};
+ const v0=vPlay;vPlay=async function(k,my){const d=await v0(k,my),s=A.cur;if(!d||!s||my!==A.tk)return d;voz=s;ajusta();va(A.voz,1.6,.005);va(A.sfx,.22,.05);
+  let ya=0;const fin=()=>{if(!ya){ya=1;if(voz===s){fue=Date.now();voz=null;duck(false)}}};s.addEventListener('ended',fin);const c=A.ctx,t=c.currentTime+d*1.3+1,mira=()=>{if(!ya)A.ctx!==c||c.currentTime>t?fin():setTimeout(mira,500)};mira();return d};
+ setInterval(ajusta,60);
+ // las melodías de cabecera, ronda y final también son música: obedecen a la M
+ const MEL={cabecera:.8,ronda:.8,robo:.8,gana:.8,suspense:.5,epicain:.8,epicafin:.8},r0=rafaga;
+ rafaga=async function(n,vol,sino){if(!MEL[n])return r0(n,vol,sino);if(!A.ctx||!A.mOn)return;const c=A.ctx,b=await Promise.race([busca(n),new Promise(r=>setTimeout(r,150,null))]);if(!b||c!==A.ctx||!A.mOn){if(sino&&A.mOn)sino();return}
+  const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=vol*MEL[n];s.connect(g);g.connect(A.sfx);s.start();vivas.add(s);s.addEventListener('ended',()=>vivas.delete(s))};
+ // hoy se guardó apagada a la fuerza: vuelve encendida una vez y desde ahí manda la M (o el menú)
+ if(!store.get('tar-mus3')){store.set('tar-mus3',1);store.set('tar-mus',true);A.mOn=true}
+ const rot=document.createElement('div');rot.style.cssText='position:fixed;left:50%;bottom:40px;transform:translateX(-50%);z-index:9999;font:700 26px Figtree,sans-serif;color:#14272b;background:#ffd45e;padding:8px 22px;border-radius:24px;pointer-events:none;opacity:0;transition:opacity .2s';document.body.appendChild(rot);
+ let on=A.mOn,q=0;setInterval(()=>{if(on===A.mOn)return;on=A.mOn;if(!on){vivas.forEach(s=>{try{s.stop()}catch(e){}});vivas.clear()}rot.textContent=on?'Música encendida':'Música apagada';rot.style.opacity=1;clearTimeout(q);q=setTimeout(()=>rot.style.opacity=0,1600)},100)}
+/* Una sola pestaña con sonido: al abrir el concurso en otra (sea nueva.html o mejorada.html), esta se queda muda y se retira.
+   Antes la vieja decía «abierto en otra ventana» pero su música seguía. Va por localStorage directo, sin el prefijo de cada página. */
+if(window.BroadcastChannel){let fuera=false;const YO='tar-tele-viva',calla2=()=>{if(fuera)return;fuera=true;const c=A.ctx;A.ctx=null;A.cur=null;audioInit=()=>{};if(c)try{c.close()}catch(e){}
+  if(S){try{cut()}catch(e){}S=null;try{NET.list.forEach(c=>{if(c.ws){c.ws.onclose=null;c.ws.close()}c.up=false});NET.topic=null}catch(e){}}
+  document.body.innerHTML='<div style="display:grid;place-content:center;height:100vh;text-align:center;font-size:40px">El concurso está abierto en otra pestaña.<br>Ya puedes cerrar esta.</div>'};
+ addEventListener('storage',e=>{if(e.key===YO&&e.newValue)calla2()});try{localStorage[YO]=Date.now()+'-'+Math.random()}catch(e){}}
