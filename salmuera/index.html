@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Barlow+Condensed:wght@500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#120b0d;--deep:#2a1518;--salt:#e6cdb4;--brass:#e0a13c;--ink:#fbeee4;--px:"Jersey 10","Courier New",monospace}
+:root{color-scheme:dark;--bg:#070405;--deep:#2a1518;--salt:#b9a998;--brass:#8a1218;--ink:#cfc3b6;--px:"Jersey 10","Courier New",monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 body{display:flex;flex-direction:column}
@@ -14,18 +14,18 @@ body{display:flex;flex-direction:column}
 #msg{position:absolute;left:16px;top:10px;right:120px;font:26px/1 var(--px);color:var(--salt);text-shadow:2px 2px 0 #000;pointer-events:none}
 #obj{position:absolute;right:16px;top:10px;font:22px/1 var(--px);text-shadow:2px 2px 0 #000;pointer-events:none;text-align:right;max-width:45%}
 #boss{position:absolute;left:20%;right:20%;top:44px;height:14px;background:#000a;border:2px solid var(--salt);display:none}
-#boss i{display:block;height:100%;background:#d8452e}
+#boss i{display:block;height:100%;background:#7c0d13}
 /* status plate */
-#hud{flex:none;height:96px;display:grid;grid-template-columns:1fr 1fr 96px 1fr 1fr;background:linear-gradient(#54403a,#2c1f1f);border-top:4px solid #84675a;box-shadow:inset 0 -4px 0 #170e10;font-family:var(--px)}
-#hud>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px solid #1c1214;box-shadow:inset 3px 0 0 #705549}
+#hud{flex:none;height:96px;display:grid;grid-template-columns:1fr 1fr 96px 1fr 1fr;background:linear-gradient(#241b1a,#110b0c);border-top:4px solid #3a2b28;box-shadow:inset 0 -4px 0 #170e10;font-family:var(--px)}
+#hud>div{display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:3px solid #1c1214;box-shadow:inset 3px 0 0 #2e2220}
 #hud b{font-weight:400;font-size:50px;line-height:.85;color:var(--salt);text-shadow:3px 3px 0 #140a0c}
-#hud span{font-size:20px;line-height:1.1;color:#f0e2d4}
-#hud .low b{color:#ff6a4d}
+#hud span{font-size:20px;line-height:1.1;color:#a89a8c}
+#hud .low b{color:#c21a1e}
 #helm{width:88px;height:88px;image-rendering:pixelated}
 #slots{display:flex;gap:4px;margin-bottom:4px}#slots i{font-style:normal;font-size:22px;line-height:1;width:22px;text-align:center;background:#1c1214;color:#80685e}
-#slots i.has{color:var(--ink)}#slots i.on{background:var(--brass);color:#22160a}
+#slots i.has{color:var(--ink)}#slots i.on{background:var(--brass);color:#e6d8c8}
 #keys{display:flex;gap:6px;height:22px}#keys i{width:24px;border:2px solid #1c1214;background:#2c1f20}
-#keys .c.has{background:#ff6f59}#keys .b.has{background:#ffc94d}
+#keys .c.has{background:#b3322c}#keys .b.has{background:#b09a6a}
 #menu{position:absolute;inset:0;overflow:auto;display:flex;background:linear-gradient(90deg,#120b0df5 0,#120b0dcc 48%,#120b0d20 100%)}
 #menu[hidden]{display:none}
 #box{margin:auto auto auto 0;padding:20px clamp(16px,6vw,90px);max-width:640px}
@@ -60,5 +60,5 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:0;font-size:1
 <div><div id="slots"><i>1</i><i>2</i><i>3</i><i>4</i></div><div id="keys"><i class="c" title="Llave de coral"></i><i class="b" title="Llave de latón"></i></div><span id="arm">Traje 0</span></div>
 <div id="hO" style="border:0"><b id="air">5:00</b><span id="kc">Aire</span></div>
 </footer>
-<script src="art.js"></script><script src="audio.js"></script><script src="game.js"></script>
+<script src="art.js?v=3"></script><script src="audio.js?v=3"></script><script src="game.js?v=3"></script>
 </body></html>
