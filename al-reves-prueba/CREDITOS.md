@@ -8,3 +8,4 @@
 - Personajes: generados con AI Horde.
 - Preguntas, guion, música y efectos: propios de este juego. No incluye canciones ni audio de terceros.
 - Música de la versión nueva: composiciones propias, interpretadas con el banco de sonidos FluidR3 GM (Frank Wen, licencia MIT).
+- Fotos reales de «Ojo y oreja» (`fotos/`): Wikimedia Commons (a través de Google Landmarks v2) y Flickr (a través de Open Images), con licencia libre, y cuadros en dominio público. Autores y licencias, foto a foto, en `fotos/CREDITOS.md`.

@@ -1,0 +1,118 @@
+a1|a/Panda|7|panda|Un panda gigante|Un oso polar|Un tejón|Un koala
+a1|a/Giraffe|7|jirafa|Una jirafa|Un camello|Una llama|Un leopardo
+a1|a/Elephant|2|elefante|Un elefante|Un hipopótamo|Un rinoceronte|Un mamut
+a1|a/Zebra|2|cebra|Una cebra|Un caballo|Un burro|Un tigre
+a1|a/Penguin|4|pinguino|Un pingüino|Una gaviota|Una foca|Un pato
+a1|a/Polarbear|5|osopolar|Un oso polar|Una oveja|Un lobo blanco|Una foca
+a1|a/Tiger|5|tigre|Un tigre|Un león|Una cebra|Un leopardo
+a1|a/Koala|4|koala|Un koala|Un perezoso|Un oso|Un canguro
+a1|a/Kangaroo|5|canguro|Un canguro|Un ciervo|Una liebre|Un burro
+a1|a/Hedgehog|0|erizo|Un erizo|Un topo|Un puercoespín|Un castor
+a1|a/Dolphin|6|delfin|Un delfín|Un tiburón|Una orca|Un atún
+a1|a/Hippopotamus|1|hipo|Un hipopótamo|Un rinoceronte|Un elefante|Un cerdo
+a1|a/Seahorse|4|caballito|Un caballito de mar|Un gusano|Un camaleón|Una gamba
+a1|a/Raccoon|2|mapache|Un mapache|Un tejón|Un zorro|Un gato
+a1|a/Fox|4|zorro|Un zorro|Un lobo|Un perro|Un gato montés
+a1|a/Ladybug|4|mariquita|Una mariquita|Una abeja|Una araña|Un tomate
+a1|a/Starfish|0|estrella|Una estrella de mar|Un pulpo|Un erizo de mar|Un coral
+a1|a/Jellyfish|3|medusa|Una medusa|Un calamar|Un pulpo|Un farolillo
+a1|a/Squirrel|7|ardilla|Una ardilla|Un hámster|Un conejo|Un castor
+a1|a/Rhinoceros|4|rino|Un rinoceronte|Un hipopótamo|Un elefante|Un búfalo
+a2|a/Redpanda|3|pandarojo|Un panda rojo|Un mapache|Un zorro|Un lémur
+a2|a/Camel|7|camello|Un camello|Un dromedario|Una alpaca|Un bisonte
+a2|a/Jaguar(Animal)|0|leopardo|Un leopardo|Un guepardo|Un lince|Un puma
+a2|a/Leopard|3|guepardo|Un guepardo|Un leopardo|Un jaguar|Un ocelote
+a2|a/Leopard|4|serval|Un serval|Un guepardo|Un lince|Un puma
+a2|a/Lynx|1|caracal|Un caracal|Un puma|Un león|Un gato persa
+a2|a/Lion|3|puma|Un puma|Una leona|Un lince|Un guepardo
+a2|a/Porcupine|2|equidna|Un equidna|Un erizo|Un puercoespín|Un oso hormiguero
+a2|a/Porcupine|0|puerco|Un puercoespín|Un equidna|Un erizo|Un jabalí
+a2|a/Skunk|0|tejon|Un tejón|Una mofeta|Un mapache|Un glotón
+a2|a/Skunk|4|mofeta|Una mofeta|Un tejón|Un hurón|Una marta
+a2|a/Skunk|3|lemur|Un lémur|Un panda|Un mono capuchino|Un perezoso
+a2|a/Otter|5|perrito|Un perrito de las praderas|Un castor|Un hurón|Un conejo
+a2|a/Otter|0|mangosta|Una mangosta|Una nutria|Un hurón|Una rata
+a2|a/Otter|3|nutria|Una nutria|Un castor|Una foca|Una marmota
+a2|a/Ostrich|7|emu|Un emú|Un avestruz|Una grulla|Un buitre
+a2|a/Ostrich|3|avestruz|Un avestruz|Un emú|Una cigüeña|Un pavo
+a2|a/Whale|5|beluga|Una beluga|Un manatí|Una orca|Un tiburón blanco
+a2|a/Squid|1|sepia|Una sepia|Un calamar|Un pulpo|Un nautilo
+a2|a/Brownbear|5|anteojos|Un oso de anteojos|Un gorila|Un panda|Un oso pardo
+a2|a/Alpaca|0|guanaco|Un guanaco|Un ciervo|Un dromedario|Una gacela
+a2|a/Magpie|5|urraca|Una urraca|Un cuervo|Un mirlo|Una golondrina
+a2|a/Woodpecker|1|carpintero|Un pájaro carpintero|Un gorrión|Una urraca|Un cuco
+a2|a/Parrot|2|cacatua|Una cacatúa|Un guacamayo|Una paloma|Una gaviota
+a2|a/Parrot|4|guacamayo|Un guacamayo|Una cacatúa|Un tucán|Un flamenco
+a2|a/Owl|4|buho|Un búho|Un águila|Un halcón|Un cuervo
+a2|a/Swan|1|cisne|Un cisne negro|Un cormorán|Un pato|Un ganso
+a2|a/Snail|3|babosa|Una babosa|Una lombriz|Una sanguijuela|Una oruga
+a2|a/Scorpion|1|escorpion|Un escorpión|Una langosta|Una tarántula|Un cangrejo
+a2|a/Dragonfly|5|libelula|Una libélula|Un saltamontes|Una mariposa|Una avispa
+m1|m/eiffel|7|eiffel|La torre Eiffel, en París|La torre de Hércules|La torre de Pisa|La estatua de la Libertad
+m1|m/coliseo|6|coliseo|El Coliseo de Roma|El teatro romano de Mérida|El Partenón de Atenas|La plaza de toros de Ronda
+m1|m/giza|0|giza|Las pirámides de Guiza|Las pirámides mayas|Las dunas del Sáhara|Stonehenge
+m1|m/libertad|8|libertad|La estatua de la Libertad|El Cristo Redentor|El Coloso de Rodas|La Cibeles
+m1|m2/sagrada|4|sagrada|La Sagrada Familia|La catedral de Burgos|La catedral de Santiago|Notre Dame de París
+m1|m2/bigben|2|bigben|El Big Ben, en Londres|La Giralda, en Sevilla|La torre de Pisa|El campanario de Venecia
+m1|m2/pisa|6|pisa|La torre de Pisa|El Coliseo|La torre de Hércules|El faro de Alejandría
+m1|m/muralla|2|muralla|La Gran Muralla china|La muralla de Ávila|La muralla de Lugo|El Muro de Adriano
+m1|m/moai2|0|moais|La isla de Pascua|Stonehenge|Los toros de Guisando|El monte Rushmore
+m1|m/cristo|2|cristo|El Cristo Redentor, en Río|La estatua de la Libertad|El Sagrado Corazón de Bilbao|El Coloso de Rodas
+m1|m/segovia|3|segovia|El acueducto de Segovia|El puente romano de Mérida|El Coliseo de Roma|La muralla de Ávila
+m1|m2/molino|0|molinos|Los molinos de La Mancha|Los molinos de Holanda|Los molinos de Mykonos|Los faros de Galicia
+m1|m/sydney|4|sidney|La Ópera de Sídney|El Guggenheim de Bilbao|La Ciudad de las Artes|El Auditorio de Tenerife
+m1|m/teide|2|teide|El Teide|El Mulhacén|El Aneto|El Everest
+m2|m/machu|3|machu|Machu Picchu, en Perú|Petra, en Jordania|Chichén Itzá, en México|Angkor Wat, en Camboya
+m2|m/petra|5|petra|Petra, en Jordania|El Partenón, en Atenas|Abu Simbel, en Egipto|Machu Picchu, en Perú
+m2|m/partenon|2|partenon|El Partenón, en Atenas|El Panteón de Roma|El templo de Debod|Petra, en Jordania
+m2|m/stone|0|stone|Stonehenge, en Inglaterra|Las taulas de Menorca|La isla de Pascua|Los dólmenes de Antequera
+m2|m/golden|1|golden|El Golden Gate|El puente de Brooklyn|El puente de Vizcaya|El puente de la bahía de Sídney
+m2|m/kinkaku|0|kinkaku|El Pabellón Dorado, en Kioto|La Ciudad Prohibida, en Pekín|El palacio de Bangkok|El palacio de Seúl
+m2|m/cervino|5|cervino|El monte Cervino|El Everest|El Mont Blanc|El Naranjo de Bulnes
+m2|m/uluru|8|uluru|Uluru, en Australia|El Gran Cañón|Monument Valley|El Peñón de Ifach
+m2|m/trevi|2|trevi|La Fontana de Trevi|La fuente de Cibeles|La fuente de Neptuno|Petra, en Jordania
+m2|m/towerb|5|towerb|El Puente de la Torre, en Londres|El puente de Brooklyn|El puente de Carlos, en Praga|El Golden Gate
+m2|m/brande|3|brande|La Puerta de Brandeburgo|La Puerta de Alcalá|El Arco del Triunfo de París|El Partenón
+m2|m/rushmore|7|rushmore|El monte Rushmore|La isla de Pascua|Abu Simbel|El monte Olimpo
+m2|m/angkor|1|angkor|Angkor Wat, en Camboya|El Taj Mahal, en la India|Chichén Itzá, en México|La Ciudad Prohibida, en Pekín
+m2|m/alcala|3|alcala|La Puerta de Alcalá|La Puerta de Brandeburgo|El Arco del Triunfo de Barcelona|La Puerta del Sol
+m2|m/guggen|7|guggen|El Guggenheim de Bilbao|La Ópera de Sídney|El Centro Niemeyer, en Avilés|El Metropol Parasol, en Sevilla
+m2|m/basilio|2|basilio|La catedral de San Basilio, en Moscú|Santa Sofía, en Estambul|El Kremlin de Kazán|El palacio de Pena, en Sintra
+m2|m2/santiago|7|santiago|La catedral de Santiago|La catedral de Burgos|La catedral de León|La catedral de Sevilla
+m2|m2/kuku|4|chichen|Chichén Itzá, en México|Teotihuacán, en México|Machu Picchu, en Perú|La pirámide de Keops
+m2|m2/alhambra|8|alhambra|La Alhambra de Granada|La Mezquita de Córdoba|El Alcázar de Sevilla|La Aljafería de Zaragoza
+m2|m2/cibeles|6|cibeles|La Cibeles, en Madrid|La Fontana de Trevi, en Roma|El Neptuno, en Madrid|La fuente de Canaletas
+m2|m2/fuji|0|fuji|El monte Fuji|El Cervino|El Kilimanjaro|El Vesubio
+m2|m/niagara|4|niagara|Las cataratas del Niágara|Las cataratas de Iguazú|Las cataratas Victoria|El Salto del Ángel
+m2|m/batllo|3|batllo|La Casa Batlló, en Barcelona|La Pedrera, en Barcelona|El Capricho de Comillas|La Casa Vicens, en Barcelona
+m2|m/esfinge|3|esfinge|La Gran Esfinge de Guiza|Abu Simbel|El templo de Karnak|Los leones de Persépolis
+c1|p/mona_|0|mona|La Gioconda|La dama del armiño|Las meninas|La joven de la perla|.688
+c1|p/meninas|0|meninas|Las meninas|Las hilanderas|La familia de Carlos IV|La rendición de Breda
+c1|p/noche_|0|noche|La noche estrellada|Los girasoles|El grito|Impresión, sol naciente|1.26
+c1|p/grito_|0|grito|El grito|El beso|La noche estrellada|El caminante sobre el mar de nubes|.80
+c1|p/ola|0|ola|La gran ola de Kanagawa|La balsa de la Medusa|El nacimiento de Venus|La tempestad|1.47
+c1|p/perla|0|perla|La joven de la perla|La Gioconda|La lechera|La dama del armiño|.86
+c1|p/cena|0|cena|La última cena|Las bodas de Caná|La escuela de Atenas|El entierro del conde de Orgaz|1.9
+c1|p/vertum|0|verduras|¿De qué está hecha esta cara?|Frutas y verduras|Libros|Conchas|Caramelos|.83
+c1|p/biblio|0|libros|¿De qué está hecho este señor?|Libros|Verduras|Ladrillos|Ropa vieja|.73
+c1|p/quita|0|quitasol|¿Qué lleva en la mano el joven del cuadro?|Una sombrilla|Una cometa|Una espada|Un abanico
+c2|p/beso|0|beso|El beso, de Klimt|El abrazo, de Schiele|Los amantes, de Magritte|El columpio, de Fragonard
+c2|p/fusil|0|fusil|Los fusilamientos del 3 de mayo|La carga de los mamelucos|El Guernica|La rendición de Breda
+c2|p/lanzas|0|lanzas|La rendición de Breda|Los fusilamientos del 3 de mayo|La batalla de San Romano|La ronda de noche
+c2|p/hilan|0|hilanderas|Las hilanderas|Las meninas|La fragua de Vulcano|Las espigadoras|1.31
+c2|p/maja|0|maja|¿Quién lo pintó?|Francisco de Goya|Diego Velázquez|El Greco|Joaquín Sorolla
+c2|p/perro|0|perro|¿Quién lo pintó?|Francisco de Goya|Salvador Dalí|Joan Miró|Diego Velázquez
+c2|p/playa|5|barcas|¿Quién lo pintó?|Joaquín Sorolla|Pablo Picasso|Francisco de Goya|El Greco
+c2|p/niebla|0|niebla|El caminante sobre el mar de nubes|El viajero de los Alpes|La isla de los muertos|El náufrago
+c2|p/ronda|0|ronda|La ronda de noche|La rendición de Breda|La lección de anatomía|Los síndicos de los pañeros
+c2|p/sol|0|sol|Impresión, sol naciente|La gran ola de Kanagawa|Los nenúfares|Mar en calma
+c2|p/nenuf|5|nenufares|¿Quién lo pintó?|Claude Monet|Salvador Dalí|Rembrandt|Edvard Munch
+c2|p/parasol|0|sombrilla|¿Quién lo pintó?|Claude Monet|Edvard Munch|Pablo Picasso|Leonardo da Vinci
+c2|p/armino|0|armino|¿Quién lo pintó?|Leonardo da Vinci|Rafael|Johannes Vermeer|Rembrandt|.73
+c2|p/lechera|0|lechera|¿Quién lo pintó?|Johannes Vermeer|Leonardo da Vinci|Francisco de Goya|Rubens|.90
+c2|p/oreja|0|oreja|¿Quién se pintó así?|Vincent van Gogh|Paul Gauguin|Rembrandt|Claude Monet|.82
+c2|p/atenas|0|atenas|La escuela de Atenas|La última cena|El juicio final|Las bodas de Caná|1.54
+c2|p/arnolf|0|arnolfini|El matrimonio Arnolfini|El cambista y su mujer|La carta de amor|Los embajadores|.73
+c2|p/babel|0|babel|La torre de Babel|El Coliseo|El faro de Alejandría|El castillo de Barba Azul|1.24
+c2|p/cartas|0|cartas|Los jugadores de cartas|Los comedores de patatas|Los borrachos|El tramposo|1.22
+c2|p/jatte|0|jatte|¿Con qué está pintado este cuadro?|Con puntitos de color|Con ceras derretidas|Con trozos de papel|Con carboncillo|1.48
