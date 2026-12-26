@@ -71,7 +71,7 @@ finPartida=async function(){S.sc='fin';S.msg=null;save();const m=meta();music('o
    Cada acierto vale un paso entero; la rapidez y la ventaja de salida juntas nunca suman otro paso. */
 const CARRERA={5:6,30:10,50:12},paso=()=>100.01/(CARRERA[S.dur]-3);
 R.final.q=async function(){const N=CARRERA[S.dur],b=paso();
-  if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.min(...l.map(p=>p.p));S.pos={};l.forEach(p=>S.pos[p.u]=mx>mn?2*(p.p-mn)/(mx-mn):0);save();tvCarrera();await sleep(2200)}
+  if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.min(...l.map(p=>p.p));S.pos={};l.forEach(p=>S.pos[p.u]=mx>mn?.02*(p.p-mn)/(mx-mn):0);save();tvCarrera();await sleep(2200)}
   jug().forEach(p=>{if(S.pos[p.u]==null)S.pos[p.u]=0});const ult=S.qi>=N-1;if(ult){S.ultq=1;tvMsg('¡Última pregunta!','');fx.reves();await sleep(1500)}
   const q=pickQ(),r=await pregunta(q,{secs:9+Math.ceil(q.q.length/24)+Math.ceil(q.o.join('').length/50)}),d={},v={};
   // rapidez: de 0 a 1 según lo que se tarda; en toda la carrera suma como mucho el 70 % de un paso

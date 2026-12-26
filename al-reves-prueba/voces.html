@@ -4,7 +4,7 @@
 <h3>Voces del navegador Edge</h3><p id="en">Buscando…</p><div id="e"></div></main>
 <script>
 const F=["Pregunta","Fallo","Pulla","Emoción","Acierto"],T=["¿Quién escribió Cien años de soledad?","A ver, a ver, a ver... ¡Lucía ha fallado! Con lo segura que iba, criatura.","No es que vaya lento, es que el resto tiene ganas de llegar.","¡Última pregunta! ¡Lucía va primera, pero esto no ha terminado! ¡Que nadie respire!","¡Correcto! Ya era hora, que se me estaba durmiendo el bigote."];
-const N=[/*N*/['feriante','B. El showman de feria','Hombre, de plató y con suspense',['Escuchar',]],['cachondo','A. El cachondo','Hombre, alegre y con guasa, sin prisa',['Escuchar',]],],V=[];
+const N=[/*N*/['D','Voz D','De España, animada',['Escuchar']],['C','Voz C','De España, otro motor',['Escuchar']]],V=[];
 let a=new Audio,n=0;const pon=(b)=>{document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b&&b.classList.add('on')};
 const calla=()=>{n++;a.pause();if(window.speechSynthesis)speechSynthesis.cancel()};
 function sigue(L,b,di){calla();const m=n;pon(b);const f=i=>{if(m!==n)return;if(i>=L.length)return pon();di(L[i],()=>setTimeout(()=>f(i+1),350))};f(0)}
