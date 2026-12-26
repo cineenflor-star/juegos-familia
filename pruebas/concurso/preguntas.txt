@@ -24,7 +24,7 @@ mus|3|¿Qué instrumento tocaba Miles Davis?|La trompeta|El saxofón|El piano|El
 mus|2|¿Cómo se llamaba el líder de Nirvana?|Kurt Cobain|Eddie Vedder|Bono|Axl Rose|
 mus|1|¿Qué instrumento tiene teclas, fuelle y se cuelga del pecho?|El acordeón|El órgano|La gaita|El xilófono|
 mus|2|¿Qué cantante es conocido como «El Boss»?|Bruce Springsteen|Bob Dylan|Phil Collins|Rod Stewart|
-mus|3|¿Qué cantaora era conocida como «La Faraona»?|Lola Flores|Rocío Jurado|Isabel Pantoja|Marifé de Triana|
+mus|2|¿Qué cantaora era conocida como «La Faraona»?|Lola Flores|Rocío Jurado|Isabel Pantoja|Marifé de Triana|
 mus|1|¿Cuántos músicos forman un cuarteto?|Cuatro|Tres|Cinco|Catorce|
 mus|2|¿Qué se usa para marcar el ritmo a los músicos mientras ensayan?|Un metrónomo|Un termómetro|Un diapasón|Un megáfono|
 mus|3|¿En qué ciudad está el teatro de ópera La Scala?|Milán|Roma|Venecia|Nápoles|
@@ -147,11 +147,11 @@ nat|2|¿Qué animal tiene las huellas dactilares muy parecidas a las nuestras?|E
 nat|1|¿Cómo se llama la cría de la vaca?|Ternero|Potro|Cordero|Lechón|
 nat|1|¿Cómo se llama la cría del caballo?|Potro|Ternero|Cachorro|Cabrito|
 nat|2|¿Cuánto tarda la Tierra en dar una vuelta al Sol?|Un año|Un día|Un mes|Diez años|
-nat|3|¿Quién propuso la teoría de la relatividad?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|
+nat|2|¿Quién propuso la teoría de la relatividad?|Albert Einstein|Isaac Newton|Galileo Galilei|Nikola Tesla|
 nat|2|¿Quién ganó dos premios Nobel investigando la radiactividad y la química?|Marie Curie|Rosalind Franklin|Ada Lovelace|Jane Goodall|
 nat|2|¿Con qué parte del cuerpo saborean las mariposas?|Las patas|Las alas|Los ojos|La barriga|Imaginaos probar el cocido con los pies.
 nat|2|¿De qué se alimenta sobre todo un oso panda?|Bambú|Pescado|Hormigas|Miel|
-nat|3|¿Cómo se llama el proceso por el que las plantas fabrican su alimento con la luz?|Fotosíntesis|Fermentación|Digestión|Evaporación|
+nat|2|¿Cómo se llama el proceso por el que las plantas fabrican su alimento con la luz?|Fotosíntesis|Fermentación|Digestión|Evaporación|
 # --- HISTORIA Y CULTURA
 his|1|¿Quién escribió «Don Quijote de la Mancha»?|Miguel de Cervantes|Lope de Vega|Quevedo|García Lorca|
 his|1|¿En qué año llegó Colón a América?|1492|1512|1392|1592|
@@ -170,7 +170,7 @@ his|2|¿Quién escribió «La casa de Bernarda Alba»?|Federico García Lorca|An
 his|2|¿Qué emperador francés perdió en Waterloo?|Napoleón Bonaparte|Luis XIV|Carlomagno|Julio César|
 his|2|¿Cómo se llamaba el caballo de madera que engañó a una ciudad entera?|El caballo de Troya|Babieca|Rocinante|Pegaso|
 his|2|¿Cómo se llamaba el caballo del Cid?|Babieca|Rocinante|Bucéfalo|Platero|
-his|3|¿Cuál es la obra más conocida de Juan Ramón Jiménez, protagonizada por un burro?|Platero y yo|Campos de Castilla|Marinero en tierra|Rimas y leyendas|
+his|2|¿Cuál es la obra más conocida de Juan Ramón Jiménez, protagonizada por un burro?|Platero y yo|Campos de Castilla|Marinero en tierra|Rimas y leyendas|
 his|2|¿De qué país salió la Revolución que empezó en 1789?|Francia|Rusia|Inglaterra|Alemania|
 his|2|¿Qué reina se casó con Fernando de Aragón?|Isabel de Castilla|Juana la Loca|Isabel II|Urraca|
 his|2|¿Cómo se llamaba el dios griego del rayo?|Zeus|Poseidón|Apolo|Hades|
@@ -178,7 +178,7 @@ his|2|¿Qué número romano es la «L»?|50|100|500|10|
 his|1|¿Qué número romano es la «X»?|10|5|50|100|
 his|2|¿En qué ciudad está la Alhambra?|Granada|Córdoba|Sevilla|Toledo|
 his|2|¿En qué ciudad está la Mezquita con cientos de arcos rojos y blancos?|Córdoba|Granada|Jaén|Málaga|
-his|3|¿Qué moneda se usaba en Italia antes del euro?|La lira|El franco|El marco|La dracma|
+his|2|¿Qué moneda se usaba en Italia antes del euro?|La lira|El franco|El marco|La dracma|
 his|2|¿Qué moneda usábamos en España antes del euro?|La peseta|El escudo|La lira|El duro belga|
 his|2|¿Cuántos años tiene un siglo?|Cien|Mil|Diez|Cincuenta|
 his|3|¿Quién escribió «Cien años de soledad»?|Gabriel García Márquez|Mario Vargas Llosa|Julio Cortázar|Pablo Neruda|

@@ -32,7 +32,7 @@ cin|2|¿Qué actriz española ganó el Óscar por «Vicky Cristina Barcelona»?|
 cin|3|¿Quién dirigió «Ladrón de bicicletas»?|Vittorio De Sica|Federico Fellini|Roberto Rossellini|Luchino Visconti|
 cin|2|¿Cómo se llama el dragón de «Cómo entrenar a tu dragón»?|Desdentao|Smaug|Mushu|Elliot|
 cin|3|¿Cuántos Óscar ganó «Titanic»?|Once|Siete|Nueve|Catorce|
-cin|3|¿Qué actor hizo de «El gran dictador»?|Charles Chaplin|Buster Keaton|Groucho Marx|Peter Sellers|
+cin|2|¿Qué actor hizo de «El gran dictador»?|Charles Chaplin|Buster Keaton|Groucho Marx|Peter Sellers|
 cin|2|¿Qué color de piel tienen los habitantes de Pandora en «Avatar»?|Azul|Verde|Rojo|Violeta|
 cin|3|¿En qué ciudad se celebra el festival de cine que entrega la Concha de Oro?|San Sebastián|Málaga|Valladolid|Sitges|
 cin|3|¿Qué película de 2019 fue la primera en lengua no inglesa en ganar el Óscar a mejor película?|Parásitos|Roma|Dolor y gloria|La vida es bella|
@@ -46,7 +46,7 @@ ser|3|¿Qué lema tiene la casa Stark en «Juego de tronos»?|Se acerca el invie
 ser|2|¿En qué calle está la comunidad de «Aquí no hay quien viva»?|Desengaño|Mayor|Embajadores|La Esperanza|Desengaño, 21. Existe de verdad y está en Madrid.
 ser|2|¿Qué juego infantil es el primero de «El juego del calamar»?|Luz roja, luz verde|La cuerda|Las canicas|El pañuelo|
 ser|1|¿Cómo se llama el dueño del bar de «Los Simpson»?|Moe|Barney|Apu|Lenny|
-ser|3|¿Qué doctor cojea y siempre acierta el diagnóstico raro?|House|Shepherd|Vilches|Ross|
+ser|2|¿Qué doctor cojea y siempre acierta el diagnóstico raro?|House|Shepherd|Vilches|Ross|
 ser|1|¿Qué bebida toma sin parar Homer Simpson?|Cerveza Duff|Batido de fresa|Zumo de naranja|Café helado|
 ser|3|¿Qué actor da vida al Profesor en «La casa de papel»?|Álvaro Morte|Pedro Alonso|Miguel Herrán|Jaime Lorente|
 ser|3|¿Cuántas temporadas tiene «Friends»?|Diez|Siete|Ocho|Doce|
@@ -96,7 +96,7 @@ geo|3|¿Qué provincia española tiene más municipios?|Burgos|Barcelona|Salaman
 nat|3|¿Qué gas es el más abundante en el aire que respiramos?|Nitrógeno|Oxígeno|Dióxido de carbono|Argón|El setenta y ocho por ciento.
 nat|3|¿Cuál es el único mamífero que puede volar de verdad?|El murciélago|La ardilla voladora|El colugo|El petauro|Los demás planean y presumen.
 nat|3|¿Qué científica descubrió el radio y el polonio?|Marie Curie|Rosalind Franklin|Ada Lovelace|Lise Meitner|Junto a su marido, Pierre.
-nat|3|¿Cuál es el metal líquido a temperatura ambiente?|El mercurio|El plomo|El estaño|El litio|
+nat|2|¿Cuál es el metal líquido a temperatura ambiente?|El mercurio|El plomo|El estaño|El litio|
 nat|3|¿Cuántos cromosomas tiene normalmente una persona?|Cuarenta y seis|Veintitrés|Treinta y dos|Sesenta y cuatro|
 nat|2|¿Qué planeta tiene los anillos más famosos?|Saturno|Marte|Venus|Mercurio|
 nat|3|¿Quién descubrió la penicilina?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner|
@@ -119,7 +119,7 @@ his|2|¿En qué ciudad cayó la primera bomba atómica lanzada en una guerra?|Hi
 his|3|¿Qué marinero terminó la primera vuelta al mundo que empezó Magallanes?|Juan Sebastián Elcano|Vasco de Gama|Américo Vespucio|Cristóbal Colón|
 his|3|¿En qué año se aprobó la Constitución española actual?|1978|1975|1982|1969|
 his|3|¿Qué ciudad quedó enterrada por el Vesubio?|Pompeya|Siracusa|Cartago|Rávena|
-his|3|¿Quién lideró la independencia de la India con protestas pacíficas?|Mahatma Gandhi|Nelson Mandela|Martin Luther King|Dalái Lama|
+his|2|¿Quién lideró la independencia de la India con protestas pacíficas?|Mahatma Gandhi|Nelson Mandela|Martin Luther King|Dalái Lama|
 his|2|¿Qué reina egipcia tuvo un romance con Marco Antonio?|Cleopatra|Nefertiti|Hatshepsut|Isis|
 his|3|¿Qué pueblo nórdico llegó a América antes que Colón?|Los vikingos|Los hunos|Los visigodos|Los fenicios|
 his|3|¿Quién inventó la imprenta de tipos móviles en Europa?|Gutenberg|Leonardo da Vinci|Galileo|Copérnico|
@@ -132,28 +132,28 @@ his|3|¿Quién fue la primera mujer en viajar al espacio?|Valentina Tereshkova|S
 art|2|¿Quién pintó «La noche estrellada»?|Van Gogh|Monet|Picasso|Cézanne|
 art|3|¿Quién pintó «El grito»?|Edvard Munch|Gustav Klimt|Vincent van Gogh|Paul Gauguin|
 art|3|¿Quién pintó «Los fusilamientos del 3 de mayo»?|Goya|Velázquez|El Greco|Sorolla|
-art|3|¿En qué ciudad está el museo Guggenheim más famoso de España?|Bilbao|Madrid|Valencia|Santander|
+art|2|¿En qué ciudad está el museo Guggenheim más famoso de España?|Bilbao|Madrid|Valencia|Santander|
 art|1|¿Quién escribió «Harry Potter»?|J. K. Rowling|Agatha Christie|Suzanne Collins|Roald Dahl|
 art|3|¿Quién creó al detective Hércules Poirot?|Agatha Christie|Arthur Conan Doyle|Edgar Allan Poe|Georges Simenon|
 art|3|¿Quién escribió «Rimas y leyendas»?|Bécquer|Espronceda|Machado|Zorrilla|
 art|3|¿Quién esculpió el «David» de mármol que está en Florencia?|Miguel Ángel|Donatello|Bernini|Rafael|Sí, los cuatro suenan a tortuga. Bueno, tres.
 art|1|¿Cómo se llama la novia imaginaria de don Quijote?|Dulcinea|Melibea|Julieta|Doña Inés|
-art|3|¿Quién pintó relojes que se derriten?|Dalí|Miró|Picasso|Magritte|
-art|3|¿Quién escribió «El principito»?|Antoine de Saint-Exupéry|Julio Verne|Victor Hugo|Alejandro Dumas|
+art|2|¿Quién pintó relojes que se derriten?|Dalí|Miró|Picasso|Magritte|
+art|2|¿Quién escribió «El principito»?|Antoine de Saint-Exupéry|Julio Verne|Victor Hugo|Alejandro Dumas|
 art|3|¿En qué país vivía Ana Frank cuando escribió su diario?|Países Bajos|Alemania|Bélgica|Polonia|
 art|2|¿Quién escribió «La vuelta al mundo en ochenta días»?|Julio Verne|Mark Twain|H. G. Wells|Robert Louis Stevenson|
 art|3|¿Qué pintor llenó sus cuadros de playas valencianas y luz?|Joaquín Sorolla|José de Ribera|Francisco de Zurbarán|Ramón Casas|
-art|3|¿Qué novela empieza en un lugar de la Mancha?|Don Quijote|La Celestina|El Lazarillo|La Regenta|
+art|2|¿Qué novela empieza en un lugar de la Mancha?|Don Quijote|La Celestina|El Lazarillo|La Regenta|
 art|3|¿Quién escribió «La metamorfosis», donde un hombre despierta convertido en bicho?|Franz Kafka|Hermann Hesse|Thomas Mann|Albert Camus|El lunes de cualquiera.
 # --- TECNOLOGÍA E INVENTOS
 tec|1|¿Qué empresa fabrica el iPhone?|Apple|Samsung|Google|Nokia|
-tec|3|¿Quién fundó Microsoft junto a Paul Allen?|Bill Gates|Steve Jobs|Mark Zuckerberg|Elon Musk|
+tec|2|¿Quién fundó Microsoft junto a Paul Allen?|Bill Gates|Steve Jobs|Mark Zuckerberg|Elon Musk|
 tec|2|¿Qué significa la «w» repetida tres veces al empezar una web?|World Wide Web|World Web Work|Wide Web Wire|Web World Window|
 tec|3|¿Quién patentó el teléfono en 1876?|Alexander Graham Bell|Thomas Edison|Nikola Tesla|Samuel Morse|Meucci tuvo la idea antes. Pero no tuvo el dinero.
 tec|3|¿Cuántos bits tiene un byte?|Ocho|Diez|Cuatro|Dieciséis|
 tec|1|¿Qué fontanero con bigote es la estrella de Nintendo?|Mario|Sonic|Link|Pac-Man|
 tec|3|¿Qué español inventó el autogiro?|Juan de la Cierva|Isaac Peral|Leonardo Torres Quevedo|Narcís Monturiol|
-tec|3|¿Qué invento español consiste en un palo y un caramelo?|El Chupa Chups|El Magnum|El Calippo|El algodón de azúcar|Y el logotipo lo dibujó Dalí.
+tec|2|¿Qué invento español consiste en un palo y un caramelo?|El Chupa Chups|El Magnum|El Calippo|El algodón de azúcar|Y el logotipo lo dibujó Dalí.
 tec|1|¿Qué videojuego consiste en encajar piezas que caen?|Tetris|Pac-Man|Pong|Space Invaders|
 tec|3|¿Qué hermanos volaron en el primer avión con motor?|Wright|Lumière|Montgolfier|Grimm|
 tec|3|¿Qué inventaron los hermanos Lumière?|El cinematógrafo|La bombilla|El fonógrafo|El globo|

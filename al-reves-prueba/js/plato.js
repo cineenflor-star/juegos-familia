@@ -5,6 +5,8 @@
 $('#fondo').insertAdjacentHTML('beforeend','<div id="focos"><i></i><i></i><i></i><i></i><i></i></div><div id="suelo"></div>');
 st.insertAdjacentHTML('beforeend','<div id="destello"></div><div id="cortina">'+'<i></i>'.repeat(7)+'<div class="logo">'+LOGO+'</div></div>');
 $('#der').insertAdjacentHTML('beforebegin','<div id="dire"><i></i>'+esc(tr('directo'))+'</div>');
+// margen de seguridad: muchas teles recortan los bordes de lo que llega por HDMI
+const MARGEN=/ver\.html/.test(location.pathname)?0:.9,encaja=()=>{if(!MARGEN)return;const k=Math.min(innerWidth/1600,innerHeight/900)*MARGEN;$('#esc').style.transform='scale('+k+') translate(-50%,-50%)'};addEventListener('resize',encaja);encaja();
 const amb=c=>document.body.dataset.luz=c;amb('oro');
 const reanima=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 const destello=c=>{const e=$('#destello');e.style.setProperty('--c',c);reanima(e,'ya')};
@@ -41,7 +43,7 @@ async function cabecera(){music('off');globo('');clase('cine',1);tvCabecera();fx
   await sleep(330);amb('oro');destello('#fff');chispas(50,800,420,ORO);await sleep(8950);destello('#fff');chispas(70,800,430,ORO);confeti(50);fx.ovacion();await sleep(1900);clase('cine',0)}
 fx.ovacion=()=>rafaga('ovacion',.75);
 function tvPresenta(p,i,n){amb(['azul','oro','rojo','verde'][i%4]);destello('#fff3dc');limpiaJ();const e=jE(p.u);if(e)e.classList.add('foco');$('#rot').textContent=tr('concursante',{a:i+1,b:n});pone('<div class="desf'+eqc(p)+'"><div class="cono"></div>'+img(p.c)+'<div class="cart"><b>'+esc(p.n)+'</b><span>'+esc(cn(p.c))+'</span></div></div>',{claro:1})}
-async function desfile(){const l=jug(),n=l.length;music('tabla');await cortina();tvPortada();await di('desfile');for(let i=0;i<n;i++){const p=l[i];if(!P(p.u))continue;fx.barre();tvPresenta(p,i,n);fx.pum();await sleep(250);await di((n<=5?'p_':'n_')+p.c);await sleep(n<=5?500:350)}
+async function desfile(){const l=jug(),n=l.length;music('tabla');await cortina();tvPortada();await di('desfile');for(let i=0;i<n;i++){const p=l[i];if(!P(p.u))continue;fx.barre();tvPresenta(p,i,n);fx.pum();await sleep(250);await di((n<=10?'p_':'n_')+p.c);await sleep(n<=5?500:350)}
   limpiaJ();await cortina();$('#rot').textContent='';tvPortada();fx.aplauso();await di('desfile2')}
 // botón para ir directos a la primera ronda
 const entra=document.createElement('button');entra.id='entra';entra.type='button';entra.hidden=true;entra.textContent='Saltar la entrada ⏭';document.body.append(entra);entra.onclick=()=>{entra.blur();if(!entra.hidden)salta('preg')};
@@ -69,6 +71,18 @@ pickQ=function(o){o=o||{};const pr=S.ri/Math.max(1,S.plan.length-1),r=Math.rando
   const t=tx(q),ix=shuffle([0,1,2,3]),ok=ix.indexOf(q.c),hide={};jug().forEach(p=>{if(p.pk)hide[p.u]=rnd([0,1,2,3].filter(i=>i!==ok))});
   return{id:q.id,t:q.t,n:q.n,q:t.q,o:ix.map(i=>t.o[i]),ok,d:t.d,hide}};
 {const g=pregunta;pregunta=async function(q,o){if(q.n===3&&!(o&&(o.md||o.sub||o.doble||o.fx))&&Math.random()<.38){amb('rojo');tvMsg('¡Pregunta difícil!',tr('t')[q.t]);const b=cen.querySelector('.tpo');if(b)b.remove();destello('#ff5a3c');fx.pum();await di('dificil')}fx.barre();return g(q,o)}}
+// qué comenta el presentador: las frases con pocas variantes salen menos y los chistes, más
+comenta=async function(r){const n=r.ok.length+r.ko.length+r.no.length,x=Math.random();if(Math.random()<.1)return;
+  if(!r.ok.length)return di('ninguno');
+  if(n>=2&&r.ok.length===n&&x<.6)return di('todos');
+  if(n>=3&&r.ok.length===1&&x<.6){tvFoco(r.ok[0]);return di(nomv(r.ok[0]),'uno_solo')}
+  if(n>=4&&r.ok.length===n-1&&x<.25)return di('uno_falla');
+  const ra=r.ok.find(u=>P(u).ra===3);if(ra&&Math.random()<.25){tvFoco(ra);return di(nomv(ra),'racha')}
+  const rm=r.ko.find(u=>P(u).rm===4);if(rm&&Math.random()<.6){tvFoco(rm);return di(nomv(rm),'racha_mala')}
+  if(x<.32){tvFoco(r.ok[0]);return di(nomv(r.ok[0]),Math.random()<.5?'bien_rapido':'b_'+P(r.ok[0]).c)}
+  if(x<.56&&r.ko.length){const u=rnd(r.ko);tvFoco(u);return di(nomv(u),'m_'+P(u).c)}
+  if(x>.78)return di('chiste');
+  return di('algunos')};
 {const g=comenta;comenta=function(r,q){if(q&&q.n===3&&r.ok.length&&(r.ok.length===1||r.ok.length<=(r.ko.length+r.no.length)/2)&&Math.random()<.5){tvFoco(r.ok[0]);return di(nomv(r.ok[0]),'dificil_bien')}return g(r,q)}}
 // de cada clave solo se turnan las frases que ya tienen voz
 if(typeof FALTAN!=='undefined'){const f=new Set(FALTAN),g=GUION.es;linea=function(k){const l=g[k];if(!l)return null;let b=bolsa[k];if(!b||!b.length){const o=l.map((_,i)=>i),v=o.filter(i=>!f.has(k+'_'+i));b=bolsa[k]=shuffle(v.length?v:o)}const i=b.pop();return[k+'_'+i,l[i]]}}
