@@ -73,25 +73,36 @@ function face(g,x,y,s,o=0,c='#b7a596',flip=1){E(g,c,x,y,6*s,8.5*s);E(g,'#7b6560'
   const my=y+(4+o*1.8)*s*flip,mw=(2.6+o*.7)*s,mh=(1.1+o*3.6)*s;E(g,'#3d0a10',x,my,mw+.6*s,mh+.6*s);E(g,'#070204',x,my,mw,mh);const n=Math.max(3,Math.round(s*2.4));for(let i=0;i<n;i++){const X=x-mw*.8+i*mw*1.6/(n-1),k=Math.sqrt(Math.max(0,1-((X-x)/mw)**2))*mh,t=Math.min(k,(.9+o)*s);P(g,'#cbb98f',X-.45*s,my-k,X+.45*s,my-k,X,my-k+t);P(g,'#cbb98f',X-.45*s,my+k,X+.45*s,my+k,X,my+k-t)}}
 const hand=(g,x,y,c,s=1,up=1)=>{for(let i=-2;i<3;i++)L(g,c,1.4*s,x,y,x+i*2*s,y-4*s*up,x+i*2.8*s,y-8*s*up)};
 const sk='#a89488',sh='#5d4a49',dk='#241519',bl='#7c0d13';
-// Reptante: un cuerpo doblado al revés que corre a cuatro manos con la cabeza colgando
-S.crab=pack((w,m)=>sprite(64,64,g=>{const y=m==1?-4:m==2?5:w*2,c=m==2?'#d9b6a6':sk;
-  for(const f of[-1,1]){const k=(f>0)==!!w?4:0;L(g,sh,4,32+f*8,26+y,32+f*18,12+k,32+f*(17+k/2),36,32+f*20,59-k);hand(g,32+f*20,58-k,sh,.8,-.7);L(g,c,5,32+f*10,34+y,32+f*25,20+k,32+f*28,40,32+f*26,58-k/2);E(g,c,32+f*25,20+k,3.5);L(g,bl,1.5,32+f*24,24+k,32+f*27,38);hand(g,32+f*26,57-k/2,c,1,-.8)}
-  E(g,sh,32,26+y,13,10);E(g,c,31,24+y,11,8);for(let i=0;i<5;i++)L(g,i%2?'#cbb98f':dk,1.6,22+i*1.5,19+i*3+y,32,17+i*3.4+y,42-i*1.5,19+i*3+y);E(g,bl,32,21+y,5,3);
-  L(g,sh,6,32,32+y,32+w,40+y);for(let i=0;i<9;i++)L(g,'#0d0709',1.7,25+i*1.8,50+y,23+i*2.2+w*2,63);face(g,32+w,44+y,1.25,m==1?1:.45,c,-1)}),sh,dk,'#cbb98f');
-// El Largo: altísimo, quieto, sonríe. Su brazo derecho es un cañón de hueso
-S.shrimp=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#e0cdbb':'#8f8078',s=w*2,t=w*1.5;
-  L(g,dk,4,30,38,26-s,50,27-s,62);L(g,dk,4,34,38,37+s,50,36+s,62);L(g,sh,2,29,40,25-s,50);
-  L(g,sh,3,27,22,18,36,17-s,50);hand(g,17-s,50,c,1.1,-1);E(g,dk,32,30,7,12);E(g,sh,31,29,6,11);for(let i=0;i<6;i++)L(g,i%2?dk:c,1.4,26,22+i*3,31,24+i*3,37,22+i*3);E(g,bl,32,37,4,5);L(g,bl,1.5,32,40,31+w,50);
-  if(m==1){L(g,sh,5,37,22,46,28);E(g,'#cbb98f',48,29,6);E(g,'#120508',48,29,4);E(g,EY,48,29,2.5);for(let i=0;i<7;i++)L(g,'#cbb98f',1.6,48+Math.cos(i*.9)*5,29+Math.sin(i*.9)*5,48+Math.cos(i*.9)*11,29+Math.sin(i*.9)*11)}else{L(g,sh,3,37,22,45,36,46+s,48);L(g,'#cbb98f',3,46+s,46,47+s,60);L(g,bl,1.5,44+s,46,45+s,56)}
-  L(g,sh,4,32,20,32+t,14);const x=32+t;E(g,c,x,9,6,9);E(g,sh,x+3,10,3,7);for(const f of[-1,1]){E(g,'#080305',x+f*2.6,7,2,3);L(g,'#120609',1.2,x+f*2.8,8,x+f*3,17);g.fillStyle=EY;g.fillRect(Math.round(x+f*2.6)-1,6,1,2)}
-  L(g,'#080305',m==1?5:3,x-4,12,x-2,14,x+2,14,x+4,12);for(let i=0;i<5;i++)L(g,'#d8c79c',.9,x-3+i*1.6,12.5,x-3+i*1.6,15)}),sh,dk,'#cbb98f');
-// La Congregación: la tripulación, fundida en una sola columna que grita
-S.anem=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#e0b8a4':'#8a6a62',o=m==1?1:.35+w*.35;P(g,'#3a1d20',10,62,17,34,22,14,42,12,48,34,54,62);P(g,'#5a3533',12,62,20,34,25,15,36,14,38,62);
-  for(let i=0;i<6;i++){const f=i%2?1:-1,x=32+f*(9+i*1.5),y=16+i*6;L(g,sh,3,x,y,x+f*8,y-6-w*2+i);hand(g,x+f*8,y-6-w*2+i,c,.7)}
-  for(let i=0;i<8;i++)L(g,i%2?bl:'#4d0a10',2,16+i*5,24+i%3*8,17+i*5,58);face(g,31,17,1.3,m==1?1:o,c);face(g,22,34,.95,o,'#977a70');face(g,41,33,1,1-o*.6,'#7c5d58');face(g,31,46,1.1,o,'#8a6a62');face(g,46,51,.8,1,'#6f504e');face(g,17,52,.8,.7,'#7c5d58');if(m==1)E(g,'#857f45',31,22,4,5)}),'#5a3533','#3a1d20','#cbb98f');
-// Velo: cabeza flotante con el pelo mojado y lo que le quedó colgando del cuello
-S.urchin=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#ecd8ca':'#c2b3a8';for(let i=0;i<8;i++)L(g,i%3?bl:'#4d0a10',2.4,28+i,30,26+i*1.6+w*2,42,22+i*2.6-w*3,50+i%3*5);for(let i=0;i<6;i++)E(g,'#cbb98f',32+Math.sin(i+w)*2,32+i*4,2.4-i*.2,1.5);
-  E(g,'#0d0709',32,17,15,15);for(let i=0;i<14;i++)L(g,'#0d0709',2.4,18+i*2.1,14,14+i*2.7+(w?2:-2),34+i%4*5);face(g,32,20,1.55,m==1?1.2:.25+w*.2,c);for(let i=0;i<6;i++)L(g,'#0d0709',1.8,25+i*2.8,6,22+i*3.8,17+i%2*9)}),'#7c0d13','#241519','#cbb98f');
+// Reptante: torso doblado al revés, costillar abierto como una mandíbula y dos cabezas que comparten cuello
+S.crab=pack((w,m)=>sprite(64,64,g=>{const y=m==1?-3:m==2?5:w*2,c=m==2?'#d9b6a6':sk,op=m==1?7:2+w*2;
+  for(const f of[-1,1])for(let i=0;i<3;i++){const k=(i+w+(f>0))%2*5,q=[c,sh,'#7b6560'][i];L(g,q,5-i,32+f*9,32+y,32+f*(16+i*5),15-i*4+k+y,32+f*(24+i*2),38-i*3,32+f*(16+i*6),60-k);E(g,q,32+f*(16+i*5),15-i*4+k+y,3);hand(g,32+f*(16+i*6),58-k,q,.9,-.7);L(g,bl,1.2,32+f*(17+i*5),19-i*4+k,32+f*(23+i*2),36)}
+  E(g,'#2a070b',32,28+y,15,10);for(let i=0;i<7;i++){const x=20+i*4;P(g,'#cbb98f',x-1.5,30+y,x+1.5,30+y,x+(i-3)*1.2,14+y-op+Math.abs(i-3)*2)}for(let i=0;i<5;i++)L(g,i%2?bl:'#a5141a',1.6,24+i*4,28+y,22+i*5,21+y-op/2);E(g,'#5a1218',32,32+y,14,6);
+  for(let i=0;i<7;i++)L(g,i%2?bl:'#4d0a10',1.6,24+i*2.6,36+y,22+i*3.2+w,48+i%3*6);
+  L(g,sh,5,30,36+y,24-w,44+y);L(g,sh,5,34,36+y,42+w,42+y);for(let i=0;i<12;i++)L(g,'#0d0709',1.5,17+i*1.3,51+y,15+i*1.5+w*2,63);face(g,23-w,46+y,1.25,m==1?1.1:.6,c,-1);face(g,43+w,43+y,.95,m==1?1:.2+w*.5,'#7c5d58',-1)}),sh,dk,'#cbb98f');
+// El Largo: la mandíbula le cuelga hasta el pecho y otra cara le crece en el hombro
+S.shrimp=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#e0cdbb':'#8f8078',s=w*2,t=w*2-1,J=m==1?17:10+w*2;
+  for(const f of[-1,1]){L(g,dk,4,32+f*3,38,32+f*(8+s),46,32+f*4,54,32+f*(7+s),62);L(g,sh,1.5,32+f*3,39,32+f*(7+s),46)}
+  L(g,sh,3,26,23,14,30+s,20,41,12-s,51);hand(g,12-s,50,c,1.5,-1.2);L(g,'#7b6560',2,27,29,18,38,24,47+s,20,55);hand(g,20,54,'#7b6560',.8,-1);
+  E(g,dk,32,31,8,13);E(g,sh,31,30,7,12);E(g,'#2a070b',32,33,5,9);for(let i=0;i<6;i++){L(g,'#cbb98f',1.3,25,23+i*3,29,25+i*3);L(g,'#cbb98f',1.3,39,23+i*3,35,25+i*3)}for(let i=0;i<5;i++)L(g,i%2?bl:'#a5141a',1.8,29+i*1.5,36,27+i*2.4+w,46+i%2*6);
+  if(m==1){L(g,sh,5,37,22,46,28);E(g,'#cbb98f',48,29,6);E(g,'#120508',48,29,4);E(g,EY,48,29,2.5);for(let i=0;i<7;i++)L(g,'#cbb98f',1.6,48+Math.cos(i*.9)*5,29+Math.sin(i*.9)*5,48+Math.cos(i*.9)*11,29+Math.sin(i*.9)*11)}else{L(g,sh,3,37,22,48,31,45+s,45);P(g,'#cbb98f',43+s,43,48+s,43,47+s,62);L(g,bl,1.5,44+s,46,46+s,58)}
+  face(g,42,19,.75,1-w*.6,'#7c5d58');L(g,sh,4,32,21,32+t,13);const x=32+t;E(g,c,x,8,6.5,8);E(g,sh,x+3,8,3,6);for(let i=0;i<5;i++)L(g,'#0d0709',1.2,x-6+i,3+i%2*3,x-9+i,12+i*3);
+  for(const f of[-1,1]){E(g,'#080305',x+f*2.8,7,2.4,3.2);g.fillStyle=EY;g.fillRect(Math.round(x+f*2.8)-1,6,2,2)}
+  P(g,'#5d4a49',x-5,11,x+5,11,x+4,12+J,x-4,12+J);P(g,'#080305',x-3.5,11,x+3.5,11,x+2.5,10+J,x-2.5,10+J);for(let i=0;i<4;i++){P(g,'#d8c79c',x-3.5+i*2,11,x-1.8+i*2,11,x-2.6+i*2,15);P(g,'#d8c79c',x-2.8+i*1.6,10+J,x-1.4+i*1.6,10+J,x-2+i*1.6,7+J)}}),sh,dk,'#cbb98f');
+// La Congregación: la tripulación fundida; el vientre se abre para mirar
+S.anem=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#e0b8a4':'#8a6a62',o=m==1?1:.35+w*.35;P(g,'#3a1d20',5,63,14,34,20,12,44,10,51,34,59,63);P(g,'#5a3533',8,63,18,34,24,13,36,12,38,63);
+  for(let i=0;i<10;i++){const f=i%2?1:-1,x=32+f*(10+i),y=14+i*4.6,z=(i+w)%2*3;L(g,i%3?sh:'#7b6560',3,x,y,x+f*6,y-2-z,x+f*10,y-8-z);hand(g,x+f*10,y-8-z,c,.7)}
+  for(let i=0;i<10;i++)L(g,i%2?bl:'#4d0a10',2,13+i*4.4,22+i%3*8,12+i*4.8,60);face(g,31,15,1.35,m==1?1.2:o,c);face(g,20,32,.95,o,'#977a70');face(g,43,31,1,1-o*.6,'#7c5d58');face(g,15,52,.8,.9,'#7c5d58');face(g,50,51,.85,1,'#6f504e');
+  E(g,'#2a070b',32,45,9,12);for(let i=0;i<10;i++){const a=i*.628;P(g,'#cbb98f',32+Math.cos(a-.2)*9,45+Math.sin(a-.2)*12,32+Math.cos(a+.2)*9,45+Math.sin(a+.2)*12,32+Math.cos(a)*5,45+Math.sin(a)*7)}E(g,'#b8a88c',32,45,5,6);L(g,'#7c0d13',1,28,42,31,45);L(g,'#7c0d13',1,36,49,33,46);E(g,'#0a0305',32+w,45,2.4,4);g.fillStyle=EY;g.fillRect(31+w,44,2,2);if(m==1)E(g,'#857f45',31,21,5,6)}),'#5a3533','#3a1d20','#cbb98f');
+// Velo: el pelo son dedos y la cara se abre de la frente a la barbilla
+S.urchin=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#ecd8ca':'#b0a097',q=m==1?7:2+w*2;for(let i=0;i<10;i++)L(g,i%3?bl:'#a5141a',2.2,27+i,32,24+i*1.7+w*2,44,20+i*2.7-w*3,52+i%3*5);for(let i=0;i<7;i++)E(g,'#cbb98f',32+Math.sin(i+w)*3,33+i*4,2.6-i*.2,1.6);
+  E(g,'#0d0709',32,18,17,16);for(let i=0;i<12;i++){const f=i<6?-1:1,k=i%6,x=32+f*(8+k*2.6),y=8+k*4;L(g,k%2?'#5d4a49':'#0d0709',2,x,y,x+f*(5+w*2),y+8,x+f*(3-w*3),y+17);if(k%2)E(g,'#cbb98f',x+f*(3-w*3),y+17,1,1.6)}
+  E(g,'#2a070b',32,20,10,14);for(const f of[-1,1]){P(g,c,32+f*q*.6,6,32+f*8,8,32+f*12,20,32+f*7,32,32+f*q*.6,35,32+f*(q+1),20);E(g,'#0b0507',32+f*(q+5),17,2.6,3.6);L(g,'#1c0a0e',1.3,32+f*(q+5),20,32+f*(q+4),30);g.fillStyle=EY;g.fillRect(31+f*(q+5),16,2,2);for(let i=0;i<7;i++)P(g,'#d8c79c',32+f*(q+1),8+i*3.6,32+f*(q+1),10.6+i*3.6,32+f*(q-3),9.3+i*3.6)}}),'#7c0d13','#241519','#cbb98f');
+// El Mudo: no tiene cara. La boca la lleva en el pecho. Solo se mueve cuando nadie lo mira
+S.mudo=pack((w,m)=>sprite(64,64,g=>{const c=m==2?'#e6dccd':'#a39a90',a=m==1;
+  for(const f of[-1,1]){L(g,'#6f6660',4,32+f*3,44,32+f*(4+w*2),62)}P(g,'#6f6660',22,20,42,20,39,48,25,48);P(g,c,22,20,34,20,32,48,25,48);
+  E(g,'#2a070b',32,32,a?11:7,a?13:4+w*6);E(g,'#050203',32,32,a?9:5,a?11:3+w*5);for(let i=0;i<8;i++){const x=(a?23:26)+i*(a?2.6:1.7),h=a?9:3+w*4;P(g,'#d8c79c',x-1,32-h,x+1.4,32-h,x,32-h+4+i%2*2);P(g,'#d8c79c',x-1,32+h,x+1.4,32+h,x,32+h-4-i%2*2)}for(let i=0;i<4;i++)L(g,bl,1.4,27+i*3,38,26+i*3.4,50+i%2*6);
+  for(const f of[-1,1]){const q=f>0?c:'#857b74';if(a||w){L(g,q,4,32+f*10,21,32+f*22,14,32+f*(a?15:25),a?6:30);hand(g,32+f*(a?15:25),a?8:30,q,1.4,a?1:-1)}else{L(g,q,4,32+f*10,21,32+f*13,34,32+f*3,14);hand(g,32+f*3,13,q,1.1,1)}}
+  L(g,c,4,32,20,33+w*3,13);const x=33+w*3;E(g,c,x,8,6,8);E(g,'#6f6660',x+3,8,3,6);L(g,'#5d5350',1,x-3,6,x-1,7);L(g,'#5d5350',1,x+1,7,x+3,6);for(let i=0;i<3;i++)L(g,'#4d0a10',1,x-3+i*3,11,x-2+i*3,14)}),'#6f6660','#2a070b','#d8c79c');
 // La Matriarca: una cara enorme que se abre para enseñar las que lleva dentro
 const boss=(w,m)=>sprite(112,112,g=>{const y=w*2,c=m==2?'#e6c4b2':'#a08a80',q=m==1?9:3+w*2;
   for(const f of[-1,1])for(let i=0;i<5;i++){const k=(i+w)%2*5,x=56+f*(30+i*5),t=92-i*17-k;L(g,i%2?sh:'#7b6560',7-i*.6,56+f*18,70-i*5,56+f*(34+i*3),50-i*9+k,x,t);hand(g,x,t,i%2?sh:'#8f8078',1.5,i<2?-1:1)}
@@ -128,6 +139,16 @@ const dot=(c,c2)=>sprite(8,8,g=>{E(g,c,4,4,3.4);E(g,c2,3,3,1.5)},{flat:1});S.gib
 S.meat=[I(g=>{E(g,'#8c0f16',16,17,11,8);E(g,'#d32a26',13,14,5,4);E(g,'#ddd0b0',21,20,4,3)}),I(g=>{L(g,'#ddd0b0',5,6,24,25,8);E(g,'#ddd0b0',6,24,4);E(g,'#ddd0b0',25,8,4);E(g,'#a50f16',15,16,7,5)}),I(g=>{E(g,'#e8dcc0',16,16,8);E(g,'#a9c940',17,16,4);E(g,'#111',17,16,2);L(g,'#a50f16',4,9,18,2,27)})];
 // buzo que no llegó a la escotilla
 S.husk=sprite(64,48,g=>{E(g,'#5e080d',32,44,30,4);L(g,'#6b5a3a',10,26,40,44,40,58,43);L(g,'#6b5a3a',9,28,40,40,30,50,43);P(g,'#7d6a44',12,44,16,20,34,20,38,44);E(g,'#8c0f16',26,34,8,7);for(let i=0;i<3;i++)L(g,'#ddd0b0',2,20,30+i*4,32,31+i*4);L(g,'#6b5a3a',7,14,24,6,42);E(g,'#8a6a32',24,12,11);E(g,'#170a0c',25,13,7);E(g,'#ddd0b0',25,14,5);E(g,'#111',23,13,1.4);E(g,'#111',27,13,1.4)});
+// otras dos caras para los sustos
+S.faces=[S.scream,sprite(128,128,g=>{ // una boca llena de ojos, sin nada más en la cara
+  g.fillStyle='#040203';g.fillRect(0,0,128,128);E(g,'#6b4b45',64,60,56,70);E(g,'#8d6a60',56,56,46,64);for(let i=0;i<24;i++){const a=i*.262;L(g,'#4d2522',2,64+Math.cos(a)*56,66+Math.sin(a)*62,64+Math.cos(a)*36,66+Math.sin(a)*40)}
+  E(g,'#3d0a10',64,66,42,48);E(g,'#070204',64,66,37,43);const r=rng(5);for(let i=0;i<22;i++){const a=r()*6.3,d=Math.sqrt(r())*30,x=64+Math.cos(a)*d,y=66+Math.sin(a)*d*1.15,s=3+r()*5;E(g,'#cdbf9f',x,y,s,s);E(g,'#7c0d13',x,y,s*.6,s*.6);E(g,'#050203',x,y,s*.38,s*.38);g.fillStyle=EY;g.fillRect(x|0,y|0,2,2)}
+  for(let i=0;i<26;i++){const a=i*.2417,l=i%2?14:9;P(g,'#cbb98f',64+Math.cos(a-.09)*39,66+Math.sin(a-.09)*45,64+Math.cos(a+.09)*39,66+Math.sin(a+.09)*45,64+Math.cos(a)*(39-l),66+Math.sin(a)*(45-l))}}),
+ sprite(128,128,g=>{ // manos que asoman desde dentro de una garganta
+  g.fillStyle='#040203';g.fillRect(0,0,128,128);E(g,'#4d0a10',64,64,66,66);for(let i=0;i<6;i++)E(g,i%2?'#2a070b':'#5e080d',64,66,58-i*8,58-i*8);E(g,'#030102',64,68,18,18);face(g,64,66,1.9,1.1,'#8f7a70');
+  for(let i=0;i<11;i++){const a=i*.571+.2,x=64+Math.cos(a)*46,y=64+Math.sin(a)*46,c=i%2?'#8f8078':'#6f5c55';L(g,c,8,64+Math.cos(a)*22,66+Math.sin(a)*22,x,y);E(g,c,x,y,8,8);for(let k=-2;k<3;k++){const b=a+k*.33;L(g,c,4,x,y,x+Math.cos(b)*13,y+Math.sin(b)*13,x+Math.cos(b-.1*k)*21,y+Math.sin(b-.1*k)*21);E(g,'#cbb98f',x+Math.cos(b-.1*k)*21,y+Math.sin(b-.1*k)*21,2)}L(g,'#7c0d13',2,x,y,64+Math.cos(a)*24,64+Math.sin(a)*24)}})];
+// huella de mano ensangrentada contra el visor
+S.print=sprite(48,56,g=>{E(g,'#7c0d13',24,38,12,12);for(let i=0;i<4;i++){L(g,'#7c0d13',5,16+i*5.4,32,10+i*8.6,8+Math.abs(i-1.5)*4);E(g,'#a50f16',10+i*8.6,8+Math.abs(i-1.5)*4,3,3.6)}L(g,'#7c0d13',5,33,40,43,30);for(let i=0;i<4;i++)L(g,'#7c0d13',1.6,15+i*6,46,15+i*6,52+i%2*4)},{flat:1});
 /* ---------- armas en primera persona ---------- */
 const glove=(g,x,y,f)=>{g.save();g.translate(x,y);g.scale(f,1);P(g,'#2f2523',-14,8,14,2,30,50,-4,56);P(g,'#43342f',-14,8,-4,4,10,54,-4,56);g.fillStyle='#4d0a10';g.save();g.rotate(-.25);g.fillRect(-14,16,34,8);g.restore();E(g,'#392c29',0,0,17,13);for(let i=0;i<4;i++)E(g,i&1?'#2f2523':'#43342f',-11+i*7,-8+Math.abs(i-1.5)*2,5,7);g.restore()};
 // metal negro manchado de sangre; cada arma tiene una copia casi negra para los apagones
