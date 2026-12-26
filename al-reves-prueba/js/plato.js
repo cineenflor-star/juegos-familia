@@ -79,7 +79,7 @@ R.final.q=async function(){const N=CARRERA[S.dur],b=paso();
   Object.keys(d).forEach(u=>{S.pos[u]+=d[u];v[u]=Math.round(d[u])});r.ok.forEach(u=>P(u).ok++);
   resultado(r,v,q.o[q.ok]);S.qi++;if(ult||meta().some(x=>x.v>=100))S.finfin=1;save();pushState(1);music('off');if(S.finfin){fx.redoble();await sleep(800)}else await sleep(150);tvSol(q,r,v,{metros:1});(r.ok.length?fx.bien:fx.mal)();await sleep(1100);tvCarrera(d);fx.corre();
   if(S.finfin)await sleep(2200);else if(Math.random()<.3){await comenta(r,q);await sleep(300)}else await sleep(1500)};
-{const g=ask;ask=function(o){const p=g(o),c=cur;if(o.k!=='op')return p;return p.then(a=>{ultAsk={t0:c.t0,dur:c.dur};return a})};let ultAsk=null;const h=pregunta;pregunta=async function(q,o){const r=await h(q,o);r.tiempo=ultAsk;return r}}
+{let ultAsk=null;envuelve('tvPregunta',c=>{if(c.k==='op')ultAsk={t0:c.t0,dur:c.dur}});const h=pregunta;pregunta=async function(q,o){const r=await h(q,o);r.tiempo=ultAsk;return r}}
 const cuenta=()=>{if(S.sc==='juego'&&S.ini&&S.plan[S.ri]&&S.plan[S.ri].r==='final'&&cur!==undefined){const e=$('#rot small');if(e)e.textContent='Pregunta '+Math.min(CARRERA[S.dur],S.qi+(cur||!S.finfin?1:0))+' de '+CARRERA[S.dur]}};
 envuelve('tvQ',cuenta);envuelve('tvCarrera',cuenta);
 /* ---------- preguntas: más nivel según avanza la noche, y se avisa cuando viene una difícil ---------- */
