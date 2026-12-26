@@ -6,7 +6,7 @@
 #suelo{background:radial-gradient(ellipse 60% 22% at 50% 100%,var(--f,#ffd98a),transparent);opacity:.32}
 body[data-luz=azul]{--f:#5fb4ff}body[data-luz=rojo]{--f:#ff5a3c}body[data-luz=verde]{--f:#5dff9f}body[data-luz=negro]{--f:#2b3f5c}body[data-luz=rojo] #focos i{animation-duration:2.6s}body[data-luz=verde] #focos i{animation-duration:3s}
 #fondo.suave{filter:none;background:linear-gradient(#071b26c4,#071b26de),url(img/fondo.webp) center/cover}
-#cab{background:linear-gradient(90deg,#06151ddd,#06151d66 30%,#06151d66 70%,#06151ddd);left:0;right:0;top:0;height:74px;padding:0 36px;border-bottom:4px solid var(--mostaza)}
+#cab{background:linear-gradient(90deg,#06151ddd,#06151d66 30%,#06151d66 70%,#06151ddd);left:-900px;right:-900px;top:-300px;height:374px;padding:300px 912px 0;border-bottom:4px solid var(--mostaza)}
 #rot{text-shadow:0 3px 0 #0008}#der{min-width:0}#dire{font:800 19px Figtree;letter-spacing:.06em;text-transform:uppercase;background:#c8102e;border-radius:6px;padding:5px 12px;display:flex;align-items:center;gap:8px;white-space:nowrap}#dire i{width:11px;height:11px;border-radius:50%;background:#fff;animation:vivo 1.4s infinite}@keyframes vivo{50%{opacity:.2}}
 #cen{top:92px;height:504px}
 /* panel de la pregunta */
@@ -54,8 +54,12 @@ body[data-luz=azul]{--f:#5fb4ff}body[data-luz=rojo]{--f:#ff5a3c}body[data-luz=ve
 @media (prefers-reduced-motion:reduce){#focos i,.pq::before{animation:none}}
 .pi{background:linear-gradient(#2a3f63,#16243f);border-radius:0;transform:skewX(-6deg);border-left:10px solid var(--eq,var(--mostaza));box-shadow:inset 0 3px 0 #fff3,inset 0 -3px 0 #0006}.pi:nth-child(even){background:linear-gradient(#34507d,#1c2e50)}.pi::before{content:"";position:absolute;left:0;right:26px;top:50%;height:5px;margin-top:-2px;background:repeating-linear-gradient(90deg,#fff7 0 46px,transparent 46px 92px)}.pi .c{transform:skewX(6deg);z-index:2}.pi .c b{background:#06151ddd;border-radius:6px;padding:3px 10px;border-bottom:3px solid var(--mostaza)}
 .pod.sale+div{animation:sale .5s 4.2s backwards}
-#entra{position:fixed;right:1.4vw;bottom:1.6vh;z-index:60;font:700 clamp(14px,1.15vw,24px) inherit;font-family:inherit;padding:.55em 1.1em;border:0;border-radius:99px;background:rgba(255,243,220,.92);color:#2a1208;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+#bmenu{top:5.6vh;right:5.6vw}
+#entra{position:fixed;right:5.6vw;top:15.5vh;z-index:60;font:700 clamp(14px,1.15vw,24px) inherit;font-family:inherit;padding:.55em 1.1em;border:0;border-radius:99px;background:rgba(255,243,220,.92);color:#2a1208;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 #entra[hidden]{display:none}
 /* modo ligero, solo si el ordenador va lento */
 .ligero #focos i,.ligero .pq::before{animation:none}.ligero #focos i{will-change:auto}.ligero #focos i:nth-child(even){display:none}
 .ligero .fila1 img,.ligero .fila2 img,.ligero .desf>img{filter:none}.ligero .cono{display:none}
+#stage.sala #globo{top:auto;bottom:8px;max-width:1040px}
+#portada .logo{font-size:min(8.6vw,17vh)}
+#der{padding-right:84px}
