@@ -1,0 +1,79 @@
+# Para niños: que las acierte quien conoce la serie o el juego. tema|nivel|pregunta|correcta|mal|mal|mal|dato
+jov|1|¿Qué lanza Spidey para moverse por la ciudad?|Telarañas|Bolas de nieve|Cuerdas|Rayos|
+jov|1|En «Spidey y su superequipo», ¿cómo se llama Spidey sin la máscara?|Peter|Bruno|Clark|Tony|
+jov|1|En «Spidey y su superequipo», ¿qué animal es TRACE-E, su robot?|Una araña|Un perro|Un gato|Un ratón|
+jov|1|¿Qué tiene Doc Ock en la espalda?|Brazos mecánicos|Alas|Un cohete|Una mochila|
+jov|1|¿De qué color es el Duende que molesta a Spidey?|Verde|Rosa|Azul|Amarillo|
+jov|1|¿Qué amiga de Spidey también lanza telarañas?|Ghost-Spider|Elsa|Peppa Pig|Vaiana|
+jov|1|¿A qué animal se parece Rhino, el malo fortachón de Spidey?|A un rinoceronte|A un pato|A un gato|A una tortuga|
+jov|1|En «Spidey y su superequipo», ¿qué superhéroe verde y enorme les echa una mano?|Hulk|Shrek|El Grinch|Yoshi|
+jov|1|¿De qué está hecho el Hombre de Arena?|De arena|De agua|De hielo|De chocolate|Lo sé, esta era para calentar.
+jov|1|¿Qué animal es Tippy-Toe, la amiga de Chica Ardilla?|Una ardilla|Una vaca|Un pez|Un loro|
+jov|1|¿Qué dice Pikachu todo el rato?|Pika, pika|Miau|Guau|Cuac|
+jov|1|¿De qué color es Pikachu?|Amarillo|Rojo|Azul|Verde|
+jov|1|¿Qué tiene Charmander en la punta de la cola?|Una llama|Una flor|Un lazo|Una estrella|
+jov|1|¿Qué lleva Bulbasaur en la espalda?|Un bulbo de planta|Una concha|Unas alas|Una mochila|
+jov|1|¿A qué animal se parece Squirtle?|A una tortuga|A un caballo|A un pájaro|A un ratón|
+jov|2|¿En qué se convierte Pikachu cuando evoluciona?|En Raichu|En Mewtwo|En Eevee|En Meowth|
+jov|2|¿Qué Pokémon del Team Rocket sabe hablar?|Meowth|Psyduck|Snorlax|Togepi|
+jov|2|¿Qué Pokémon puede evolucionar de muchas formas distintas?|Eevee|Pikachu|Onix|Magikarp|
+jov|2|¿Qué pez Pokémon que no vale para nada se convierte en Gyarados?|Magikarp|Goldeen|Staryu|Squirtle|
+jov|2|¿Qué Pokémon rosa y redondo canta y duerme a todo el mundo?|Jigglypuff|Pikachu|Charizard|Gengar|
+jov|1|¿De qué color es el traje de Lloyd en Ninjago?|Verde|Rosa|Naranja|Morado|
+jov|1|En Ninjago, ¿qué elemento controla Kai?|El fuego|El hielo|El agua|La tierra|
+jov|1|En Ninjago, ¿qué elemento controla Zane?|El hielo|El fuego|La tierra|El rayo|
+jov|2|En Ninjago, ¿qué elemento controla Cole?|La tierra|El agua|El hielo|El rayo|
+jov|2|En Ninjago, ¿qué ninja es en realidad un robot?|Zane|Kai|Jay|Cole|
+jov|2|En Ninjago, ¿quién es la hermana de Kai?|Nya|Pixal|Gwen|Mérida|
+jov|2|¿Cómo se llama el maestro de los ninjas de Ninjago?|Wu|Yoda|Splinter|Panda|
+jov|2|En Ninjago, ¿quién es el padre de Lloyd?|Garmadon|Wu|Kai|Zane|Las cenas de Navidad en esa casa tienen que ser tremendas.
+jov|2|En Ninjago, ¿cómo se llama el giro que hacen los ninjas al luchar?|Spinjitzu|Karate|Kamehameha|Tornado Kong|
+jov|1|En Ninjago, ¿de qué color va vestido Jay?|De azul|De rosa|De verde|De blanco|
+jov|1|¿De qué material son las piezas de LEGO?|De plástico|De cristal|De papel|De goma|
+jov|1|¿Qué duele muchísimo si lo pisas descalzo?|Una pieza de LEGO|Una alfombra|Un calcetín|Un cojín|Todos los padres de la sala acaban de asentir.
+jov|2|¿De qué país es LEGO?|Dinamarca|España|Japón|Brasil|
+jov|2|En «La LEGO película», ¿cómo se llama el obrero protagonista?|Emmet|Batman|Bob|Woody|
+jov|1|¿De qué color es la cabeza de los muñecos clásicos de LEGO?|Amarilla|Azul|Verde|Morada|
+jov|1|¿Qué poder tiene Elsa en «Frozen»?|Hacer hielo y nieve|Volar|Ser invisible|Leer la mente|
+jov|1|¿Qué animal es Sven, de «Frozen»?|Un reno|Un caballo|Un perro|Un oso|
+jov|1|¿De qué está hecho Olaf?|De nieve|De algodón|De azúcar|De arena|
+jov|1|En «Encanto», ¿de quién no se habla, no, no, no?|De Bruno|De Luisa|De Mirabel|De Antonio|
+jov|1|En «Encanto», ¿quién tiene muchísima fuerza?|Luisa|Mirabel|Isabela|Dolores|
+jov|2|En «Encanto», ¿quién es la única que no tiene un don?|Mirabel|Isabela|Luisa|Pepa|
+jov|2|En «Encanto», ¿con quién habla Antonio?|Con los animales|Con las plantas|Con los fantasmas|Con la luna|
+jov|1|¿Por dónde navega Vaiana?|Por el mar|Por un río helado|Por el espacio|Por el desierto|
+jov|2|¿Cómo se llama el semidiós tatuado de «Vaiana»?|Maui|Hércules|Olaf|Aladdín|
+jov|2|¿Qué animal es Heihei, el pasajero más torpe de «Vaiana»?|Un gallo|Un cerdo|Un perro|Un mono|
+jov|2|¿Qué tiene Maui que le sirve para transformarse?|Un anzuelo gigante|Una varita|Una espada|Un anillo|
+jov|1|¿De qué color es Stitch?|Azul|Rojo|Verde|Naranja|
+jov|2|¿Cómo se llama la niña que adopta a Stitch?|Lilo|Lola|Nani|Mérida|
+jov|3|¿Qué número de experimento es Stitch?|626|101|007|999|
+jov|1|En «Zootrópolis», ¿qué animal es Judy Hopps?|Una coneja|Una zorra|Una ardilla|Una osa|
+jov|1|En «Zootrópolis», ¿qué animal es Nick Wilde?|Un zorro|Un lobo|Un tigre|Un oso|
+jov|2|En «Zootrópolis», ¿en qué trabaja Judy Hopps?|Es policía|Es médica|Es bombera|Es cocinera|
+jov|2|En «Zootrópolis», ¿qué animal es Flash, el que lo hace todo despacísimo?|Un perezoso|Una tortuga|Un caracol|Un hipopótamo|Trabaja en una ventanilla. No digo más.
+jov|2|En «Zootrópolis 2», ¿qué animal es Gary?|Una serpiente|Un cocodrilo|Un camello|Una rana|
+jov|1|En «Del revés», ¿de qué color es Tristeza?|Azul|Rosa|Naranja|Blanca|
+jov|2|En «Del revés 2», ¿qué emoción nueva es de color naranja?|Ansiedad|Alegría|Asco|Miedo|
+jov|2|¿Cómo se llama la niña de «Del revés»?|Riley|Mirabel|Boo|Lilo|
+jov|2|En «Coco», ¿qué quiere ser Miguel?|Músico|Futbolista|Cocinero|Astronauta|
+jov|2|En «Red», ¿en qué se convierte Mei cuando se emociona?|En un panda rojo|En una loba|En una gata|En un dragón|
+jov|2|En «Luca», ¿qué es Luca cuando se moja?|Un monstruo marino|Un pez payaso|Un robot|Un fantasma|
+jov|2|En «Elemental», ¿de qué está hecho Nilo?|De agua|De fuego|De tierra|De aire|
+jov|2|En «Elemental», ¿de qué está hecha Candela?|De fuego|De agua|De hielo|De nubes|
+jov|1|¿Qué es Rayo McQueen?|Un coche de carreras|Un avión|Un tren|Un caballo|
+jov|1|¿De qué color es Sonic?|Azul|Rojo|Amarillo|Verde|
+jov|1|¿Qué es lo que mejor hace Sonic?|Correr|Dormir|Cocinar|Nadar|
+jov|1|¿Qué recoge Sonic por el camino?|Anillos|Setas|Plátanos|Caramelos|
+jov|1|¿Cuántas colas tiene Tails, el amigo de Sonic?|Dos|Una|Tres|Cinco|
+jov|2|¿De qué color es Knuckles?|Rojo|Azul|Verde|Negro|
+jov|2|¿Cómo se llama el malo del bigote enorme que persigue a Sonic?|Doctor Eggman|Bowser|Garmadon|Gru|Un bigote así merece respeto. Lo digo por experiencia.
+jov|2|¿Qué animal es Tails?|Un zorro|Un erizo|Un perro|Un lobo|
+jov|2|¿De qué color es Shadow, el rival de Sonic?|Negro y rojo|Rosa y blanco|Verde y azul|Todo amarillo|
+jov|2|¿De qué color es Amy, la amiga de Sonic?|Rosa|Verde|Gris|Negra|
+jov|1|¿Qué forma tiene un Tamagotchi?|De huevo|De cubo|De estrella|De plátano|
+jov|1|¿Qué es un Tamagotchi?|Una mascota virtual|Una comida japonesa|Un coche|Un pájaro de verdad|
+jov|1|¿Qué hay que darle a tu Tamagotchi para que no llore de hambre?|De comer|Un libro|Gasolina|Dinero|
+jov|1|¿Qué hay que limpiarle al Tamagotchi de vez en cuando?|La caca|Las gafas|Los zapatos|El coche|Y a la abuela le tocaba cuidarlo en horario de colegio.
+jov|2|¿De qué país viene el Tamagotchi?|Japón|Francia|México|Italia|
+jov|2|¿Cuántos botones tiene el Tamagotchi clásico?|Tres|Uno|Diez|Seis|

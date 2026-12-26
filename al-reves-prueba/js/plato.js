@@ -38,7 +38,7 @@ envuelve('deltas',(r,d)=>{Object.keys(d).forEach(u=>{const e=jE(u),p=P(u);if(!e|
 envuelve('tvRobo',(a,b)=>{amb('rojo');fx.robo();destello('#ffb02e');const h=cen.querySelector('.quien');if(h&&b)h.innerHTML=av(a)+'<div class="monedas">'+'<i></i>'.repeat(8)+'</div>'+av(b)});
 envuelve('tvBoom',()=>{destello('#fff');amb('rojo');chispas(60,950,330,['#ff8a3c','#e4432d','#ffd45e','#e8c48a'])});
 envuelve('cut',()=>{clase('cine',0);clase('sus',0)});envuelve('tvOlla',()=>amb('rojo'));envuelve('tvTabla',()=>amb('oro'));envuelve('tvCarrera',()=>amb('oro'));envuelve('tvMsg',()=>amb('azul'));envuelve('tvNorma',()=>{amb('rojo');destello('#ff5a3c')});envuelve('tv123',()=>destello('#ffd45e'));envuelve('tvLobby',()=>amb('oro'));
-const ICO={calenta:'🔥',dedo:'⚡',robo:'💰',reves:'🙃',mayoria:'🗳️',olla:'🍲',faenas:'😈',apuesta:'🎲',temas:'📜',vf:'🤥',final:'🏁'};
+const ICO={calenta:'🔥',dedo:'⚡',robo:'💰',reves:'🙃',mayoria:'🗳️',olla:'🍲',faenas:'😈',apuesta:'🎲',temas:'📜',elige:'🐢',vf:'🤥',final:'🏁',ojo:'👀',sacos:'🎒'};
 envuelve('tvRonda',r=>{amb('oro');destello('#ffd45e');const b=cen.querySelector('.ban');b.classList.add('rda');b.insertAdjacentHTML('afterbegin','<div class="nr"><span>'+ICO[r]+'</span></div>');chispas(40,950,250,ORO)});
 envuelve('tvPodio',()=>{amb('oro');cen.querySelector('.pod').classList.add('sale');const g=$('#rot').textContent;$('#rot').textContent='';setTimeout(()=>{if(S&&S.sc==='fin'&&cen.querySelector('.pod'))$('#rot').textContent=g},3300/VEL);document.querySelectorAll('.conf').forEach(e=>e.remove());setTimeout(()=>{if(S&&S.sc==='fin'){confeti(130);destello('#ffd45e');chispas(60,950,260,ORO)}},3300/VEL)});
 /* ---------- cabecera y desfile ---------- */
@@ -86,8 +86,11 @@ envuelve('tvQ',cuenta);envuelve('tvCarrera',cuenta);
 // preguntas que se destripan entre sí: nunca las dos en la misma partida
 const PAR={q110:'q384',q384:'q110',q145:'q355',q355:'q145',m12:'m28',m28:'m12'};
 {const g=toma;toma=function(l,f){const u=new Set(S.us),ok=l.filter(q=>!(PAR[q.id]&&u.has(PAR[q.id])));return g(ok.length?ok:l,f)}}
-pickQ=function(o){o=o||{};const pr=S.ri/Math.max(1,S.plan.length-1),r=Math.random(),cal=(S.plan[S.ri]||{}).r==='calenta',n=o.n||(cal?(r<.75?1:2):r<.32-pr*.16?1:r<.85-pr*.13?2:3);
-  const q=toma(DATOS.q,q=>(!o.t||q.t===o.t)&&(!o.f||o.f(q))&&(o.t||q.t!==S.lt)&&q.n===n)||0;S.lt=q.t;
+// la mezcla se reparte con una bolsa de diez, no al azar: en cada decena salen dos de peques y el resto entre fáciles, medias y difíciles
+const BOLSAS=['KKFFFMMMMD','KKFFMMMMDD','KKFMMMMDDD'],DINO=/dinoflagelad|zooxantel/i;
+function queToca(){const pr=S.ri/Math.max(1,S.plan.length-1);if(!S.bag||!S.bag.length){let b;for(let i=0;i<30;i++){b=shuffle([...BOLSAS[pr<.3?0:pr<.7?1:2]]);if(!/KK|DD|FFF/.test((S.lc||'')+b.join('')))break}S.bag=b}return S.lc=S.bag.shift()}
+pickQ=function(o){o=o||{};let c=o.n?'':o.t?(o.t==='jov'?'':rnd([...'FFMMMMD'])):queToca(),n=o.n||{F:1,K:1,M:2,D:3}[c]||0;
+  const q=toma(DATOS.q,q=>(!o.t||q.t===o.t)&&(!o.f||o.f(q))&&(o.t||q.t!==S.lt)&&(!n||q.n===n)&&(o.t||o.n||(c==='K')===(q.t==='jov'))&&!(DINO.test(q.es.q)&&S.dino))||0;S.lt=q.t;if(DINO.test(q.es.q))S.dino=1;
   const t=tx(q),ix=shuffle([0,1,2,3]),ok=ix.indexOf(q.c),hide={};jug().forEach(p=>{if(p.pk)hide[p.u]=rnd([0,1,2,3].filter(i=>i!==ok))});
   return{id:q.id,t:q.t,n:q.n,q:t.q,o:ix.map(i=>t.o[i]),ok,d:t.d,hide}};
 {const g=pregunta;pregunta=async function(q,o){if(q.n===3&&!(o&&(o.md||o.sub||o.doble||o.fx))&&Math.random()<.38){amb('rojo');tvMsg('¡Pregunta difícil!',tr('t')[q.t]);const b=cen.querySelector('.tpo');if(b)b.remove();destello('#ff5a3c');fx.pum();await di('dificil')}fx.barre();return g(q,o)}}
@@ -106,11 +109,24 @@ comenta=async function(r){const n=r.ok.length+r.ko.length+r.no.length,x=Math.ran
 {const g=comenta;comenta=function(r,q){if(q&&q.n===3&&r.ok.length&&(r.ok.length===1||r.ok.length<=(r.ko.length+r.no.length)/2)&&Math.random()<.5){tvFoco(r.ok[0]);return di(nomv(r.ok[0]),'dificil_bien')}return g(r,q)}}
 // de cada clave solo se turnan las frases que ya tienen voz
 if(typeof FALTAN!=='undefined'){const f=new Set(FALTAN),g=GUION.es;linea=function(k){const l=g[k];if(!l)return null;let b=bolsa[k];if(!b||!b.length){const o=l.map((_,i)=>i),v=o.filter(i=>!f.has(k+'_'+i));b=bolsa[k]=shuffle(v.length?v:o)}const i=b.pop();return[k+'_'+i,l[i]]}}
-TEMAS.push('ser','art','tec');
+TEMAS.push('ser','art','tec','jov','jue');
+/* ---------- las dos pruebas de elegir tema: manda el último (elige) y manda la mayoría (temas) ----------
+   Último: quien menos puntos lleva entre los que están conectados; por equipos, alguien del equipo que va peor. Los empates los rompe el azar. */
+const cuatro=()=>{const l=shuffle(TEMAS.filter(t=>t!=='jov'&&t!=='jue')).slice(0,3).concat(rnd(['jov','jov','jue']));return shuffle(l)};
+function colista(){let l=jug().filter(p=>p.u!==BOT&&alive(p.u));if(!l.length)l=jug();if(S.modo==='eq'){const t=teams().filter(t=>t.m.some(p=>l.includes(p))),mn=Math.min(...t.map(x=>x.p)),e=rnd(t.filter(x=>x.p===mn));if(e)return rnd(e.m.filter(p=>l.includes(p)))}const mn=Math.min(...l.map(p=>p.p));return rnd(l.filter(p=>p.p===mn))}
+const rotulo=(t,s)=>{const e=cen.querySelector('.ban');if(e){e.querySelector('h1').innerHTML=t;const p=e.querySelector('p');if(p)p.textContent=s;else e.insertAdjacentHTML('beforeend','<p>'+esc(s)+'</p>')}};
+const PROPINA=[50,30,10];
+R.elige={async q(){const p=colista(),o=cuatro(),eq=S.modo==='eq';music('piensa');tvTemas(o);amb('oro');rotulo('Elige '+esc(p.n),jug().length<2?'El tema lo pones tú':eq?'Su equipo va el último':'Va en último lugar');const h=cen.querySelector('.ban h1');h.insertAdjacentHTML('afterbegin',av(p.u));h.classList.add('eli');tvFoco(p.u);
+  await di(nomv(p.u),'elige_va');const a=await ask({k:'btn',who:[p.u],ti:tr('melige'),o:o.map(t=>tr('t')[t]),secs:10}),x=a[p.u],t=o[x?x.v:Math.floor(Math.random()*4)];
+  tvTemas(o,null,t);rotulo(esc(tr('t')[t]),x?'Lo ha elegido '+p.n:'Se acabó el tiempo: decide el azar');fx.zas();chispas(24,950,300,ORO);if(x&&Math.random()<.45)await di('elige_ya');else await sleep(1300);
+  const q=pickQ({t}),r=await pregunta(q);await cierra(q,r,anota(r,100,PROPINA))}};
+R.temas={async q(){const o=cuatro();music('piensa');tvTemas(o);rotulo(esc(tr('votad')),'Gana la mayoría');await di('temas_va');const a=await ask({k:'btn',who:cont(),ti:tr('mtema'),o:o.map(t=>tr('t')[t]),secs:10});
+  const n=o.map((_,i)=>Object.values(a).filter(x=>x.v===i).length),mx=Math.max(...n),g=n.map((x,i)=>x===mx?i:-1).filter(i=>i>=0),t=o[rnd(g)];tvTemas(o,n,t);rotulo(esc(tr('t')[t]),!mx?'Nadie ha votado: decide el azar':g.length>1?'Empate a votos: decide el azar':mx===1?'Gana con un voto':'Gana con '+mx+' votos');fx.zas();chispas(24,950,300,ORO);await sleep(1700);
+  const q=pickQ({t}),r=await pregunta(q);await cierra(q,r,anota(r,100,PROPINA))}};
 /* ---------- plan de la noche sin ronda de canciones ---------- */
-Object.assign(PLAN,{5:[['calenta',45],['robo',45],['dedo',50],['faenas',50],['final',100]],
- 30:[['calenta',140],['dedo',160],['robo',150],['vf',105],['reves',185],['mayoria',90],['olla',105],['temas',145],['robo',105],['faenas',180],['final',180]],
- 50:[['calenta',210],['robo',210],['dedo',220],['vf',150],['temas',210],['reves',240],['mayoria',150],['olla',170],['robo',170],['dedo',170],['apuesta',200],['faenas',240],['final',215]]});
+Object.assign(PLAN,{5:[['calenta',40],['robo',40],['elige',40],['dedo',45],['final',100]],
+ 30:[['calenta',130],['dedo',145],['robo',130],['vf',90],['elige',130],['reves',165],['temas',130],['mayoria',80],['olla',100],['robo',95],['faenas',165],['final',180]],
+ 50:[['calenta',200],['robo',200],['dedo',205],['vf',140],['elige',190],['reves',225],['temas',190],['mayoria',145],['olla',160],['robo',160],['dedo',160],['apuesta',185],['faenas',225],['final',215]]});
 // el mando nuevo no ofrece poner canciones
 const urlMando=window.urlMando=()=>{const b=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'mando.html?sala='+S.room+['relay','mq'].map(k=>QS.has(k)?'&'+k+'='+encodeURIComponent(QS.get(k)):'').join('');return b+'#k='+S.key};
 qrSvg=function(){const q=qrcode(0,'M');q.addData(urlMando());q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})};

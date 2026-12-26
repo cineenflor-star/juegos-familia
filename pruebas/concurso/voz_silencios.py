@@ -28,6 +28,7 @@ def uno(f):
     x=lee(S+f);y=aprieta(x)
     r=subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(R),'-ac','1','-i','-','-af',f'{FI}adelay=40,apad=pad_dur=0.08','-b:a','64k',O+'/'+f],input=y.tobytes(),capture_output=True);return len(x)/R,len(y)/R/T
 FI=''
-fs=[f for f in sorted(os.listdir(S)) if hash(f)%1==0][int(sys.argv[3])::2]
+# solo lo nuevo o lo regrabado
+fs=[f for f in sorted(os.listdir(S)) if not os.path.exists(O+'/'+f) or os.path.getmtime(S+f)>os.path.getmtime(O+'/'+f)][int(sys.argv[3])::int(sys.argv[4]) if len(sys.argv)>4 else 2]
 with ThreadPoolExecutor(4) as p:d=list(p.map(uno,fs))
 print(FI,len(d),'antes',round(sum(a for a,_ in d)),'s, ahora',round(sum(b for _,b in d)),'s')

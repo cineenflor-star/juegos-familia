@@ -27,7 +27,7 @@ def recorta(x,r):
 if __name__=='__main__':
     m=sys.argv[1]
     if m=='crea':
-        import soundfile as sf;n=sys.argv[3];PP,NP=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (0,1);sys.argv=['x'];exec(open('/tmp/w/qb.py').read().split("if __name__")[0]);O=f'/tmp/w/raw_{n}';os.makedirs(O,exist_ok=True);torch.set_num_threads(4//NP);mod=globals()['m'];p=voz(n)
+        import soundfile as sf;n=sys.argv[3];PP,NP=(int(sys.argv[4]),int(sys.argv[5])) if len(sys.argv)>5 else (0,1);sys.argv=['x'];exec(open('/tmp/w/qb.py').read().split("if __name__")[0]);O=f'/tmp/w/raw_{n}';os.makedirs(O,exist_ok=True);torch.set_num_threads(4//NP);mod=globals()['m'];p=voz(n,os.environ['REFTXT']) if os.environ.get('REFTXT') else voz(n)
         L=[x for x in lista('es')[PP::NP] if not os.path.exists(f'{O}/{x[2]}.wav')];g=[x for x in L if not re.match(r'(q|v|m)\d',x[0])];q=[x for x in L if x not in g]
         B=[]
         for l in (g,q):

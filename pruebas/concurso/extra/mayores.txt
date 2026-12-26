@@ -1,0 +1,131 @@
+# tema|nivel|pregunta|correcta|mal|mal|mal|dato
+dep|2|¿En qué deporte se barre el hielo con escobas?|En el curling|En el hockey|En el luge|En el patinaje|El único deporte que mi madre aprobaría.
+dep|3|¿Qué dos pruebas combina el biatlón de invierno?|Esquí de fondo y tiro|Patinaje y salto|Trineo y carrera|Esquí alpino y natación|
+dep|3|¿Qué tres armas hay en la esgrima olímpica?|Florete, espada y sable|Daga, espada y lanza|Florete, puñal y sable|Espada, katana y lanza|
+dep|2|¿Con qué se golpea el volante en el bádminton?|Con una raqueta|Con la mano|Con un palo|Con el pie|
+dep|2|¿En qué deporte se marca «gol» dentro del agua?|En el waterpolo|En el surf|En el remo|En la vela|
+dep|3|¿Cuántos jugadores tiene en el agua un equipo de waterpolo, con portero?|Siete|Once|Cinco|Nueve|
+dep|2|¿Qué deporte vasco se juega contra un frontón?|La pelota vasca|El pádel|El tenis de mesa|El balonmano|
+dep|3|¿Cómo se llama la cesta curva con la que se juega a la modalidad más rápida de la pelota vasca?|Chistera|Raqueta|Boina|Makila|
+dep|2|En el sumo, ¿qué le pasa al luchador que se sale del círculo?|Que pierde|Que gana|Que descansa|Que repite|Reglamento claro: si te sales, a casa.
+dep|3|¿Cómo se llama el ring donde se lucha al sumo?|Dohyo|Tatami|Dojo|Kimono|
+dep|2|¿Qué se intenta en la halterofilia?|Levantar una barra con pesas|Correr con pesas|Lanzar un peso|Arrastrar un trineo|
+dep|3|¿En qué deporte se compite sobre el «potro con arcos»?|En gimnasia artística|En hípica|En atletismo|En tiro con arco|
+dep|3|¿Qué deporte se juega a caballo, con mazos y una bola?|El polo|El críquet|La doma|El croquet|
+dep|3|¿Qué deporte tiene «wickets» y partidos que pueden durar cinco días?|El críquet|El béisbol|El rugby|El golf|Cinco días. Como algunas bodas.
+dep|2|¿En qué deporte se suben paredes con pies de gato?|En la escalada|En el parkour|En el esquí|En la espeleología|
+dep|2|¿Qué se lanza en el deporte escocés del «caber toss»?|Un tronco|Un queso|Una gaita|Una oveja|
+dep|3|¿Qué deporte olímpico tiene una prueba llamada «skeet»?|El tiro al plato|El skateboard|La vela|El remo|
+dep|2|En orientación, ¿qué dos cosas necesitas para encontrar el camino?|Mapa y brújula|Casco y cuerda|Bici y casco|Silbato y remo|
+dep|3|¿Cuántos remeros lleva un «ocho» de remo, sin contar al timonel?|Ocho|Siete|Nueve|Diez|
+nat|3|Los dinoflagelados se mueven gracias a unos «látigos». ¿Cuántos flagelos tienen?|Dos|Uno|Cuatro|Ocho|Uno para avanzar y otro para girar. Mejor que algunos conductores.
+nat|3|¿Qué forma tiene el movimiento que dio nombre a los dinoflagelados?|Un giro, como un remolino|Un zigzag|Un salto|Una línea recta|Del griego «dinos», remolino. Nada que ver con dinosaurios.
+nat|3|¿De qué están hechas las placas de los dinoflagelados con armadura?|De celulosa|De sílice|De calcio|De quitina|
+nat|3|¿Qué dinoflagelado hace brillar el mar por la noche?|Noctiluca|Euglena|Paramecio|Ameba|
+nat|3|¿Cómo se llama la armadura que cubre a algunos dinoflagelados?|Teca|Frústula|Concha|Cutícula|Las frústulas son de las diatomeas. No me las confundas, que se ofenden.
+nat|3|¿Con qué animales viven asociados los dinoflagelados llamados zooxantelas?|Con los corales|Con las ballenas|Con los cangrejos|Con las gaviotas|
+nat|3|¿Qué fenómeno marino suelen provocar los dinoflagelados cuando se multiplican sin control?|Una marea roja|Un tsunami|Una marea viva|Un huracán|
+nat|3|¿Qué toxina paralizante producen algunos dinoflagelados y se acumula en los mejillones?|Saxitoxina|Botulina|Cafeína|Estricnina|
+nat|2|¿Qué célula de la sangre transporta el oxígeno?|El glóbulo rojo|El glóbulo blanco|La plaqueta|La neurona|
+nat|2|¿Qué órgano filtra la sangre y fabrica la orina?|El riñón|El hígado|El bazo|El pulmón|
+nat|2|¿Qué fuerza hace que las cosas caigan al suelo?|La gravedad|El magnetismo|La fricción|La inercia|
+nat|2|¿Qué científico contó que una manzana le hizo pensar en la gravedad?|Isaac Newton|Albert Einstein|Galileo Galilei|Charles Darwin|
+nat|2|¿Quién explicó la evolución por selección natural en «El origen de las especies»?|Charles Darwin|Louis Pasteur|Gregor Mendel|Isaac Newton|
+nat|2|¿Cuál es el planeta más alejado del Sol?|Neptuno|Urano|Saturno|Marte|Plutón ha dejado de coger el teléfono.
+nat|2|¿Con qué estudió Mendel la herencia genética?|Con guisantes|Con ratones|Con moscas|Con rosas|
+nat|3|¿Qué parte de la célula se conoce como su «central de energía»?|La mitocondria|El núcleo|El ribosoma|La membrana|
+nat|3|¿Qué partícula del átomo tiene carga negativa?|El electrón|El protón|El neutrón|El fotón|
+nat|3|¿Cuál es el símbolo químico del potasio?|K|P|Po|Pt|
+nat|2|¿Qué se mide con la escala de Richter?|Los terremotos|El viento|La lluvia|El ruido|
+nat|2|¿Qué estado de la materia tiene el hielo?|Sólido|Líquido|Gaseoso|Plasma|
+nat|3|¿Qué capa de la atmósfera contiene la mayor parte del ozono?|La estratosfera|La troposfera|La mesosfera|La exosfera|
+nat|2|¿Qué gas toman las plantas del aire para hacer la fotosíntesis?|Dióxido de carbono|Oxígeno|Nitrógeno|Helio|
+nat|2|¿Qué animal es el pariente vivo más cercano al ser humano, junto con el bonobo?|El chimpancé|El orangután|El gorila|El babuino|En mi familia hay ramas más cercanas todavía.
+nat|3|¿Qué matemática escribió en el siglo diecinueve el que se considera primer programa de ordenador?|Ada Lovelace|Marie Curie|Rosalind Franklin|Hipatia|
+nat|3|¿Qué científica hizo la famosa «fotografía 51», clave para conocer la forma del ADN?|Rosalind Franklin|Marie Curie|Jane Goodall|Lise Meitner|
+nat|2|¿Con qué animales convivió Jane Goodall para estudiarlos?|Con chimpancés|Con lobos|Con leones|Con delfines|
+nat|2|¿Qué estudia un entomólogo?|Los insectos|Los fósiles|Las setas|Las estrellas|
+nat|2|¿Cuántas cámaras tiene el corazón humano?|Cuatro|Dos|Tres|Seis|
+art|2|¿Quién escribió «La Celestina»?|Fernando de Rojas|Lope de Vega|Garcilaso de la Vega|Francisco de Quevedo|
+art|2|¿Quién escribió «La vida es sueño»?|Calderón de la Barca|Miguel de Cervantes|Benito Pérez Galdós|Pío Baroja|
+art|3|¿Quién escribió «Fuenteovejuna»?|Lope de Vega|Tirso de Molina|Calderón de la Barca|José Zorrilla|
+art|2|¿Quién mató al Comendador, según todo el pueblo?|Fuenteovejuna|Sancho Panza|Don Juan|El Cid|
+art|3|¿Quién escribió «La Regenta»?|Leopoldo Alas «Clarín»|Benito Pérez Galdós|Juan Valera|Emilia Pardo Bazán|
+art|3|¿Quién escribió «Fortunata y Jacinta»?|Benito Pérez Galdós|Pío Baroja|Miguel de Unamuno|Azorín|
+art|2|¿Quién escribió «Frankenstein»?|Mary Shelley|Bram Stoker|Edgar Allan Poe|Jane Austen|Con dieciocho años. A esa edad yo aún no sabía sonar.
+art|2|¿Quién escribió «Orgullo y prejuicio»?|Jane Austen|Virginia Woolf|Charlotte Brontë|Agatha Christie|
+art|3|¿Quién escribió «Crimen y castigo»?|Dostoyevski|Tolstói|Chéjov|Gógol|
+art|3|¿Quién escribió «Guerra y paz»?|Tolstói|Dostoyevski|Pushkin|Nabokov|Por el grosor, también sirve de arma.
+art|2|¿Quién escribió «1984», donde vigila el Gran Hermano?|George Orwell|Aldous Huxley|Ray Bradbury|H. G. Wells|
+art|2|¿Quién escribió «La Odisea»?|Homero|Virgilio|Sófocles|Platón|
+art|2|¿A qué isla tarda diez años en volver Ulises?|A Ítaca|A Creta|A Rodas|A Sicilia|Y eso que salió a por tabaco. No, perdón, a por Troya.
+art|2|¿Qué animal persigue el capitán Ahab en «Moby Dick»?|Una ballena|Un tiburón|Un oso|Un lobo|
+art|3|¿Quién escribió «Rayuela»?|Julio Cortázar|Jorge Luis Borges|Mario Vargas Llosa|Octavio Paz|
+art|3|¿Quién escribió «La ciudad y los perros»?|Mario Vargas Llosa|Gabriel García Márquez|Isabel Allende|Juan Rulfo|
+art|2|¿Quién escribió «La casa de los espíritus»?|Isabel Allende|Laura Esquivel|Gabriela Mistral|Almudena Grandes|
+art|2|¿En qué pueblo inventado ocurre «Cien años de soledad»?|Macondo|Comala|Hogwarts|Vetusta|
+art|3|¿Quién escribió «Pedro Páramo»?|Juan Rulfo|Carlos Fuentes|Octavio Paz|Julio Cortázar|
+art|2|¿Quién escribió «La sombra del viento»?|Carlos Ruiz Zafón|Arturo Pérez-Reverte|Javier Marías|Eduardo Mendoza|
+art|2|¿Quién creó al capitán Alatriste?|Arturo Pérez-Reverte|Carlos Ruiz Zafón|Ken Follett|Javier Cercas|
+art|2|¿Quién escribió «Los pilares de la Tierra»?|Ken Follett|Dan Brown|Umberto Eco|Noah Gordon|
+art|3|¿Quién escribió «El nombre de la rosa»?|Umberto Eco|Italo Calvino|Ken Follett|Dante Alighieri|
+art|2|¿Quién escribió «El señor de los anillos»?|J. R. R. Tolkien|C. S. Lewis|George R. R. Martin|Terry Pratchett|
+art|3|¿Quién escribió «Nada», ganadora del primer premio Nadal?|Carmen Laforet|Ana María Matute|Carmen Martín Gaite|Rosa Chacel|
+art|3|¿Quién escribió «El viejo y el mar»?|Ernest Hemingway|John Steinbeck|William Faulkner|Mark Twain|
+art|3|¿Qué premio Nobel español escribió «La familia de Pascual Duarte»?|Camilo José Cela|Vicente Aleixandre|Miguel Delibes|Jacinto Benavente|
+art|2|¿Quién escribió la rima que acaba «poesía... eres tú»?|Bécquer|Lorca|Machado|Neruda|
+art|2|¿Quién escribió «Caminante, no hay camino, se hace camino al andar»?|Antonio Machado|Juan Ramón Jiménez|Miguel Hernández|Rafael Alberti|
+art|3|¿Quién escribió «Veinte poemas de amor y una canción desesperada»?|Pablo Neruda|Mario Benedetti|Rubén Darío|César Vallejo|
+art|2|¿Quién escribió «Oliver Twist» y «Cuento de Navidad»?|Charles Dickens|Mark Twain|Oscar Wilde|Lewis Carroll|
+art|3|¿Quién escribió «El retrato de Dorian Gray»?|Oscar Wilde|Henry James|Lord Byron|James Joyce|
+art|2|¿Quién escribió «El infinito en un junco»?|Irene Vallejo|María Dueñas|Rosa Montero|Dolores Redondo|
+his|2|¿Qué emperatriz rusa se hizo famosa como «la Grande»?|Catalina|Ana|Isabel|Anastasia|
+his|2|¿Qué reina francesa murió en la guillotina?|María Antonieta|Juana de Arco|Catalina de Médici|Leonor de Aquitania|
+his|2|¿Qué heroína francesa oía voces y dirigió un ejército?|Juana de Arco|María Antonieta|Marie Curie|Edith Piaf|
+his|2|¿Qué general cartaginés cruzó los Alpes con elefantes?|Aníbal|Julio César|Espartaco|Alejandro Magno|Y sin quitanieves.
+his|2|¿A qué político romano apuñalaron en los idus de marzo?|A Julio César|A Nerón|A Augusto|A Calígula|
+his|3|¿De qué reino era Alejandro Magno?|De Macedonia|De Persia|De Esparta|De Egipto|
+his|2|¿Qué filósofo griego fue condenado a beber cicuta?|Sócrates|Platón|Aristóteles|Pitágoras|
+his|2|¿Qué rey de Inglaterra tuvo seis esposas?|Enrique Octavo|Ricardo Corazón de León|Carlos Primero|Jorge Tercero|
+his|3|¿Qué rey español abdicó y se retiró al monasterio de Yuste?|Carlos Primero|Felipe Segundo|Carlos Tercero|Fernando Séptimo|
+his|3|¿Qué rey mandó construir el monasterio de El Escorial?|Felipe Segundo|Carlos Primero|Felipe Quinto|Alfonso Trece|
+his|3|¿En qué año terminó la Segunda Guerra Mundial?|1945|1939|1918|1950|
+his|2|¿Qué primer ministro británico hacía la «V» de victoria con los dedos?|Winston Churchill|Tony Blair|Margaret Thatcher|Neville Chamberlain|
+his|2|¿Qué líder sudafricano pasó veintisiete años en la cárcel antes de ser presidente?|Nelson Mandela|Desmond Tutu|Mahatma Gandhi|Kofi Annan|
+his|2|¿Quién dijo «Tengo un sueño» en Washington en 1963?|Martin Luther King|Malcolm X|John F. Kennedy|Barack Obama|
+his|2|¿Qué diputada consiguió que las españolas pudieran votar en la Segunda República?|Clara Campoamor|Dolores Ibárruri|Emilia Pardo Bazán|Concepción Arenal|
+his|3|¿En qué ciudad mataron al archiduque Francisco Fernando, antes de la Primera Guerra Mundial?|Sarajevo|Viena|Belgrado|Berlín|
+his|2|¿Qué viajero veneciano contó sus aventuras por China?|Marco Polo|Cristóbal Colón|Vasco de Gama|Magallanes|
+his|3|¿Qué navegante portugués llegó a la India rodeando África?|Vasco de Gama|Magallanes|Enrique el Navegante|Pedro Álvares Cabral|
+his|3|¿Qué batalla de 1212 marcó el declive de los almohades en la península?|Las Navas de Tolosa|Covadonga|Bailén|Lepanto|
+his|3|¿En qué batalla perdió Cervantes la movilidad de la mano izquierda?|Lepanto|Trafalgar|San Quintín|Pavía|Y con la otra escribió el Quijote. Yo con dos no contesto un correo.
+his|2|¿Qué conquistador español se enfrentó al Imperio azteca?|Hernán Cortés|Francisco Pizarro|Núñez de Balboa|Ponce de León|
+his|2|¿Quién fue el último rey musulmán de Granada?|Boabdil|Almanzor|Saladino|Abderramán|
+his|2|¿Cómo se llamaba la perra que viajó al espacio en 1957?|Laika|Lassie|Balto|Blondi|
+gen|2|¿Cuántos kilos son una tonelada?|Mil|Cien|Diez mil|Quinientos|
+gen|2|¿Cuántos grados tiene un ángulo recto?|Noventa|Cuarenta y cinco|Ciento ochenta|Sesenta|
+gen|2|¿Qué estudia la numismática?|Las monedas|Los números|Los sellos|Las estrellas|
+gen|2|¿Qué colecciona un filatélico?|Sellos|Monedas|Mariposas|Vinos|
+gen|2|¿Cuántos lados tiene un dodecágono?|Doce|Diez|Veinte|Dos|
+gen|2|¿Qué se celebra el 14 de febrero?|San Valentín|San Fermín|El Día del Padre|Carnaval|Mi cartero sigue sin dolerse de la espalda.
+gen|2|¿Qué instrumento marca siempre el norte?|La brújula|El barómetro|El termómetro|El altímetro|
+gen|2|¿Qué mide un barómetro?|La presión del aire|La lluvia|La velocidad|El peso|
+gen|3|¿Cuál es la raíz cuadrada de 144?|Doce|Catorce|Once|Dieciséis|
+gen|2|¿Cuánto es la cuarta parte de 200?|50|40|25|100|
+gen|3|¿Qué letra griega representa el número 3,14?|Pi|Beta|Omega|Alfa|
+gen|2|¿Qué gremio tiene como patrona a santa Bárbara?|Los mineros|Los médicos|Los panaderos|Los músicos|
+gen|2|¿Qué profesional hace testamentos y firma las casas?|El notario|El perito|El procurador|El juez|
+geo|2|¿Cuál es la capital de Argentina?|Buenos Aires|Montevideo|Santiago|Lima|
+geo|2|¿Cuál es la capital de Suecia?|Estocolmo|Oslo|Copenhague|Helsinki|
+geo|2|¿Cuál es la capital de Austria?|Viena|Zúrich|Praga|Múnich|
+geo|2|¿Qué océano hay entre América y Europa?|El Atlántico|El Pacífico|El Índico|El Ártico|
+geo|2|¿En qué comunidad está la ciudad de Teruel?|En Aragón|En Castilla-La Mancha|En La Rioja|En Navarra|
+geo|2|¿Qué ciudad tiene un coliseo romano y una fuente llena de monedas?|Roma|Atenas|Nápoles|París|
+geo|3|¿Cuál es el país más poblado del mundo desde 2023?|India|China|Estados Unidos|Indonesia|
+geo|3|¿Qué canal une el mar Mediterráneo con el mar Rojo?|El de Suez|El de Panamá|El de la Mancha|El de Corinto|
+mus|2|¿Qué cantante hizo famosa «Mi gran noche»?|Raphael|Julio Iglesias|Nino Bravo|Camilo Sesto|
+mus|2|¿Quién cantaba «Un beso y una flor»?|Nino Bravo|Raphael|Camilo Sesto|Joan Manuel Serrat|
+mus|2|¿Qué grupo cantaba «Yellow Submarine»?|The Beatles|The Rolling Stones|Queen|ABBA|
+cin|2|¿Quién dirigió «El laberinto del fauno»?|Guillermo del Toro|Pedro Almodóvar|Alejandro Amenábar|J. A. Bayona|
+cin|2|¿Qué película española de 2014 va de un sevillano que se enamora de una vasca?|Ocho apellidos vascos|Campeones|Primos|Perdiendo el norte|
+cin|3|¿Quién dirigió «La sociedad de la nieve»?|J. A. Bayona|Alejandro Amenábar|Rodrigo Sorogoyen|Álex de la Iglesia|
