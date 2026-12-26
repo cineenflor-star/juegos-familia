@@ -38,3 +38,9 @@ pregunta=async function(q,o){o=o||{};await lee(q,o);tvQ(q,{op:true,...o});cen.cl
 /* las voces de la próxima pregunta se piden en cuanto se elige, para que no haya hueco */
 {const t0=toma;toma=function(l,f){const q=t0(l,f);if(A.ctx&&q&&q.id)try{vLoad(q.id)}catch(e){}return q}}
 }
+/* Cuando habla el presentador, la música se calla del todo y los efectos quedan al fondo; la música vuelve al acabar, no entre frase y frase. */
+{let voz=null,tm=0;const va=(n,v,s)=>n&&n.gain.setTargetAtTime(v,A.ctx.currentTime,s),musica=(v,s)=>va(A.mus,A.mOn?v:0,s);
+ duck=function(on){if(!A.ctx)return;clearTimeout(tm);if(on||!A.mOn){musica(0,.03);if(on)return}
+  if(!voz||A.cur!==voz)va(A.sfx,.75,.02);tm=setTimeout(function f(){if(voz&&A.cur===voz)tm=setTimeout(f,150);else musica(NIVEL[0],.2)},900)};
+ const v0=vPlay;vPlay=async function(k,my){const d=await v0(k,my),s=A.cur;if(!d||!s||my!==A.tk)return d;voz=s;duck(true);va(A.voz,1.6,.005);va(A.sfx,.22,.05);
+  let ya=0;const fin=()=>{if(!ya){ya=1;if(voz===s){voz=null;duck(false)}}};s.addEventListener('ended',fin);const c=A.ctx,t=c.currentTime+d*1.3+1,mira=()=>{if(!ya)A.ctx!==c||c.currentTime>t?fin():setTimeout(mira,500)};mira();return d}}
