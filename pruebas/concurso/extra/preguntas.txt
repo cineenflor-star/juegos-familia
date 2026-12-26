@@ -1,0 +1,154 @@
+jov|1|¿De qué tipo es Pikachu?|Eléctrico|Agua|Fuego|Planta|
+jov|1|¿Qué se lanza para atrapar un Pokémon?|Una Poké Ball|Una red|Un lazo|Una pizza|La pizza también funciona, pero con cuñados.
+jov|2|¿En qué se convierte Charmander cuando evoluciona por primera vez?|Charmeleon|Charizard|Squirtle|Dragonite|
+jov|2|¿Cuál de estos es un Pokémon inicial de tipo agua?|Squirtle|Bulbasaur|Vulpix|Jigglypuff|
+jov|2|¿Qué Pokémon se hace famoso por quedarse dormido en medio del camino?|Snorlax|Mewtwo|Gengar|Onix|Mi espíritu animal.
+jov|2|¿Cómo se llama el entrenador que viaja con Pikachu en la serie?|Ash|Red|Brock|Gary|
+jov|1|¿Qué forma tiene casi todo en Minecraft?|De cubo|De bola|De triángulo|De estrella|
+jov|1|¿Qué bicho verde de Minecraft se acerca en silencio y explota?|El creeper|El zombi|El enderman|El aldeano|
+jov|2|En Minecraft, ¿con qué herramienta se pica la piedra?|Con el pico|Con el hacha|Con la azada|Con la caña|
+jov|2|En Minecraft, ¿qué material se consigue juntando agua y lava?|Obsidiana|Diamante|Redstone|Cuero|
+jov|3|¿Cómo se llama la dimensión de fuego y lava de Minecraft?|El Nether|El Averno|El Fin|El Horno|
+jov|3|En Minecraft, ¿qué animal te sigue si llevas trigo en la mano?|La vaca|El lobo|El gato|El murciélago|
+jov|3|En Minecraft, ¿a quién no debes mirar a los ojos?|Al enderman|Al cerdo|Al aldeano|Al gólem|En mi casa, a mi suegra.
+jov|1|¿Qué fontanero salva a la princesa Peach?|Mario|Luigi|Wario|Bowser|
+jov|2|¿Cómo se llama el dinosaurio verde amigo de Mario?|Yoshi|Toad|Koopa|Rex|
+jov|2|¿Qué animal es Sonic?|Un erizo|Un zorro|Un gato|Un topo|
+jov|1|En Mario Kart, ¿qué fruta se tira para que resbalen los demás?|Un plátano|Una fresa|Una sandía|Un melón|
+jov|3|¿De qué color es el caparazón de Mario Kart que persigue al primero?|Azul|Verde|Rojo|Amarillo|
+jov|2|En los videojuegos de Zelda, ¿cómo se llama el héroe?|Link|Zelda|Ganon|Epona|Zelda es la princesa. Llevamos casi cuarenta años explicándolo.
+jov|2|En «Among Us», ¿cómo se llama el que sabotea y elimina a los demás?|Impostor|Espía|Fantasma|Capitán|
+jov|2|¿Cómo se llega a la isla al empezar una partida de «Fortnite»?|En un autobús volador|En barco|En submarino|En tren|
+jov|3|En «Fortnite» clásico, ¿cuántos jugadores empiezan una partida de Battle Royale?|Cien|Cincuenta|Diez|Mil|
+jov|3|¿Cómo se llama la moneda de Roblox?|Robux|Pavos|Rupias|Esmeraldas|
+jov|3|¿Cómo se llama en España la moneda de «Fortnite»?|Pavos|Pesetas|Robux|Gemas|
+jov|2|En el ComeCocos, ¿qué persigue al protagonista?|Fantasmas|Abejas|Zombis|Perros|
+jov|3|¿Qué empresa creó la consola PlayStation?|Sony|Nintendo|Sega|Microsoft|
+jov|2|¿Qué empresa fabrica la consola Switch?|Nintendo|Sony|Microsoft|Apple|
+jov|2|¿Cómo se llama el botón que se le da a un vídeo cuando te gusta?|Like|Spam|Ban|Bot|
+jov|3|¿Qué streamer español organiza «La Velada del Año»?|Ibai Llanos|El Rubius|AuronPlay|TheGrefg|
+jov|3|¿De qué deporte son los combates de «La Velada del Año»?|Boxeo|Judo|Esgrima|Sumo|
+jov|2|¿De qué color es el logotipo de YouTube?|Rojo|Azul|Verde|Morado|
+jov|3|¿De qué color es el logotipo de Twitch?|Morado|Naranja|Rojo|Azul|
+jov|2|¿Cómo se llama el gato que quiere comerse a Piolín?|Silvestre|Tom|Garfield|Doraemon|
+jov|2|¿De dónde saca Doraemon sus inventos?|De un bolsillo en la barriga|De una mochila|De un sombrero|De un armario|
+jov|2|¿Qué animal es Bluey?|Una perra|Una gata|Una zorra|Una osa|
+jov|2|¿Cómo se llama el hermano pequeño de Peppa Pig?|George|Pedro|Danny|Freddy|
+jov|3|¿Cuántas bolas de dragón hay que juntar para pedir un deseo?|Siete|Tres|Cinco|Nueve|
+jov|2|¿Cómo se llama el protagonista de «Dragon Ball» con pelo de punta?|Goku|Naruto|Luffy|Sasuke|
+jov|3|¿Qué quiere llegar a ser Luffy en «One Piece»?|Rey de los piratas|Ninja|Cocinero|Emperador|
+jov|3|¿Cómo se llama la aldea de Naruto?|La Hoja|La Roca|El Bambú|El Dragón|
+jov|1|¿Qué superhéroe lleva un escudo con una estrella?|Capitán América|Hulk|Thor|Batman|
+jov|1|¿De qué color se pone Hulk cuando se enfada?|Verde|Rojo|Azul|Naranja|
+jov|2|¿Qué usa Thor como arma?|Un martillo|Un escudo|Un arco|Una lanza|
+jov|3|¿Cómo se llama el reino de Black Panther?|Wakanda|Asgard|Gotham|Narnia|
+jov|2|¿Cómo se llama la hermana de Elsa en «Frozen»?|Anna|Olaf|Mérida|Elena|
+jov|2|En «Del revés», ¿de qué color es Alegría?|Amarilla|Azul|Roja|Morada|Amarilla de piel y azul de pelo. Como yo los lunes.
+jov|3|En «Del revés», ¿qué emoción es de color rojo?|Ira|Miedo|Asco|Tristeza|
+jov|2|¿A qué casa de Hogwarts va Harry Potter?|Gryffindor|Slytherin|Ravenclaw|Hufflepuff|
+jov|3|¿Cómo se llama la lechuza de Harry Potter?|Hedwig|Dobby|Scabbers|Fawkes|
+jov|3|¿Cuántos jugadores tiene un equipo de quidditch?|Siete|Once|Cinco|Nueve|
+jov|2|¿Quién es el mejor amigo de Bob Esponja?|Patricio|Calamardo|Don Cangrejo|Plancton|
+jov|2|¿Qué instrumento toca Calamardo?|El clarinete|El tambor|La guitarra|El violín|Lo de tocar es una forma de hablar.
+jov|1|¿Qué comen los minions con más ganas?|Plátanos|Zanahorias|Peras|Uvas|
+jov|3|¿Cómo se llama el villano bueno que cuida de los minions?|Gru|Vector|Balthazar|Otto|
+jov|3|¿Qué es Ladybug cuando no está salvando París?|Estudiante|Médica|Panadera|Piloto|La panadería es de sus padres.
+jov|3|En los videojuegos, ¿qué quiere decir «GG» al acabar?|Buena partida|Gran gol|Guerra ganada|Gracias, guapo|
+jov|2|¿Cuántos cuadraditos forman cada pieza del Tetris?|Cuatro|Tres|Cinco|Seis|
+mus|2|¿Qué cantante canadiense canta «Baby»?|Justin Bieber|Drake|Shawn Mendes|The Weeknd|
+mus|2|¿Qué cantante estadounidense ha hecho la gira «The Eras Tour»?|Taylor Swift|Lady Gaga|Beyoncé|Katy Perry|
+mus|2|¿De qué país es Bad Bunny?|Puerto Rico|Colombia|México|Argentina|
+mus|3|¿De qué país es el grupo BTS?|Corea del Sur|Japón|China|Tailandia|
+mus|2|¿Quién canta «La camisa negra»?|Juanes|Carlos Vives|Maluma|David Bisbal|
+mus|3|¿Quién ganó la primera edición de «Operación Triunfo»?|Rosa López|David Bisbal|Chenoa|David Bustamante|
+mus|2|¿Con qué canción representó Chanel a España en Eurovisión?|SloMo|Zorra|Tu canción|Quédate conmigo|
+mus|3|¿Qué grupo cantaba «Bohemian Rhapsody»?|Queen|The Beatles|U2|The Police|
+mus|2|¿Qué instrumento tiene cuarenta y siete cuerdas en su versión de concierto?|El arpa|El violín|La guitarra|El contrabajo|
+mus|2|¿Cuántas líneas tiene un pentagrama?|Cinco|Cuatro|Seis|Siete|
+cin|2|¿Qué animal aterroriza a los bañistas en una película famosa de 1975?|Un tiburón|Un pulpo|Una medusa|Un cocodrilo|
+cin|2|¿Cómo se llama el hombre del látigo y el sombrero que odia las serpientes?|Indiana Jones|James Bond|Han Solo|El Zorro|
+cin|3|¿Qué número lleva el agente James Bond?|007|009|001|013|
+cin|2|¿Con qué coche viajan en el tiempo en «Regreso al futuro»?|Un DeLorean|Un Ferrari|Un Seat 600|Un Mustang|
+cin|3|¿Cuántas veces hay que decir «Bitelchús» para que aparezca?|Tres|Dos|Siete|Trece|
+cin|2|¿A qué hora se rompía el hechizo de Cenicienta?|A medianoche|A las diez|Al amanecer|A las tres|
+cin|2|¿Qué le crece a Pinocho cuando miente?|La nariz|El pelo|Las orejas|Los pies|
+cin|3|¿Quién dirigió «Los lunes al sol»?|Fernando León de Aranoa|Pedro Almodóvar|Álex de la Iglesia|Isabel Coixet|
+cin|3|¿Qué actor protagoniza «Gladiator»?|Russell Crowe|Brad Pitt|Mel Gibson|Tom Cruise|
+cin|3|¿De qué color es el vestido de Emma Stone en el cartel de «La La Land»?|Amarillo|Rojo|Verde|Negro|
+ser|2|¿En qué ciudad viven Los Simpson?|Springfield|Shelbyville|Quahog|South Park|
+ser|3|¿Qué vende la empresa de «The Office», la de Estados Unidos?|Papel|Tornillos|Cajas|Zapatos|Venden papel. Lo de trabajar ya es otra cosa.
+ser|2|¿Qué usan como apodo los atracadores de «La casa de papel»?|Nombres de ciudades|Nombres de flores|Nombres de planetas|Nombres de santos|
+ser|2|¿Quién vive en el número cuatro de Privet Drive con sus tíos?|Harry Potter|Sherlock Holmes|Matilda|Oliver Twist|
+ser|2|¿Qué personaje de la tele española decía «un poquito de por favor»?|Emilio, el portero|Paco, el del bar|Mauricio Colmenero|Antonio Recio|
+ser|3|¿Qué vende Antonio Recio en «La que se avecina»?|Pescado y marisco|Coches|Pisos|Colchones|Mayorista. No limpia pescado.
+ser|2|¿De qué trabaja Mauricio Colmenero en «Aída»?|Dueño de un bar|Policía|Médico|Taxista|
+dep|2|¿Cuánto dura un partido de fútbol sin prórroga ni descuento?|Noventa minutos|Cien minutos|Ochenta minutos|Una hora|
+dep|2|¿Qué gimnasta estadounidense ha ganado siete oros olímpicos?|Simone Biles|Serena Williams|Nadia Comaneci|Katie Ledecky|
+dep|3|¿Qué futbolista española ganó el Balón de Oro en 2021 y en 2022?|Alexia Putellas|Aitana Bonmatí|Jenni Hermoso|Irene Paredes|
+dep|2|¿Qué selección ganó el Mundial femenino de fútbol de 2023?|España|Inglaterra|Estados Unidos|Suecia|
+dep|2|¿Qué futbolista tiene más Balones de Oro?|Messi|Cristiano Ronaldo|Maradona|Zidane|Ocho. No sé ni dónde los pondrá.
+dep|3|¿En qué ciudad se celebraron los Juegos Olímpicos de 2024?|París|Londres|Tokio|Los Ángeles|
+dep|2|¿Qué deporte practicaba Pau Gasol?|Baloncesto|Balonmano|Voleibol|Waterpolo|
+dep|3|¿Con cuántas bolas, sin contar la blanca, se juega al billar americano?|Quince|Diez|Nueve|Veinte|
+dep|3|¿Cuántos jugadores tiene en pista un equipo de balonmano, con portero?|Siete|Seis|Cinco|Once|
+geo|2|¿En qué país está la Torre Eiffel?|Francia|Bélgica|Italia|Suiza|
+geo|2|¿Cuál es la capital de Japón?|Tokio|Kioto|Osaka|Pekín|
+geo|3|¿Cuál es la capital de Suiza?|Berna|Zúrich|Ginebra|Basilea|
+geo|3|¿Cuál es la capital de Islandia?|Reikiavik|Oslo|Helsinki|Tallin|
+geo|2|¿Cuántas provincias tiene Aragón?|Tres|Dos|Cuatro|Una|Huesca, Zaragoza y Teruel. Teruel existe.
+geo|2|¿Cuál de estos países tiene más islas en el Mediterráneo?|Grecia|Francia|España|Malta|
+geo|2|¿Qué río cruza Londres?|El Támesis|El Sena|El Danubio|El Rin|
+geo|2|¿Qué río cruza París?|El Sena|El Támesis|El Tíber|El Ródano|
+geo|3|¿Con qué país comparte frontera Portugal?|Solo con España|Con España y Francia|Con España y Andorra|Con ninguno|
+geo|2|¿En qué continente está Egipto casi por completo?|África|Asia|Europa|Oceanía|
+geo|3|¿Qué pequeño país está entre España y Francia?|Andorra|Mónaco|Luxemburgo|San Marino|
+nat|1|¿Qué animal hace «quiquiriquí»?|El gallo|La oveja|El pato|El burro|
+nat|2|¿Cuántos corazones tiene un pulpo?|Tres|Uno|Dos|Ocho|Tres corazones y luego algunos aquí, ni uno.
+nat|2|¿Qué dinosaurio tenía los brazos ridículamente cortos?|El tiranosaurio|El diplodocus|El triceratops|El velocirraptor|
+nat|2|¿Cómo se llama nuestra galaxia?|La Vía Láctea|Andrómeda|Orión|El Sistema Solar|
+nat|3|¿Qué parte de la planta es la zanahoria?|La raíz|El tallo|La hoja|El fruto|
+nat|2|¿Cuántas patas tiene un insecto?|Seis|Ocho|Cuatro|Diez|
+nat|2|¿Cuál de estos animales puede dormir de pie?|El caballo|El perro|El cerdo|El conejo|Y mi primo, en las bodas.
+nat|2|¿Qué te has roto si te fracturas el radio?|El brazo|La pierna|La mandíbula|El pie|
+nat|2|¿De qué están hechas las nubes?|De gotitas de agua|De humo|De algodón|De gas azul|
+nat|3|¿Qué vitamina fabrica la piel cuando le da el sol?|La D|La A|La C|La K|
+his|2|¿Con qué se escribía antes de que existiera el bolígrafo?|Con pluma y tinta|Con teclado|Con rotulador|Con tiza y ya está|
+his|3|¿Qué muro separaba a los romanos de los escoceses?|El de Adriano|El de Berlín|La Gran Muralla|El de Trajano|
+his|2|¿Dónde luchaban los gladiadores?|En el anfiteatro|En el templo|En las termas|En el foro|
+his|3|¿En qué año llegó el ser humano a la Luna?|1969|1959|1979|1989|
+his|2|¿Qué barco se hundió al chocar con un iceberg en 1912?|El Titanic|El Lusitania|La Pinta|El Bismarck|
+his|3|¿Qué reina británica reinó setenta años?|Isabel Segunda|Victoria|Isabel Primera|Ana|
+his|2|¿Qué ponían los egipcios a los muertos importantes para conservarlos?|Vendas|Cemento|Hielo|Papel de plata|
+com|1|¿Qué se moja en el chocolate caliente en un desayuno muy español?|Churros|Aceitunas|Anchoas|Pepinillos|
+com|2|¿Qué lleva siempre una pizza margarita?|Tomate y mozzarella|Piña y jamón|Atún y cebolla|Pollo y maíz|La de piña mejor no la saquemos, que esto es una familia.
+com|2|¿De qué está hecho el gazpacho, sobre todo?|Tomate|Remolacha|Calabaza|Fresa|
+com|2|¿Qué se come en los cines desde que el mundo es mundo?|Palomitas|Lentejas|Pepinillos|Espinacas|A precio de caviar.
+com|3|¿De qué animal es el jamón ibérico?|Del cerdo|De la vaca|Del ciervo|Del pavo|
+com|2|¿Qué salsa se hace con huevo, aceite y paciencia?|Mayonesa|Kétchup|Mostaza|Bechamel|
+com|3|¿De qué isla es típica la ensaimada?|Mallorca|Tenerife|Ibiza|Lanzarote|
+len|2|¿Cómo sigue? «Quien no llora...»|no mama|no ríe|no cobra|no duerme|
+len|2|¿Cómo sigue? «Ojos que no ven...»|corazón que no siente|gafas que hacen falta|bofetada que te llevas|cartera que vuela|
+len|2|¿Qué significa «estar sin blanca»?|No tener dinero|No tener canas|Estar moreno|Tener sueño|
+len|2|¿Cómo se dice «mantequilla» en inglés?|Butter|Better|Bitter|Batter|
+len|2|¿Cómo se dice «perro» en inglés?|Dog|Duck|Frog|Bird|
+len|3|¿Qué quiere decir «ir de punta en blanco»?|Ir muy elegante|Ir de novia|Ir descalzo|Ir con prisa|
+len|2|¿Cuál es el plural de «pez»?|Peces|Pezes|Pescados|Pez y pez|
+len|2|¿Qué animal «presta» sus lágrimas a la gente falsa?|El cocodrilo|El caballo|La cebolla|El delfín|
+tec|2|¿Qué se escanea con la cámara para abrir una web, como en este concurso?|Un código QR|Un código postal|Un sello|Una huella|Si la fallas, ¿cómo has entrado?
+tec|2|¿Qué contraseña es lo primero que se pide al llegar a una casa ajena?|La del wifi|La del banco|La del portal|La de la caja fuerte|Antes que el agua. Antes que el saludo.
+tec|3|¿Qué significa la «G» de 5G?|Generación|Gigante|Google|Gratis|
+tec|2|¿Qué signo lleva siempre una dirección de correo electrónico?|Arroba|Almohadilla|Asterisco|Dólar|
+tec|3|¿Quién fue uno de los fundadores de Apple?|Steve Jobs|Bill Gates|Elon Musk|Mark Zuckerberg|
+tec|3|¿Qué enorme empresa de internet empezó vendiendo libros?|Amazon|Google|Facebook|Netflix|
+gen|2|¿Cuántas sílabas tiene la palabra «murciélago»?|Cuatro|Tres|Cinco|Seis|
+gen|2|Si hoy es viernes, ¿qué día será dentro de diez días?|Lunes|Domingo|Martes|Sábado|
+gen|3|Tengo tres manzanas y te quito dos. ¿Cuántas tengo yo?|Cinco|Una|Dos|Tres|Las matemáticas del ladrón.
+gen|2|¿Qué tiene agujas pero no pincha?|El reloj|El cactus|El erizo|La jeringuilla|
+gen|2|¿Cuántos huevos hay en tres docenas?|Treinta y seis|Treinta|Veinticuatro|Cuarenta|
+gen|2|¿Qué hay justo en medio de «mar» y de «pan»?|La letra a|El agua|La sal|La miga|
+gen|2|¿Cuántas ruedas tiene un triciclo?|Tres|Dos|Cuatro|Una|
+art|2|¿Quién escribió «La isla del tesoro»?|Robert Louis Stevenson|Julio Verne|Mark Twain|Charles Dickens|
+art|2|¿Cómo se llamaba el escudero de don Quijote?|Sancho Panza|Rocinante|Babieca|Lazarillo|
+art|3|¿Quién pintó «La joven de la perla»?|Vermeer|Rembrandt|Rubens|Van Gogh|
+art|2|¿Qué se comió el lobo antes que a Caperucita?|A la abuela|Al cazador|La cesta|A los tres cerditos|
+art|3|¿Quién escribió «Charlie y la fábrica de chocolate»?|Roald Dahl|J. K. Rowling|Enid Blyton|Michael Ende|
