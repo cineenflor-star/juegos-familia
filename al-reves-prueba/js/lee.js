@@ -44,3 +44,9 @@ pregunta=async function(q,o){o=o||{};await lee(q,o);tvQ(q,{op:true,...o});cen.cl
   if(!voz||A.cur!==voz)va(A.sfx,.75,.02);tm=setTimeout(function f(){if(voz&&A.cur===voz)tm=setTimeout(f,150);else musica(NIVEL[0],.2)},900)};
  const v0=vPlay;vPlay=async function(k,my){const d=await v0(k,my),s=A.cur;if(!d||!s||my!==A.tk)return d;voz=s;duck(true);va(A.voz,1.6,.005);va(A.sfx,.22,.05);
   let ya=0;const fin=()=>{if(!ya){ya=1;if(voz===s){voz=null;duck(false)}}};s.addEventListener('ended',fin);const c=A.ctx,t=c.currentTime+d*1.3+1,mira=()=>{if(!ya)A.ctx!==c||c.currentTime>t?fin():setTimeout(mira,500)};mira();return d}}
+/* Germán, en plena partida (26/12): sin música. Va apagada de entrada, también las melodías de cabecera, ronda y final; se puede encender en el menú.
+   La M solo apaga, para que pulsarla dos veces no la devuelva. */
+{if(!store.get('tar-sinmus')){store.set('tar-sinmus',1);store.set('tar-mus',false)}A.mOn=store.get('tar-mus')===true;
+ const MEL=new Set(['cabecera','ronda','robo','gana','suspense','epicain','epicafin']),r0=rafaga;rafaga=function(n,v,s){if(!A.mOn&&MEL.has(n))return;return r0(n,v,s)};
+ const s0=sched;sched=function(){if(A.ctx&&!A.mOn){if(BAN.src){calla(.1);BAN.modo='off'}BAN.n++;BAN.pide='';BAN.espera=0;return}return s0()};
+ addEventListener('keydown',e=>{if(e.key&&e.key.toLowerCase()==='m'&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||'')){e.stopImmediatePropagation();A.mOn=false;store.set('tar-mus',false);duck(false)}},true)}
