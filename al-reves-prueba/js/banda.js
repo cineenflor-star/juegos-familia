@@ -1,5 +1,10 @@
 /* Música grabada (mus/*.mp3, hecha con pruebas/concurso/nueva/musica.py) en lugar de la que se generaba sobre la marcha.
    Cada momento tiene varios temas que se turnan; las ráfagas sustituyen a los efectos. Si un archivo no llega, queda el efecto de antes. */
+/* Salida limpia: el compresor de fábrica sube el volumen y, con voz, música y ráfagas a la vez, la suma pasaba del máximo y saturaba.
+   Todo entra más bajo, se comprime poco y un limitador final guarda el margen. audio.js y sonido.js piden aquí su compresor. */
+{const P=(window.AudioContext||window.webkitAudioContext).prototype,crea=P.createDynamicsCompressor,pon=(n,o)=>{for(const k in o)n[k].value=o[k];return n};
+ P.createDynamicsCompressor=function(){const e=this.createGain(),c=pon(crea.call(this),{threshold:-12,knee:8,ratio:3,attack:.005,release:.2}),b=this.createGain(),l=pon(crea.call(this),{threshold:-4,knee:0,ratio:20,attack:.001,release:.12}),s=this.createGain();
+  e.gain.value=.62;b.gain.value=.8;s.gain.value=.93;e.connect(c);c.connect(b);b.connect(l);l.connect(s);e.connect=d=>s.connect(d);return e}}
 const BUCLE={sala:66.2069,piensa1:53.33333,piensa2:47.21311,piensa3:60.95238,piensa4:51.42857,prisa1:38.4,prisa2:35.12195,tabla1:30,tabla2:32,final:80};
 const TEMAS_MUS={sala:['sala'],piensa:['piensa1','piensa3','piensa2','piensa4'],prisa:['prisa1','prisa2'],tabla:['tabla1','tabla2'],final:['final']},BPM={sala:116,piensa1:108,piensa2:122,piensa3:126,piensa4:112,prisa1:150,prisa2:164,tabla1:128,tabla2:120,final:144};
 const BAN={buf:new Map(),ix:{},src:null,g:null,ctx:null,modo:'off',pos:{},ini:0,nom:'',n:0};
