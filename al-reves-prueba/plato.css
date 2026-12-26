@@ -63,3 +63,5 @@ body[data-luz=azul]{--f:#5fb4ff}body[data-luz=rojo]{--f:#ff5a3c}body[data-luz=ve
 #stage.sala #globo{top:auto;bottom:8px;max-width:1040px}
 #portada .logo{font-size:min(8.6vw,17vh)}
 #der{padding-right:84px}
+.op.tapada{justify-content:center}
+.pi .c{transition-duration:1.15s}

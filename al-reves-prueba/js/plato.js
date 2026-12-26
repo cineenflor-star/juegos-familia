@@ -23,6 +23,10 @@ envuelve('tvQ',(q,o)=>{const p=cen.querySelector('.pq');if(!p)return;p.insertAdj
   if(TVQ!==q.id){TVQ=q.id;cen.classList.remove('visto');clase('sus',0);amb(o.falla?'rojo':'azul')}else cen.classList.add('visto');
   if(o.quien){amb('rojo');destello('#ff5a3c');const e=cen.querySelector('.dato');e.innerHTML='<div class="mando">'+av(o.quien)+'<b>'+esc(P(o.quien).n)+'</b></div>'}});
 let TVQ='';
+// juego sucio: si la tele enseñara las respuestas, las faenas no servirían de nada; se leen en el móvil hasta que se resuelve
+const sucio=o=>o&&o.op&&o.fx&&Object.keys(o.fx).length;
+envuelve('tvQ',(q,o)=>{if(!sucio(o))return;cen.querySelectorAll('.op').forEach((e,i)=>{e.dataset.t=q.o[i];e.classList.add('tapada');e.innerHTML='<u>'+'ABCD'[i]+'</u>'});const d=cen.querySelector('.dato');if(d)d.textContent='Las respuestas, en vuestro móvil'});
+envuelve('tvSol',()=>cen.querySelectorAll('.op.tapada').forEach((e,i)=>{e.classList.remove('tapada');e.innerHTML='<u>'+'ABCD'[i]+'</u>'+esc(e.dataset.t)}));
 envuelve('tvTick',()=>{const c=cur,b=cen.querySelector('.reloj');if(!b)return;if(!c||c.fin||c.k==='dj'){b.classList.remove('on');return}if(paused)return;const s=Math.max(0,Math.ceil((c.t1-Date.now())/1000*VEL)),q=Math.max(0,Math.min(1,(c.t1-Date.now())/c.dur));
   b.classList.add('on');if(b.dataset.s!==String(s)){b.dataset.s=s;b.firstChild.textContent=s;b.classList.toggle('ay',s<=5);if(s===5&&c.k==='op')aprieta(1.07)}b.style.setProperty('--q',q)});
 envuelve('tvFinPregunta',()=>aprieta(1));
@@ -60,8 +64,24 @@ run=async function(){const f=FLOW;deshaz();clase('cine',0);try{
   await finPartida()
  }catch(e){console.error(e);if(f!==FLOW)return;cut();S.err=(S.err||0)+1;deshaz();S.qi++;save();globo(GUION.es.error[0]);setTimeout(()=>{if(S.sc==='juego')run()},1500)}};
 {const g=tabla;tabla=async function(){await cortina();return g()}}
-finPartida=async function(){S.sc='fin';S.msg=null;save();const m=meta();music('off');fx.ovacion();tvCarrera(null,true);await di('meta');await cortina();S.gan=m;save();pushState(1);tvPodio();fx.zas();await sleep(2300);clase('sus',0);fx.redoble();await sleep(950);amb('oro');fx.gana();await sleep(2600);
+finPartida=async function(){S.sc='fin';S.msg=null;save();const m=meta();music('off');fx.ovacion();tvCarrera(null,true);if(m[0]&&m[0].v>=100)await di('meta');else{await sleep(900);tvMsg('Nadie ha llegado a la meta','Gana quien más lejos ha corrido.');await sleep(2600)}await cortina();S.gan=m;save();pushState(1);tvPodio();fx.zas();await sleep(2300);clase('sus',0);fx.redoble();await sleep(950);amb('oro');fx.gana();await sleep(2600);
   if(S.modo==='eq')await di('gana_equipo');else await di(nomv(m[0].u),'gana');music('tabla');await di('adios')};
+/* ---------- la carrera final ----------
+   Regla de Germán: se llega a la meta con hasta 3 fallos y con 4 ya no; gana quien más acierta y, a igualdad, quien responde antes.
+   Cada acierto vale un paso entero; la rapidez y la ventaja de salida juntas nunca suman otro paso. */
+const CARRERA={5:6,30:10,50:12},paso=()=>100.01/(CARRERA[S.dur]-3);
+R.final.q=async function(){const N=CARRERA[S.dur],b=paso();
+  if(!S.pos){const l=jug(),mx=Math.max(...l.map(p=>p.p)),mn=Math.min(...l.map(p=>p.p));S.pos={};l.forEach(p=>S.pos[p.u]=mx>mn?2*(p.p-mn)/(mx-mn):0);save();tvCarrera();await sleep(2200)}
+  jug().forEach(p=>{if(S.pos[p.u]==null)S.pos[p.u]=0});const ult=S.qi>=N-1;if(ult){S.ultq=1;tvMsg('¡Última pregunta!','');fx.reves();await sleep(1500)}
+  const q=pickQ(),r=await pregunta(q,{secs:9+Math.ceil(q.q.length/24)+Math.ceil(q.o.join('').length/50)}),d={},v={};
+  // rapidez: de 0 a 1 según lo que se tarda; en toda la carrera suma como mucho el 70 % de un paso
+  const c=r.tiempo||{t0:0,dur:1};r.ok.forEach(u=>d[u]=b+.7*b/N*Math.max(0,Math.min(1,1-(r.a[u].at-c.t0)/c.dur)));r.ko.concat(r.no).forEach(u=>d[u]=0);
+  Object.keys(d).forEach(u=>{S.pos[u]+=d[u];v[u]=Math.round(d[u])});r.ok.forEach(u=>P(u).ok++);
+  resultado(r,v,q.o[q.ok]);S.qi++;if(ult||meta().some(x=>x.v>=100))S.finfin=1;save();pushState(1);music('off');if(S.finfin){fx.redoble();await sleep(800)}else await sleep(150);tvSol(q,r,v,{metros:1});(r.ok.length?fx.bien:fx.mal)();await sleep(1100);tvCarrera(d);fx.corre();
+  if(S.finfin)await sleep(2200);else if(Math.random()<.3){await comenta(r,q);await sleep(300)}else await sleep(1500)};
+{const g=ask;ask=function(o){const p=g(o),c=cur;if(o.k!=='op')return p;return p.then(a=>{ultAsk={t0:c.t0,dur:c.dur};return a})};let ultAsk=null;const h=pregunta;pregunta=async function(q,o){const r=await h(q,o);r.tiempo=ultAsk;return r}}
+const cuenta=()=>{if(S.sc==='juego'&&S.ini&&S.plan[S.ri]&&S.plan[S.ri].r==='final'&&cur!==undefined){const e=$('#rot small');if(e)e.textContent='Pregunta '+Math.min(CARRERA[S.dur],S.qi+(cur||!S.finfin?1:0))+' de '+CARRERA[S.dur]}};
+envuelve('tvQ',cuenta);envuelve('tvCarrera',cuenta);
 /* ---------- preguntas: más nivel según avanza la noche, y se avisa cuando viene una difícil ---------- */
 // preguntas que se destripan entre sí: nunca las dos en la misma partida
 const PAR={q110:'q384',q384:'q110',q145:'q355',q355:'q145',m12:'m28',m28:'m12'};
@@ -88,9 +108,9 @@ comenta=async function(r){const n=r.ok.length+r.ko.length+r.no.length,x=Math.ran
 if(typeof FALTAN!=='undefined'){const f=new Set(FALTAN),g=GUION.es;linea=function(k){const l=g[k];if(!l)return null;let b=bolsa[k];if(!b||!b.length){const o=l.map((_,i)=>i),v=o.filter(i=>!f.has(k+'_'+i));b=bolsa[k]=shuffle(v.length?v:o)}const i=b.pop();return[k+'_'+i,l[i]]}}
 TEMAS.push('ser','art','tec');
 /* ---------- plan de la noche sin ronda de canciones ---------- */
-Object.assign(PLAN,{5:[['calenta',45],['robo',45],['dedo',50],['faenas',50],['final',75]],
- 30:[['calenta',140],['dedo',160],['robo',150],['vf',105],['reves',185],['mayoria',90],['olla',105],['temas',145],['robo',105],['faenas',180],['final',245]],
- 50:[['calenta',210],['robo',210],['dedo',220],['vf',150],['temas',210],['reves',240],['mayoria',150],['olla',170],['robo',170],['dedo',170],['apuesta',200],['faenas',240],['final',290]]});
+Object.assign(PLAN,{5:[['calenta',45],['robo',45],['dedo',50],['faenas',50],['final',100]],
+ 30:[['calenta',140],['dedo',160],['robo',150],['vf',105],['reves',185],['mayoria',90],['olla',105],['temas',145],['robo',105],['faenas',180],['final',180]],
+ 50:[['calenta',210],['robo',210],['dedo',220],['vf',150],['temas',210],['reves',240],['mayoria',150],['olla',170],['robo',170],['dedo',170],['apuesta',200],['faenas',240],['final',215]]});
 // el mando nuevo no ofrece poner canciones
 const urlMando=window.urlMando=()=>{const b=location.href.split(/[?#]/)[0].replace(/[^/]*$/,'')+'mando.html?sala='+S.room+['relay','mq'].map(k=>QS.has(k)?'&'+k+'='+encodeURIComponent(QS.get(k)):'').join('');return b+'#k='+S.key};
 qrSvg=function(){const q=qrcode(0,'M');q.addData(urlMando());q.make();return q.createSvgTag({cellSize:4,margin:12,scalable:true})};
